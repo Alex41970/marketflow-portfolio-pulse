@@ -10,13 +10,16 @@
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Balance/bonus/trade changes go only through SECURITY DEFINER SQL functions (place_trade, admin_adjust); profiles has no client UPDATE grant so users can't edit their own funds.
+- Money moves only through SECURITY DEFINER SQL functions (admin_adjust, decide_funding_request, card_transfer, open_term_deposit, redeem_term_deposit); profiles, cards and term_deposits have no client write grant, so clients can't edit their own funds.
+- Incoming funds and outgoing transfers go through funding_requests (create_funding_request, admin-only decide_funding_request), so the current account moves only on admin approval; card and term-deposit moves stay inside the client's own balances and must check available_balance (ledger minus pending outgoing).
 - Admin password ops run in createServerFn with requireSupabaseAuth + has_role check before loading supabaseAdmin.
-- All market prices are client-side simulations of fictional tickers; never present them as real market data.
-- The app must keep an original brand; never imitate a real broker. Market prices on the public site are generated, so label them "indicative", never as live exchange data.
-- Brand name, logo letters, tagline and footer text are admin-editable in the site_settings singleton (read via useBrand); src/lib/brand.ts only holds fallbacks and static page titles.
-- Signed-in area is a view-only client portal (balance, bonus, transactions, account, admin); all trading happens externally in MT4/MT5, so no web trading UI. place_trade, orders and holdings are deprecated/unused.
-- Top-ups/withdrawals go through funding_requests; only create_funding_request and admin-only decide_funding_request (SECURITY DEFINER) change state, so balances move only on admin approval.
-- Account currency formatting is centralized in src/lib/currency.ts; market quote rates remain plain numbers and FX identities stay unchanged, avoiding accidental rate conversion.
-- Signup validation and safe metadata mapping live in src/lib/registration.ts; handle_new_user persists profile details while assigning only the user role, preventing registration metadata from granting privileges.
-- External installations upgrade existing databases with docs/upgrade-eur-signup.sql; docs/setup.sql is for empty databases only, avoiding duplicate schema creation.
+- Each client has one base currency on profiles.base_currency; format money with fmt() from src/lib/currency.ts (the client shell sets the active currency, admin views pass the client's currency) and never add or convert amounts across currencies.
+- The app must keep an original brand; never imitate a real bank or broker. Regulatory or deposit-protection wording goes only in the admin-editable footer, never hardcoded, so unverified claims don't ship in code.
+- Brand name, descriptor, monogram, tagline and footer text are admin-editable in the site_settings singleton (read via useBrand); src/lib/brand.ts only holds fallbacks, and static page titles use BRAND.name so BrandTitleSync can swap it.
+- Signup validation and safe metadata mapping live in src/lib/registration.ts; handle_new_user whitelists every metadata value and assigns only the user role, preventing registration metadata from granting privileges.
+- Rules the UI mirrors from SQL (wire approval label, deposit interest, KYC status, withdraw limits) live as pure functions in src/lib with a test beside them, keeping client hints and database rules in step.
+- Verification files live in the private kyc-documents bucket under <user id>/; rows change only via submit_kyc_document and admin-only review_kyc_document, and admins open files through short-lived signed URLs.
+- Client-area queries filter by the signed-in user id even where RLS would allow more, because admins can read every client's rows.
+- Shared values and components are exported from src/components/portal/Portal.tsx or src/lib, never from route files, because route modules are code-split.
+- Database changes are written idempotently in supabase/sql/ and mirrored into docs/upgrade-private-bank.sql (existing external databases) and docs/setup.sql (empty databases only), so self-hosted installs stay in step.
+- place_trade, orders and holdings are deprecated leftovers of the earlier trading portal; do not build on them.

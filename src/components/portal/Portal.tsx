@@ -1,25 +1,24 @@
-import { fmt } from "@/lib/market";
 import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import { fmt } from "@/lib/currency";
 
 export function PageTitle({ title, sub, right }: { title: string; sub?: string; right?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b pb-6">
+      <div className="min-w-0">
+        <h1 className="text-3xl font-semibold">{title}</h1>
+        {sub && <p className="mt-2 text-sm text-muted-foreground">{sub}</p>}
       </div>
-      {right}
+      {right && <div className="no-print flex flex-wrap gap-2">{right}</div>}
     </div>
   );
 }
 
 export function Card({ title, right, children, className = "" }: { title?: string; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-md ${className}`}>
+    <section className={`rounded border bg-card ${className}`}>
       {title && (
-        <div className="flex items-center justify-between border-b px-5 py-4">
-          <h2 className="text-sm font-semibold">{title}</h2>
+        <div className="flex items-center justify-between gap-3 border-b px-5 py-3.5">
+          <h2 className="eyebrow text-muted-foreground" style={{ fontFamily: "var(--font-sans)" }}>{title}</h2>
           {right}
         </div>
       )}
@@ -28,56 +27,65 @@ export function Card({ title, right, children, className = "" }: { title?: strin
   );
 }
 
-export function StatCard({ label, value, hint, icon: I, accent, children }: { label: string; value: string; hint?: string; icon: LucideIcon; accent?: boolean; children?: ReactNode }) {
+/** A labelled figure. `lead` renders it on navy for the page's main number. */
+export function Stat({ label, value, hint, lead }: { label: string; value: string; hint?: string; lead?: boolean }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${accent ? "bg-hero text-navy-foreground" : "bg-card"}`}>
-      <div className="flex items-center justify-between">
-        <span className={`text-xs font-medium uppercase tracking-wider ${accent ? "text-navy-muted" : "text-muted-foreground"}`}>{label}</span>
-        <span className={`grid h-8 w-8 place-items-center rounded-lg ${accent ? "bg-navy-accent" : "bg-accent text-accent-foreground"}`}><I className="h-4 w-4" /></span>
-      </div>
-      <div className="num mt-3 text-2xl font-semibold">{value}</div>
-      {hint && <div className={`mt-1 text-xs ${accent ? "text-navy-muted" : "text-muted-foreground"}`}>{hint}</div>}
-      {children && <div className="-mx-5 -mb-5 mt-3">{children}</div>}
+    <div className={`rounded border p-5 ${lead ? "border-navy bg-navy text-navy-foreground" : "bg-card"}`}>
+      <div className={`eyebrow ${lead ? "text-gold" : "text-muted-foreground"}`}>{label}</div>
+      <div className="figure-serif mt-3 break-words text-2xl font-semibold">{value}</div>
+      {hint && <div className={`mt-1.5 text-xs ${lead ? "text-navy-muted" : "text-muted-foreground"}`}>{hint}</div>}
     </div>
   );
 }
 
-export const TX_LABELS: Record<string, string> = {
-  deposit: "Opening balance",
-  topup: "Top-up",
-  withdrawal: "Withdrawal",
-  admin_balance: "Balance adjustment",
-  admin_bonus: "Bonus adjustment",
-  buy: "Legacy trade",
-  sell: "Legacy trade",
-};
-
-export const accountNo = (id?: string) => "LL-" + (id ?? "").replace(/-/g, "").slice(0, 8).toUpperCase();
-
-/** Balance history: running total of balance-affecting transactions (bonus excluded). */
-export function balanceCurve(tx: { kind: string; amount: number | string; created_at: string }[]) {
-  let bal = 0;
-  return [...tx]
-    .sort((a, b) => a.created_at.localeCompare(b.created_at))
-    .filter((t) => t.kind !== "admin_bonus")
-    .map((t) => { bal += Number(t.amount); return { d: new Date(t.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }), v: bal }; });
+export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "good" | "bad" | "wait" | "gold" }) {
+  const c = { neutral: "border-border text-muted-foreground", good: "border-gain/30 bg-gain-soft text-gain", bad: "border-loss/30 bg-loss-soft text-loss", wait: "border-gold/50 bg-warning/40 text-warning-foreground", gold: "border-gold text-gold" }[tone];
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-sm border px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider ${c}`}>{children}</span>;
 }
 
-export function TxTable({ rows }: { rows: { id: string; created_at: string; kind: string; note: string | null; amount: number | string }[] }) {
+export const Empty = ({ children }: { children: ReactNode }) => <div className="px-5 py-12 text-center text-sm text-muted-foreground">{children}</div>;
+
+export const TX_LABELS: Record<string, string> = {
+  deposit: "Opening balance",
+  topup: "Incoming transfer",
+  withdrawal: "Outgoing transfer",
+  admin_balance: "Balance adjustment",
+  admin_bonus: "Promotional credit",
+  card_load: "Transfer to card",
+  card_unload: "Transfer from card",
+  deposit_open: "Term deposit opened",
+  deposit_redeem: "Term deposit redeemed",
+  buy: "Legacy entry",
+  sell: "Legacy entry",
+};
+
+export const TIER_LABEL: Record<string, string> = { silver: "Silver", gold: "Gold", platinum: "Platinum", private: "Private" };
+
+export const accountNo = (id?: string) => "IPB-" + (id ?? "").replace(/-/g, "").slice(0, 8).toUpperCase();
+export const maskIban = (iban?: string | null) => (iban ? iban.replace(/^(PA\d\d)-\d{4}-\d{4}-(\d{4})$/, "$1-••••-••••-$2") : "—");
+export const dateLong = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+export const displayName = (p?: { first_name?: string | null; last_name?: string | null; username?: string | null } | null) =>
+  [p?.first_name, p?.last_name].filter(Boolean).join(" ") || p?.username || "";
+
+export type TxRow = { id: string; created_at: string; kind: string; note: string | null; amount: number | string };
+
+export function TxTable({ rows, currency }: { rows: TxRow[]; currency?: string | null }) {
+  if (rows.length === 0) return <Empty>No movements to show.</Empty>;
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="text-left text-xs text-muted-foreground"><tr><th className="px-5 py-3 font-medium">Date</th><th className="font-medium">Type</th><th className="font-medium">Reference</th><th className="px-5 text-right font-medium">Amount</th></tr></thead>
+        <thead className="text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+          <tr><th className="px-5 py-3 font-medium">Date</th><th className="py-3 pr-4 font-medium">Description</th><th className="py-3 pr-4 font-medium">Reference</th><th className="px-5 py-3 text-right font-medium">Amount</th></tr>
+        </thead>
         <tbody>
           {rows.map((t) => (
             <tr key={t.id} className="border-t">
-              <td className="num px-5 py-3 text-muted-foreground">{new Date(t.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</td>
-              <td>{TX_LABELS[t.kind] ?? t.kind}</td>
-              <td className="max-w-xs truncate text-muted-foreground">{t.note ?? "—"}</td>
-              <td className={`num px-5 text-right font-medium ${Number(t.amount) >= 0 ? "text-gain" : "text-loss"}`}>{Number(t.amount) >= 0 ? "+" : ""}{fmt(Number(t.amount))}</td>
+              <td className="num whitespace-nowrap px-5 py-3 text-muted-foreground">{dateLong(t.created_at)}</td>
+              <td className="py-3 pr-4">{TX_LABELS[t.kind] ?? t.kind}</td>
+              <td className="max-w-xs truncate py-3 pr-4 text-muted-foreground">{t.note ?? "—"}</td>
+              <td className={`num whitespace-nowrap px-5 py-3 text-right font-medium ${Number(t.amount) >= 0 ? "text-gain" : ""}`}>{Number(t.amount) >= 0 ? "+" : ""}{fmt(Number(t.amount), currency)}</td>
             </tr>
           ))}
-          {rows.length === 0 && <tr><td colSpan={4} className="py-10 text-center text-muted-foreground">No transactions yet.</td></tr>}
         </tbody>
       </table>
     </div>

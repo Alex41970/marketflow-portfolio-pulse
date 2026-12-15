@@ -1,4 +1,4 @@
-# Self-hosting the Ledgerline client portal
+# Self-hosting the private bank site and client area
 
 This guide is for the company receiving the project. They run it on their own server and their own database account. The developer's account is not involved.
 
@@ -12,7 +12,8 @@ In Lovable, either connect GitHub (Project settings -> Git) and clone the reposi
 
 ## 3. Set up the database
 1. Create a Supabase project.
-2. Open **SQL Editor**, paste the whole of `docs/setup.sql` and click **Run**. This creates every table, permission rule, role and protected function.
+2. Open **SQL Editor**, paste the whole of `docs/setup.sql` and click **Run**. This creates every table, permission rule, role, protected function and the private store for verification documents.
+   - **Already running the earlier client portal on this database?** Do not run `setup.sql` again. Run `docs/upgrade-private-bank.sql` once instead. It can be run more than once safely.
 3. Go to **Authentication -> URL Configuration** and set the Site URL to your domain (for example `https://portal.example.com`). Add `https://portal.example.com/reset-password` to the redirect URLs.
 4. Optionally, set up email sending (Authentication -> SMTP) so confirmation and reset emails come from your own address.
 
@@ -70,6 +71,9 @@ on conflict do nothing;
 3. Log in again. The Administration menu appears.
 
 ## 8. Before going live
-- Replace the MT4/MT5 placeholder server name in the Overview page.
-- Set your wallet and bank details under **Payment settings** in the admin area.
-- The "virtual funds only" banner is in `src/lib/brand.ts`. Handling real client money requires proper licensing in your jurisdiction.
+- Under **Administration -> Funding details**, enter the bank and wallet details clients use to add funds.
+- Under **Administration -> Deposit rates**, replace the starting rates with the bank's real rates.
+- Replace the fee schedule in `src/components/site/Bank.tsx` and the draft wording on the Terms and Privacy pages.
+- Under **Administration -> Branding**, set the footer text, including any regulatory wording that applies to the bank.
+- Virtual cards are balances held inside this system. Issuing cards that work at merchants requires a card issuing provider.
+- Taking client deposits requires the appropriate banking licence in your jurisdiction.

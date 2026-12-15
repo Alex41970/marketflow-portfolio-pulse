@@ -1,123 +1,97 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, BookOpen, Check, Gauge, ShieldCheck, Smartphone } from "lucide-react";
+import { ArrowRight, Banknote, CreditCard, Hash, Landmark, Lock, Scale, TrendingUp, UserRound, Wallet } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { MarketsTable } from "@/components/site/MarketsTable";
-import { LazyChart } from "@/components/ws/LazyChart";
+import { FeatureGrid, KeyValueTable, Section } from "@/components/site/Sections";
+import { ContactForm, FEES } from "@/components/site/Bank";
 import { Button } from "@/components/ui/button";
-import { SimTag } from "@/components/Brand";
 import { BRAND } from "@/lib/brand";
-import { AwardsSection } from "@/components/site/Awards";
-import { useQuotes, quoteOf, fmtP, pct, signed } from "@/lib/market";
+import { useBrand } from "@/lib/useBrand";
+import { IMG } from "@/lib/images";
+
+const DESC = "Private banking from Panama City: multi-currency current accounts, numbered accounts, term deposits and virtual cards.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${BRAND.name} ${BRAND.suffix} — Professional trading` },
-      { name: "description", content: "Professional trading with MetaTrader 4/5 and a secure client portal." },
-      { property: "og:title", content: `${BRAND.name} ${BRAND.suffix}` },
-      { property: "og:description", content: "Professional trading with MetaTrader 4/5 and a secure client portal." },
+      { title: `${BRAND.name} — ${BRAND.suffix}` },
+      { name: "description", content: DESC },
+      { property: "og:title", content: `${BRAND.name} — ${BRAND.suffix}` },
+      { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
 });
 
-function HeroWidget() {
-  const q = quoteOf(useQuotes(), "NOVA");
-  const c = pct(q.price, q.open);
-  return (
-    <div className="dark rounded-lg border border-sidebar-border bg-background p-2 text-foreground shadow-2xl">
-      <div className="flex items-center gap-1.5 px-2 pb-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-loss" /><span className="h-2.5 w-2.5 rounded-full bg-warning" /><span className="h-2.5 w-2.5 rounded-full bg-gain" />
-        <span className="ml-3 text-[11px] text-muted-foreground">{BRAND.name} Workstation</span>
-      </div>
-      <div className="ws-panel p-3">
-        <div className="flex items-baseline justify-between">
-          <div><span className="font-semibold">NOVA</span> <span className="text-xs text-muted-foreground">Nova Robotics</span></div>
-          <SimTag />
-        </div>
-        <div className="num mt-1 flex items-baseline gap-3"><span className="text-2xl">{fmtP(q.price)}</span><span className={c >= 0 ? "text-gain" : "text-loss"}>{signed(c)}%</span></div>
-        <LazyChart symbol="NOVA" range="1M" price={q.price} height={240} />
-      </div>
-    </div>
-  );
-}
+const PRODUCTS = [
+  { icon: Wallet, title: "Multi-currency Current Account", body: "A current account held in US dollars, Panamanian balboas or euros, with wires, statements and a dedicated account identifier." },
+  { icon: Hash, title: "Numbered Account", body: "An account referenced by number rather than by name in day-to-day correspondence, for clients who value reserve." },
+  { icon: TrendingUp, title: "Term Deposit", body: "Fixed-rate deposits across a range of tenors. The rate is set on the day you subscribe and interest is paid at maturity." },
+  { icon: UserRound, title: "Private Banking", body: "A named banker, tiered service from Silver to Private, and arrangements shaped around your affairs." },
+];
 
 function Index() {
+  const b = useBrand();
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <section className="bg-hero text-navy-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.05fr_1fr]">
-          <div>
-            <p className="num text-xs uppercase tracking-[0.2em] text-navy-muted">Global markets</p>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.1] md:text-6xl">The professional's trading desk. Without the risk.</h1>
-            <p className="mt-6 max-w-xl text-lg text-navy-muted">Trade stocks, ETFs, forex and crypto on a workstation built like the ones institutions use.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg"><Link to="/auth" search={{ mode: "signup" }}>Open an account <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
-              <Button asChild size="lg" variant="outline" className="border-navy-muted bg-transparent text-navy-foreground hover:bg-navy-accent hover:text-navy-foreground"><Link to="/platform">Explore the platform</Link></Button>
-            </div>
-            <ul className="mt-8 grid gap-2 text-sm text-navy-muted sm:grid-cols-2">
-              {["Indicative live quotes", "Candlestick charts and depth", "Market and limit orders", "Full portfolio analytics"].map((x) => <li key={x} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />{x}</li>)}
-            </ul>
+      <section className="relative isolate overflow-hidden bg-navy text-navy-foreground">
+        <img src={IMG.skyline} alt="" fetchPriority="high" width={1792} height={1008} className="absolute inset-0 -z-20 size-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-navy/80" />
+        <div className="mx-auto max-w-7xl px-6 py-28 md:py-40">
+          <p className="eyebrow text-gold">{b.suffix || "Private Bank"} · Panama City</p>
+          <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-7xl">{b.tagline}</h1>
+          <div className="hairline-gold mt-8 w-32" />
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-navy-foreground/85">Accounts in dollars, balboas and euros, term deposits and virtual cards, with a private banker who knows your affairs.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild size="lg" variant="gold"><Link to="/auth" search={{ mode: "signup" }}>Open an account <ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="border-navy-foreground/40 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><Link to="/auth">Log in</Link></Button>
           </div>
-          <HeroWidget />
         </div>
       </section>
 
-      <section className="border-b bg-card">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x px-6 md:grid-cols-4">
-          {[["24", "Instruments"], ["4", "Asset classes"], ["24/7", "Client portal"], ["MT4/5", "Platforms"]].map(([n, l]) => (
-            <div key={l} className="px-6 py-8 text-center"><div className="num text-3xl font-medium text-primary">{n}</div><div className="mt-1 text-sm text-muted-foreground">{l}</div></div>
-          ))}
+      <Section eyebrow="Accounts and services" title="Banking arranged around the client" sub="Four services form the core of the relationship. Each is opened from the same registration.">
+        <FeatureGrid cols={4} items={PRODUCTS} />
+      </Section>
+
+      <section className="border-y bg-card">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2">
+          <div>
+            <p className="eyebrow text-gold">Virtual cards</p>
+            <h2 className="mt-3 text-3xl font-semibold">A card you fund when you need it</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Issue a virtual card from your client area, move money onto it from your current account, and freeze it at any moment. Credit cards will follow.</p>
+            <Button asChild variant="outline" className="mt-6"><Link to="/virtual-cards">About virtual cards <ArrowRight /></Link></Button>
+          </div>
+          <div className="mx-auto flex aspect-[1.586] w-full max-w-sm flex-col justify-between rounded-lg border border-navy bg-navy p-6 text-navy-foreground">
+            <div className="flex items-start justify-between"><div><div className="font-serif text-sm font-semibold">{b.name}</div><div className="eyebrow mt-1 text-gold">Virtual card</div></div><CreditCard className="h-6 w-6 text-gold" strokeWidth={1.25} /></div>
+            <div><div className="num text-xl tracking-[0.14em]">•••• •••• •••• ••••</div><div className="mt-4 flex justify-between text-xs"><span className="uppercase tracking-wider opacity-70">Cardholder</span><span className="opacity-70">Valid thru</span></div></div>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="mb-6 flex items-end justify-between">
-          <div><h2 className="text-3xl font-semibold">Markets at a glance</h2><p className="mt-2 text-muted-foreground">Quotes refresh every 1.5 seconds. Prices are indicative only.</p></div>
-          <Link to="/markets" className="hidden text-sm font-medium text-primary md:block">View all markets →</Link>
-        </div>
-        <MarketsTable />
-      </section>
+      <Section eyebrow="Why Panama" title="A jurisdiction built for international clients">
+        <FeatureGrid items={[
+          { icon: Lock, title: "Confidentiality", body: "Panamanian law treats client banking information as confidential. Your affairs are discussed with you and with no one else, within the limits the law sets." },
+          { icon: Banknote, title: "The US dollar as legal tender", body: "The dollar circulates as legal tender alongside the balboa, at par. Clients hold and move dollars without a domestic currency in between." },
+          { icon: Scale, title: "Jurisdictional stability", body: "A long-established international banking centre at the crossing point of the Americas, with a legal system familiar to international counsel." },
+        ]} />
+      </Section>
 
-      <section className="bg-card py-20">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            { i: Gauge, t: "Pro workstation", d: "Multi-panel layout with watchlists, charts, order ticket, depth and time & sales." },
-            { i: BarChart3, t: "Portfolio analytics", d: "Allocation, unrealized P&L and account summary, updated live." },
-            { i: ShieldCheck, t: "Secure funding", d: "Top up and withdraw by crypto or bank wire, reviewed by our team." },
-            { i: Smartphone, t: "Works on any device", d: "A layout that adapts from a trading desk monitor to a phone." },
-          ].map(({ i: I, t, d }) => (
-            <div key={t} className="rounded-lg border p-6 transition-colors hover:border-primary">
-              <I className="h-6 w-6 text-primary" /><h3 className="mt-4 font-semibold">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Section muted eyebrow="Schedule of charges" title="Fees" sub="Charges are stated in US dollars and applied in your base currency.">
+        <KeyValueTable head={["Service", "Basis", "Charge"]} rows={FEES} />
+        <Link to="/fees" className="mt-6 inline-flex items-center gap-1 text-sm text-primary hover:underline">Full schedule <ArrowRight className="h-3.5 w-3.5" /></Link>
+      </Section>
 
-      <AwardsSection />
-
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2">
-        <div>
-          <BookOpen className="h-7 w-7 text-primary" />
-          <h2 className="mt-4 text-3xl font-semibold">Learn by doing</h2>
-          <p className="mt-3 text-muted-foreground">Place orders, watch limit orders fill as prices move, and review every trade in your history. It's the fastest way to understand how a professional platform works.</p>
-          <Button asChild className="mt-6"><Link to="/auth" search={{ mode: "signup" }}>Start practising</Link></Button>
+      <Section eyebrow="Contact" title="Write to the bank">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
+          <ContactForm />
+          <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
+            <div className="flex gap-4"><Landmark className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.25} /><div><div className="font-medium text-foreground">{b.name}</div><div>Panama City, Republic of Panama</div></div></div>
+            <p>Existing clients are asked to write from the address registered with the bank. Please do not include passwords or card details in your message.</p>
+          </div>
         </div>
-        <div className="panel p-6">
-          <div className="text-sm font-semibold">Illustrative pricing</div>
-          <table className="mt-4 w-full text-sm">
-            <tbody className="divide-y">
-              {[["Stocks & ETFs", "€0.005 / share (indicative)"], ["Forex", "0.2 bps (indicative)"], ["Crypto", "0.18% (indicative)"], ["Account minimum", "€0"]].map(([a, b]) => (
-                <tr key={a}><td className="py-3 text-muted-foreground">{a}</td><td className="num py-3 text-right">{b}</td></tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-xs text-muted-foreground">Fees shown are indicative.</p>
-        </div>
-      </section>
+      </Section>
       <SiteFooter />
     </div>
   );

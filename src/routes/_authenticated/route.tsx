@@ -2,14 +2,16 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { CreditCard, History, Inbox, LayoutDashboard, LogOut, Moon, PieChart, Shield, Sun, User, ScrollText, Wallet, Palette } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, CreditCard, FileCheck2, FileText, Inbox, Landmark, LayoutDashboard, LogOut, Mail, Palette, Percent, ScrollText, Settings, Shield, TrendingUp, Users, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
-import { useBrand } from "@/lib/useBrand";
-import { accountNo } from "@/components/portal/Portal";
+import { setActiveCurrency } from "@/lib/currency";
+import { Brand } from "@/components/Brand";
+import { Pill, TIER_LABEL, displayName } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -20,17 +22,35 @@ export const Route = createFileRoute("/_authenticated")({
   component: Shell,
 });
 
+const LINKS = [
+  { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { to: "/accounts", label: "Accounts", icon: Landmark },
+  { to: "/cards", label: "Cards", icon: CreditCard },
+  { to: "/transfers", label: "Transfers", icon: ArrowLeftRight },
+  { to: "/beneficiaries", label: "Beneficiaries", icon: Users },
+  { to: "/statements", label: "Statements", icon: FileText },
+  { to: "/deposits", label: "Term Deposits", icon: TrendingUp },
+  { to: "/documents", label: "Documents", icon: FileCheck2 },
+  { to: "/settings", label: "Settings", icon: Settings },
+] as const;
+const ADMIN_LINKS = [
+  { to: "/admin", label: "Clients & funds", icon: Shield },
+  { to: "/admin/requests", label: "Transfer requests", icon: Inbox },
+  { to: "/admin/documents", label: "Document review", icon: FileCheck2 },
+  { to: "/admin/rates", label: "Deposit rates", icon: Percent },
+  { to: "/admin/payments", label: "Funding details", icon: Wallet },
+  { to: "/admin/enquiries", label: "Enquiries", icon: Mail },
+  { to: "/admin/audit", label: "Audit log", icon: ScrollText },
+  { to: "/admin/branding", label: "Branding", icon: Palette },
+] as const;
+
 function Shell() {
-  const { data } = useAccount();
-  const [dark, setDark] = useState(false);
+  const { data, isLoading } = useAccount();
   const qc = useQueryClient();
   const navigate = useNavigate();
+  setActiveCurrency(data?.profile?.base_currency);
 
-  useEffect(() => {
-    if (localStorage.getItem("portal-theme") === "dark") setDark(true);
-    void supabase.rpc("touch_seen");
-  }, []);
-  const toggle = () => { setDark(!dark); localStorage.setItem("portal-theme", dark ? "light" : "dark"); };
+  useEffect(() => { void supabase.rpc("touch_seen"); }, []);
 
   async function signOut() {
     await qc.cancelQueries();
@@ -39,71 +59,72 @@ function Shell() {
     navigate({ to: "/auth", replace: true });
   }
 
-  const links = [
-    { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
-    { to: "/portfolio", label: "Portfolio", icon: PieChart },
-    { to: "/funding", label: "Funding", icon: Wallet },
-    { to: "/history", label: "Transactions", icon: History },
-    { to: "/account", label: "Account", icon: User },
-  ] as const;
-  const adminLinks = [
-    { to: "/admin", label: "Users & funds", icon: Shield },
-    { to: "/admin/requests", label: "Funding requests", icon: Inbox },
-    { to: "/admin/payments", label: "Payment settings", icon: CreditCard },
-    { to: "/admin/audit", label: "Audit log", icon: ScrollText },
-    { to: "/admin/branding", label: "Branding", icon: Palette },
-  ] as const;
-  const { data: pendingCount } = useQuery({
-    queryKey: ["funding-pending-count"],
+  const { data: pending } = useQuery({
+    queryKey: ["admin-pending-counts"],
     enabled: !!data?.isAdmin,
     refetchInterval: 30000,
-    queryFn: async () => (await supabase.from("funding_requests").select("id", { count: "exact", head: true }).eq("status", "pending")).count ?? 0,
+    queryFn: async () => {
+      const [r, d] = await Promise.all([
+        supabase.from("funding_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
+        supabase.from("kyc_documents").select("id", { count: "exact", head: true }).eq("status", "under_review"),
+      ]);
+      return { "/admin/requests": r.count ?? 0, "/admin/documents": d.count ?? 0 } as Record<string, number>;
+    },
   });
-  const navCls = "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-navy-muted transition-colors hover:bg-navy-accent hover:text-navy-foreground";
-  const name = [data?.profile?.first_name, data?.profile?.last_name].filter(Boolean).join(" ") || data?.profile?.username || "";
-  const BRAND = useBrand();
+  const navCls = "flex items-center gap-3 border-l-2 border-transparent px-4 py-2.5 text-sm text-navy-muted transition-colors hover:bg-navy-accent hover:text-navy-foreground";
+  const active = { className: "!border-gold bg-navy-accent !text-navy-foreground" };
+  const name = displayName(data?.profile);
+  const initials = name.split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase() || "?";
 
   return (
-    <div className={`${dark ? "dark" : ""} flex h-screen flex-col bg-background text-foreground`}>
-      <div className="flex min-h-0 flex-1">
-        <aside className="flex w-16 shrink-0 flex-col bg-navy text-navy-foreground md:w-64">
-          <Link to="/" className="flex h-16 items-center gap-3 border-b border-navy-accent px-4">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary font-semibold text-primary-foreground">{BRAND.mark}</span>
-            <span className="hidden leading-tight md:block"><span className="block text-sm font-semibold">{BRAND.name}</span><span className="block text-[11px] text-navy-muted">Client portal</span></span>
-          </Link>
-          <nav className="flex flex-1 flex-col gap-1 p-3">
-            {links.map(({ to, label, icon: I }) => (
-              <Link key={to} to={to} activeOptions={{ exact: true }} className={navCls} activeProps={{ className: "bg-navy-accent !text-navy-foreground" }}>
-                <I className="h-4 w-4 shrink-0" /><span className="hidden md:inline">{label}</span>
-              </Link>
-            ))}
-            {data?.isAdmin && (
-              <>
-                <div className="mt-6 hidden px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-navy-muted md:block">Administration</div>
-                {adminLinks.map(({ to, label, icon: I }) => (
-                  <Link key={to} to={to} activeOptions={{ exact: true }} className={navCls} activeProps={{ className: "bg-navy-accent !text-navy-foreground" }}>
-                    <I className="h-4 w-4 shrink-0" /><span className="hidden md:inline">{label}</span>
-                    {to === "/admin/requests" && !!pendingCount && <span className="ml-auto hidden rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground md:inline">{pendingCount}</span>}
-                  </Link>
-                ))}
-              </>
-            )}
-          </nav>
-          <button onClick={signOut} className={`${navCls} m-3`}><LogOut className="h-4 w-4 shrink-0" /><span className="hidden md:inline">Sign out</span></button>
-        </aside>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex h-16 shrink-0 items-center justify-between border-b bg-card px-6">
-            <div className="text-sm text-muted-foreground">Account <span className="num font-medium text-foreground">{accountNo(data?.user.id)}</span></div>
-            <div className="flex items-center gap-3">
-              <button onClick={toggle} aria-label="Toggle theme" className="rounded-lg p-2 text-muted-foreground hover:bg-muted">{dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
-              <div className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-sm font-semibold uppercase text-accent-foreground">{name.slice(0, 1) || "?"}</span>
-                <span className="hidden text-sm font-medium sm:inline">{name}</span>
-              </div>
-            </div>
-          </header>
-          <main className="min-w-0 flex-1 overflow-auto bg-muted/40 p-4 md:p-8"><div className="mx-auto max-w-7xl"><Outlet /></div></main>
-        </div>
+    <div className="flex h-screen bg-background text-foreground print:h-auto">
+      <aside className="no-print flex w-14 shrink-0 flex-col bg-navy text-navy-foreground md:w-64">
+        <Link to="/" className="flex h-[72px] shrink-0 items-center border-b border-sidebar-border px-2.5 md:px-5">
+          <span className="md:hidden"><Brand compact /></span><span className="hidden md:block"><Brand /></span>
+        </Link>
+        <nav className="flex flex-1 flex-col overflow-y-auto py-4">
+          {LINKS.map(({ to, label, icon: I }) => (
+            <Link key={to} to={to} className={navCls} activeProps={active} title={label}>
+              <I className="h-4 w-4 shrink-0" strokeWidth={1.5} /><span className="hidden md:inline">{label}</span>
+            </Link>
+          ))}
+          {data?.isAdmin && (
+            <>
+              <div className="eyebrow mt-6 hidden px-5 pb-2 text-gold md:block">Administration</div>
+              <div className="mx-4 mt-6 border-t border-sidebar-border md:hidden" />
+              {ADMIN_LINKS.map(({ to, label, icon: I }) => (
+                <Link key={to} to={to} activeOptions={{ exact: true }} className={navCls} activeProps={active} title={label}>
+                  <I className="h-4 w-4 shrink-0" strokeWidth={1.5} /><span className="hidden md:inline">{label}</span>
+                  {!!pending?.[to] && <span className="num ml-auto hidden rounded-sm bg-gold px-1.5 text-[11px] font-semibold text-gold-foreground md:inline">{pending[to]}</span>}
+                </Link>
+              ))}
+            </>
+          )}
+        </nav>
+        <button onClick={signOut} className={`${navCls} border-t border-sidebar-border py-4`}><LogOut className="h-4 w-4 shrink-0" strokeWidth={1.5} /><span className="hidden md:inline">Sign out</span></button>
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="no-print flex h-[72px] shrink-0 items-center justify-between gap-4 border-b bg-card px-5 md:px-8">
+          <div className="min-w-0 text-sm text-muted-foreground"><span className="hidden sm:inline">Client area · </span><span className="num text-foreground">{data?.profile?.iban ?? ""}</span></div>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-3 rounded px-2 py-1.5 text-left hover:bg-muted">
+              <span className="hidden text-right leading-tight sm:block"><span className="block text-sm font-medium">{name}</span></span>
+              <Pill tone="gold">{TIER_LABEL[data?.profile?.tier ?? "silver"] ?? "Silver"}</Pill>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-navy text-xs font-semibold text-navy-foreground">{initials}</span>
+              <ChevronDown className="h-4 w-4 text-muted-foreground" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel className="font-normal"><div className="font-medium">{name}</div><div className="truncate text-xs text-muted-foreground">{data?.profile?.email}</div></DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild><Link to="/settings">Settings</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link to="/documents">Documents</Link></DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={signOut}>Sign out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </header>
+        <main className="min-w-0 flex-1 overflow-auto p-5 md:p-10 print:overflow-visible print:p-0">{/* Pages wait for the profile so amounts never flash in the wrong currency. */}
+          <div className="mx-auto max-w-6xl">{!isLoading && <Outlet />}</div></main>
       </div>
       {data?.profile?.must_change_password && <ForceChange />}
     </div>
@@ -128,7 +149,7 @@ function ForceChange() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Choose a new password</DialogTitle>
-          <DialogDescription>You signed in with a temporary password set by an administrator. We recommend setting your own.</DialogDescription>
+          <DialogDescription>You signed in with a temporary password issued by the bank. Please set your own.</DialogDescription>
         </DialogHeader>
         <Input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="New password" />
         <div className="flex gap-2"><Button variant="outline" className="flex-1" onClick={() => setOpen(false)}>Later</Button><Button className="flex-1" onClick={save}>Save password</Button></div>

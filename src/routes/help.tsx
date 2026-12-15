@@ -1,100 +1,51 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { BookOpen, Clock, CreditCard, KeyRound, LineChart, Mail, MessageCircle, PlayCircle, Search, ShieldCheck, UserCircle } from "lucide-react";
-import { ContentPage, Faq, ImageCards, Photo, Section, Split, Steps, pageHead } from "@/components/site/Sections";
-import { Button } from "@/components/ui/button";
+import { ContentPage, Faq, Section, pageHead } from "@/components/site/Sections";
 import { Input } from "@/components/ui/input";
-import { IMG } from "@/lib/images";
 
 export const Route = createFileRoute("/help")({
-  head: () => pageHead("Help centre", "Guides, FAQs and support for accounts, trading, passwords and the platform.", "/help"),
+  head: () => pageHead("Help centre", "Answers on accounts, transfers, cards, term deposits, documents and passwords.", "/help"),
   component: Page,
 });
 
-const CATS = [
-  { i: UserCircle, t: "Account", d: "Sign-up, profile and preview balances", n: 8 },
-  { i: LineChart, t: "Trading", d: "Orders, positions and charts", n: 14 },
-  { i: KeyRound, t: "Login & passwords", d: "Resets and temporary passwords", n: 6 },
-  { i: CreditCard, t: "Virtual funds", d: "Balances, bonuses and adjustments", n: 7 },
-  { i: ShieldCheck, t: "Security", d: "How your data is protected", n: 5 },
-];
-
 const FAQ: [string, string, string][] = [
-  ["Account", "How do I open a account?", "Click 'Open account', choose Personal or Business, enter your name, email and phone number, create and confirm your password, and agree to the Terms and Conditions and Privacy Notice. Confirm your email if requested."],
-  ["Account", "Why do I have to accept a disclaimer?", "To make sure everyone understands that all funds, prices and news are indicative before they start trading."],
-  ["Account", "Can I change my username?", "Not in the pilot. Contact support if you need it changed."],
-  ["Account", "How do I switch between dark and light mode?", "Use the sun/moon icon in the top bar of the workstation. Your choice is remembered on that device."],
-  ["Trading", "What's the difference between a market and a limit order?", "A market order fills immediately at the current indicative price. A limit order waits until the price reaches your limit, then fills automatically."],
-  ["Trading", "How do I cancel a limit order?", "Open the Orders tab at the bottom of the Trade screen and click Cancel next to any working order."],
-  ["Trading", "Why was my order rejected?", "Usually because there wasn't enough virtual cash for a buy, or you tried to sell more units than you hold."],
-  ["Trading", "What do the green and red flashes mean?", "A green flash means the price just ticked up; red means it ticked down."],
-  ["Trading", "How is profit and loss calculated?", "Unrealized P&L is the difference between the live price and your average cost, multiplied by your position size."],
-  ["Trading", "Can I short sell?", "Not in the preview. You can only sell units you already hold."],
-  ["Login & passwords", "I forgot my password.", "Use 'Forgot password?' on the login page to receive a reset link by email."],
-  ["Login & passwords", "I was given a temporary password.", "Sign in with it and you'll be asked to choose a new password straight away."],
-  ["Login & passwords", "I didn't receive my confirmation email.", "Check your spam folder. If it's not there, sign up again with the same email to resend it."],
-  ["Virtual funds", "Can I withdraw my balance?", "No. Balances are virtual and have no cash value."],
-  ["Virtual funds", "Can my balance be topped up?", "An administrator can add virtual credits or practice bonuses to your account."],
-  ["Virtual funds", "What is a practice bonus?", "Extra virtual credit awarded by an administrator, for example for competitions or classes."],
-  ["Security", "Who can see my data?", "Only you, and administrators for support purposes. Every admin change is recorded in an audit log."],
-  ["Security", "Can support see my password?", "No. Passwords are hashed. Support can only send a reset link or set a temporary password."],
+  ["Accounts", "How do I open an account?", "Choose Open an account and complete the three steps: your personal details, your account type and base currency, and a password. Confirm your email address if asked, then sign in."],
+  ["Accounts", "Which currencies can I hold?", "You choose one base currency when you register: US dollars, Panamanian balboas or euros. Your balances are shown in that currency and are not converted."],
+  ["Accounts", "Where do I find my account identifier?", "It is shown at the top of your client area and under Accounts, Detail."],
+  ["Accounts", "What is the difference between available and ledger balance?", "The ledger balance is what is booked on your account. The available balance deducts outgoing transfers that are waiting to be released."],
+  ["Transfers", "How do I add funds?", "Open Transfers, choose Add funds, and send the payment using the instructions shown. Then notify the bank on the same screen. Your account is credited once the payment is confirmed."],
+  ["Transfers", "How do I send a wire?", "Open Transfers, choose Outgoing transfer, select or enter the beneficiary, and give the amount, reference and execution date."],
+  ["Transfers", "Why is my wire marked Awaiting approval?", "Wires above 10,000 are held for approval. Your balance is debited when the bank releases the transfer."],
+  ["Transfers", "What is a beneficiary?", "A payee you have saved so that you need not enter their details each time. Manage them under Beneficiaries."],
+  ["Cards", "How do I get a virtual card?", "Open Cards and choose New virtual card. You may hold up to three."],
+  ["Cards", "How do I put money on a card?", "Choose Add money on the card, or use Transfers, Between my accounts. The transfer is immediate."],
+  ["Cards", "What does freezing a card do?", "A frozen card cannot be funded or emptied until you unfreeze it."],
+  ["Cards", "Are credit cards available?", "Not yet. Credit cards are in preparation and will appear under Cards."],
+  ["Term deposits", "How is interest calculated?", "Simple interest at the annual rate fixed on the day you open the deposit, for the full term, paid at maturity together with your principal."],
+  ["Term deposits", "Can I close a deposit early?", "Yes. The principal is returned to your current account and the interest is forfeited."],
+  ["Documents", "Which documents does the bank need?", "A passport, a utility bill and proof of residence. Upload each under Documents as a JPG, PNG, WebP or PDF of up to 10 MB."],
+  ["Documents", "My document was rejected. What now?", "The reason is shown on the document. Upload a replacement and it returns to review."],
+  ["Passwords", "I have forgotten my password.", "Choose Forgot password on the sign-in page to receive a reset link by email."],
+  ["Passwords", "I was given a temporary password.", "Sign in with it and you will be asked to choose your own."],
 ];
-
-const GUIDES = [
-  { img: IMG.traderDesk, tag: "Getting started", title: "A 5-minute tour of the workstation", body: "Learn where everything is: watchlists, chart, order ticket, depth and the blotter.", meta: "Video guide · 5 min" },
-  { img: IMG.mobileHand, tag: "Trading", title: "Placing your first limit order", body: "Set a price, confirm the order, and watch it fill as the indicative market moves.", meta: "Step-by-step · 4 min" },
-  { img: IMG.educationStudy, tag: "Portfolio", title: "Reading your portfolio analytics", body: "Understand allocation, weights, unrealized P&L and your activity history.", meta: "Article · 6 min" },
-];
+const CATS = [...new Set(FAQ.map((f) => f[0]))];
 
 function Page() {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<string | null>(null);
-  const rows = FAQ.filter(([c, a, b]) => (!cat || c === cat) && (a + b).toLowerCase().includes(q.toLowerCase()));
+  const match = (f: [string, string, string]) => !q.trim() || (f[1] + " " + f[2]).toLowerCase().includes(q.trim().toLowerCase());
+  const any = FAQ.some(match);
   return (
-    <ContentPage eyebrow="Support" title="How can we help?" sub="Search guides and answers, browse by topic, or get in touch with our support team." crumbs={["Support", "Help centre"]} image={IMG.supportAgent} cta={false}>
+    <ContentPage eyebrow="Help centre" title="Answers for clients" sub="Find guidance on your accounts, transfers, cards, deposits and documents." cta={false}>
       <Section>
-        <div className="relative mx-auto mb-10 max-w-2xl">
-          <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search for answers, e.g. 'limit order'" className="h-14 pl-12 text-base" />
-        </div>
-        <div className="grid gap-4 md:grid-cols-5">
-          {CATS.map(({ i: I, t, d, n }) => (
-            <button key={t} onClick={() => setCat(cat === t ? null : t)} className={`panel p-5 text-left transition-colors ${cat === t ? "ring-2 ring-primary" : "hover:border-primary"}`}>
-              <I className="h-5 w-5 text-primary" /><div className="mt-3 text-sm font-semibold">{t}</div><div className="mt-1 text-xs text-muted-foreground">{d}</div>
-              <div className="mt-3 text-xs text-primary">{n} articles</div>
-            </button>
-          ))}
-        </div>
-      </Section>
-
-      <Section title={cat ? `${cat} questions` : "Popular questions"} sub={`${rows.length} answers`} muted>
-        {rows.length ? <Faq items={rows.map(([, a, b]) => [a, b])} /> : <p className="text-muted-foreground">No results. Try another search or <Link to="/contact" className="text-primary">contact us</Link>.</p>}
-      </Section>
-
-      <Section title="Featured guides" sub="Hands-on walkthroughs for the most common tasks.">
-        <ImageCards items={GUIDES} />
-      </Section>
-
-      <Section title="Getting started checklist" muted>
-        <Steps items={[
-          { title: "Create and confirm your account", body: "Sign up, then click the link in your confirmation email to activate your account." },
-          { title: "Accept the disclaimer", body: "Confirm you understand that all funds and prices are indicative before entering the workstation." },
-          { title: "Place your first trade", body: "Pick an instrument from the watchlist, review the order ticket and transmit your order." },
-        ]} />
-      </Section>
-
-      <Section>
-        <Split title="Still need help?" body="Our support team can help with account access, virtual balance adjustments and anything else about the platform." bullets={["Email support, Mon–Fri 08:00–18:00 GMT (sample hours)", "Typical response within one business day", "Priority support for institutional partners"]} visual={<Photo src={IMG.supportAgent} alt="Support specialist with headset" />} />
-        <div className="grid gap-4 md:grid-cols-4">
-          {[[Mail, "Email us", "support@example.com"], [MessageCircle, "Live chat", "Coming soon"], [BookOpen, "Education", "Free courses"], [Clock, "Status", "All systems operational"]].map(([I, t, d]) => {
-            const Icon = I as typeof Mail;
-            return <div key={t as string} className="panel flex items-center gap-4 p-5"><Icon className="h-5 w-5 text-primary" /><div><div className="text-sm font-semibold">{t as string}</div><div className="text-xs text-muted-foreground">{d as string}</div></div></div>;
+        <div className="max-w-xl"><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the help centre" aria-label="Search the help centre" className="h-11" /></div>
+        <div className="mt-12 space-y-12">
+          {CATS.map((c) => {
+            const items = FAQ.filter((f) => f[0] === c && match(f));
+            return items.length ? <div key={c}><h2 className="text-2xl font-semibold">{c}</h2><div className="mt-5"><Faq items={items.map((f) => [f[1], f[2]])} /></div></div> : null;
           })}
+          {!any && <p className="text-sm text-muted-foreground">No answers match your search.</p>}
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild><Link to="/contact">Contact support</Link></Button>
-          <Button asChild variant="outline"><Link to="/education"><PlayCircle className="mr-1 h-4 w-4" />Browse courses</Link></Button>
-        </div>
+        <p className="mt-12 text-sm text-muted-foreground">Still need assistance? <Link to="/contact" className="text-primary hover:underline">Write to the bank</Link>.</p>
       </Section>
     </ContentPage>
   );

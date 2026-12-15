@@ -1,45 +1,40 @@
-import { IMG } from "@/lib/images";
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertTriangle, Database, Eye, KeyRound, Lock, ScrollText } from "lucide-react";
-import { ContentPage, Faq, FeatureGrid, ImageCards, Photo, Section, Split, Testimonials, pageHead } from "@/components/site/Sections";
-import { BRAND } from "@/lib/brand";
+import { Eye, FileCheck2, KeyRound, Lock, ScrollText, ShieldCheck } from "lucide-react";
+import { ContentPage, Faq, FeatureGrid, Photo, Section, Split, pageHead } from "@/components/site/Sections";
+import { IMG } from "@/lib/images";
 
 export const Route = createFileRoute("/security")({
-  head: () => pageHead("Security", "How accounts and data are protected in the trading platform.", "/security"),
+  head: () => pageHead("Security", "How the bank protects your account, your documents and your instructions.", "/security"),
   component: Page,
 });
 
 function Page() {
   return (
-    <ContentPage image={IMG.securityLock} eyebrow="Support" title="Security and data protection" sub="How we keep accounts safe, and what you can do to help." crumbs={["Support", "Security"]}>
-      <Section title="Account protection">
+    <ContentPage eyebrow="Security" title="Protection of your account and your information" sub="How access is controlled, how instructions are checked, and what the bank will never ask of you.">
+      <Section eyebrow="Access" title="Your account">
         <FeatureGrid items={[
-          { icon: KeyRound, title: "Secure passwords", body: "Passwords are hashed and never visible to anyone — including administrators." },
-          { icon: Lock, title: "Email confirmation", body: "New accounts must confirm their email before they can sign in." },
-          { icon: Eye, title: "Temporary passwords", body: "If support issues a temporary password, you must change it at your next login." },
+          { icon: KeyRound, title: "Passwords", body: "Passwords are stored in hashed form. No member of the bank's staff can read yours." },
+          { icon: Lock, title: "Confirmed email", body: "A new account is opened only once its email address has been confirmed." },
+          { icon: Eye, title: "Temporary passwords", body: "If the bank issues a temporary password, you are required to replace it when you next sign in." },
         ]} />
       </Section>
-      <Section title="Data handling" muted>
+      <Section muted eyebrow="Controls" title="Your funds and documents">
         <FeatureGrid items={[
-          { icon: Database, title: "Row-level access", body: "Every database request is checked so users can only read their own records." },
-          { icon: ScrollText, title: "Audit logging", body: "Each admin adjustment to funds, bonuses or passwords is logged with author and reason." },
-          { icon: Lock, title: "Server-side controls", body: "Balances can only change through protected server functions, never directly from the browser." },
+          { icon: ShieldCheck, title: "Released by the bank", body: "An outgoing wire debits your account only when the bank releases it. Wires above 10,000 are held for approval." },
+          { icon: FileCheck2, title: "Private documents", body: "Verification documents are stored privately. They are visible to you and to the bank's review team only." },
+          { icon: ScrollText, title: "Audit trail", body: "Every action taken by the bank on your account is recorded with its author and reason." },
         ]} />
       </Section>
       <Section>
-        <div className="panel flex gap-4 border-warning p-6">
-          <AlertTriangle className="h-6 w-6 shrink-0 text-warning-foreground" />
-          <div><div className="font-semibold">Important notice</div><p className="mt-1 text-sm text-muted-foreground">{BRAND.disclaimer} We will never ask you to deposit money or share bank details. If anyone does, it isn't us.</p></div>
-        </div>
+        <Split title="What the bank will never ask" body="Be cautious of any message that claims to come from the bank and presses you to act quickly." bullets={["Your password or a card security code, by email or telephone", "A payment to an account not shown in your client area", "Remote access to your computer or telephone"]} visual={<Photo src={IMG.securityLock} alt="A secured vault door" />} />
       </Section>
-      <Section title="Security FAQs" muted>
+      <Section muted eyebrow="Questions" title="Security in brief">
         <Faq items={[
-          ["Can an administrator see my password?", "No. Administrators can send a reset link or set a temporary password, but they can never view your existing one."],
-          ["How do I report a security issue?", "Use the contact page and mark your message as a security report."],
-          ["Is my data shared?", "No. Account data is used only to run the platform."],
+          ["Can the bank see my password?", "No. The bank can send you a reset link or issue a temporary password, but cannot read the one you have set."],
+          ["Who can see my documents?", "You and the bank's review team. Files are held in private storage and opened through short-lived links."],
+          ["How do I report a concern?", "Use the contact form and choose Existing client as the subject. Do not include passwords or card details."],
         ]} />
       </Section>
-    <Section><Split title="Defence in depth" body="Protection happens at every layer: secure sign-in, server-side checks on every request, database-level access rules and an audit trail for admin actions." visual={<Photo src={IMG.securityLock} alt="Glowing padlock" />} /></Section>
     </ContentPage>
   );
 }

@@ -6,3 +6,4 @@ export function applyAdjustment(current: number, delta: number, reason: string) 
   if (next < 0) return { ok: false as const, error: "Result would be negative" };
   return { ok: true as const, next };
 }
+export const STARTING_BALANCE = 0;

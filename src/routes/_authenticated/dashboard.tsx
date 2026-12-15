@@ -1,86 +1,83 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { ActivityMix, BalanceHistory, CashFlow, EquityDonut, FundingGauge, Sparkline } from "@/components/portal/OverviewCharts";
-import { Apple, ArrowRight, Clock, Gift, Landmark, Monitor, Smartphone, Wallet } from "lucide-react";
-import { useAccount, useTransactions } from "@/hooks/use-account";
-import { Card, PageTitle, StatCard, TX_LABELS, TxTable, accountNo, balanceCurve } from "@/components/portal/Portal";
+import { ArrowRight } from "lucide-react";
+import { useAccount, useBalances, useKycDocs, useTermDeposits, useTransactions } from "@/hooks/use-account";
+import { BalanceHistory } from "@/components/portal/OverviewCharts";
+import { Card, PageTitle, Pill, TxTable, dateLong } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
-import { fmt } from "@/lib/market";
-import { useBrand } from "@/lib/useBrand";
+import { fmt, CURRENCY_NAMES, type Currency } from "@/lib/currency";
+import { kycStatus } from "@/lib/kyc";
+import { maturityInterest } from "@/lib/deposits";
+import { pageMeta } from "@/lib/head";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Client portal — Overview — Ledgerline Markets" }, { name: "description", content: "Account overview: balance, bonus and recent activity." }, { property: "og:title", content: "Client portal — Overview — Ledgerline Markets" }, { property: "og:description", content: "Account overview: balance, bonus and recent activity." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => pageMeta("Overview", "Balances, recent movements and account status."),
   component: Overview,
 });
 
-const DOWNLOADS = [
-  { label: "MT5 for Windows", href: "https://www.metatrader5.com/en/download", icon: Monitor },
-  { label: "MT5 for Mac", href: "https://www.metatrader5.com/en/download", icon: Apple },
-  { label: "MT5 for iOS / Android", href: "https://www.metatrader5.com/en/mobile-trading", icon: Smartphone },
-  { label: "MT4 (all platforms)", href: "https://www.metatrader4.com/en/download", icon: Monitor },
-];
-
 function Overview() {
-  const brand = useBrand();
   const { data } = useAccount();
   const { data: tx = [] } = useTransactions();
+  const { data: docs = [] } = useKycDocs();
+  const { data: deposits = [] } = useTermDeposits();
+  const b = useBalances();
   const p = data?.profile;
-  const bal = Number(p?.virtual_balance ?? 0);
-  const bonus = Number(p?.bonus ?? 0);
-  const curve = balanceCurve(tx);
-  const last = tx[0];
-  const spark = curve.slice(-20).map((c) => c.v);
-  const { data: reqs = [] } = useQuery({
-    queryKey: ["my-funding-requests", data?.user.id],
-    enabled: !!data?.user.id,
-    queryFn: async () => (await supabase.from("funding_requests").select("kind,status,amount").eq("user_id", data!.user.id)).data ?? [],
-  });
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const cur = (p?.base_currency ?? "USD") as Currency;
+  const kyc = kycStatus(docs);
+  const next = deposits.filter((d) => d.status === "active").sort((x, y) => x.matures_at.localeCompare(y.matures_at))[0];
+  const parts = [["Current account", b.ledger], ["Virtual cards", b.onCards], ["Term deposits", b.inDeposits], ...(b.promo > 0 ? [["Promotional credit", b.promo] as const] : [])] as const;
 
   return (
     <div>
-      <PageTitle title={`${greet}${(p?.first_name || p?.username) ? `, ${p?.first_name || p?.username}` : ""}`} sub={`Account ${accountNo(data?.user.id)} · EUR`} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard accent icon={Landmark} label="Total equity" value={fmt(bal + bonus)} hint="Balance + bonus"><Sparkline values={spark} color="var(--navy-muted)" /></StatCard>
-        <StatCard icon={Wallet} label="Account balance" value={fmt(bal)} hint="Available funds"><Sparkline values={spark} /></StatCard>
-        <StatCard icon={Gift} label="Bonus" value={fmt(bonus)} hint={bonus > 0 ? "Active bonus" : "No active bonus"} />
-        <StatCard icon={Clock} label="Last activity" value={last ? new Date(last.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) : "—"} hint={last ? TX_LABELS[last.kind] ?? last.kind : "No activity yet"} />
-      </div>
+      <PageTitle title={p?.first_name ? `Good day, ${p.first_name}` : "Overview"} sub={`${p?.product === "numbered" ? "Numbered account" : "Current account"} · ${cur} (${CURRENCY_NAMES[cur]})`}
+        right={<><Button asChild variant="outline"><Link to="/transfers" search={{ tab: "add" }}>Add funds</Link></Button><Button asChild variant="gold"><Link to="/transfers" search={{ tab: "send" }}>New transfer</Link></Button></>} />
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <section className="grid gap-px overflow-hidden rounded border bg-border lg:grid-cols-[1.4fr_1fr]">
+        <div className="bg-navy p-8 text-navy-foreground">
+          <div className="eyebrow text-gold">Total balance</div>
+          <div className="figure-serif mt-4 break-words text-4xl font-semibold md:text-5xl">{fmt(b.total)}</div>
+          <div className="hairline-gold mt-6 w-24" />
+          <dl className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div><dt className="text-xs text-navy-muted">Available balance</dt><dd className="num mt-1 text-lg">{fmt(b.available)}</dd></div>
+            <div><dt className="text-xs text-navy-muted">Ledger balance</dt><dd className="num mt-1 text-lg">{fmt(b.ledger)}</dd></div>
+          </dl>
+          {b.pendingOut > 0 && <p className="mt-4 text-xs text-navy-muted">{fmt(b.pendingOut)} is reserved for outgoing transfers awaiting release.</p>}
+        </div>
+        <div className="bg-card p-8">
+          <div className="eyebrow text-muted-foreground">Where your funds are held</div>
+          <ul className="mt-4 divide-y">
+            {parts.map(([l, v]) => (
+              <li key={l} className="flex items-baseline justify-between gap-4 py-3 text-sm"><span className="text-muted-foreground">{l}</span><span className="num font-medium">{fmt(v)}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <BalanceHistory tx={tx} />
-        <EquityDonut balance={bal} bonus={bonus} />
-      </div>
-
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
-        <CashFlow tx={tx} />
-        <ActivityMix tx={tx} />
-      </div>
-
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
-        <FundingGauge reqs={reqs} />
-        <Card title="Trading platforms" className="xl:col-span-2">
-          <div className="space-y-4 p-5">
-            <p className="text-sm text-muted-foreground">All trading takes place in <span className="font-medium text-foreground">MetaTrader 4</span> or <span className="font-medium text-foreground">MetaTrader 5</span>. Log in with your trading credentials to place and manage orders.</p>
-            <div className="rounded-lg bg-muted p-3 text-xs">
-              <div className="flex justify-between"><span className="text-muted-foreground">Server</span><span className="num">{brand.name.replace(/\s+/g, "")}-Live</span></div>
-              <div className="mt-1 flex justify-between"><span className="text-muted-foreground">Login</span><span className="num">{accountNo(data?.user.id)}</span></div>
+        <div className="grid content-start gap-6">
+          <Card title="KYC status" right={<Pill tone={kyc.key === "verified" ? "good" : kyc.key === "action" ? "bad" : "wait"}>{kyc.label}</Pill>}>
+            <div className="p-5 text-sm text-muted-foreground">
+              {kyc.key === "verified" ? "Your identity and residence documents are approved." : "A passport, a utility bill and proof of residence are required to complete verification."}
+              <div className="mt-3"><Link to="/documents" className="inline-flex items-center gap-1 text-primary hover:underline">{kyc.key === "verified" ? "View documents" : "Go to documents"} <ArrowRight className="h-3.5 w-3.5" /></Link></div>
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {DOWNLOADS.map(({ label, href, icon: I }) => (
-                <Button key={label} asChild variant="outline" className="justify-start"><a href={href} target="_blank" rel="noreferrer"><I className="mr-2 h-4 w-4" />{label}</a></Button>
-              ))}
+          </Card>
+          <Card title="Next deposit maturity">
+            <div className="p-5 text-sm">
+              {next ? (
+                <>
+                  <div className="figure-serif text-2xl font-semibold">{dateLong(next.matures_at)}</div>
+                  <p className="mt-2 text-muted-foreground">{fmt(Number(next.principal))} at {Number(next.rate).toFixed(2)}% · interest at maturity {fmt(maturityInterest(Number(next.principal), Number(next.rate), next.tenor_months))}</p>
+                </>
+              ) : <p className="text-muted-foreground">You have no active term deposits.</p>}
+              <div className="mt-3"><Link to="/deposits" className="inline-flex items-center gap-1 text-primary hover:underline">Term deposits <ArrowRight className="h-3.5 w-3.5" /></Link></div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
       </div>
 
-      <Card title="Recent transactions" className="mt-6" right={<Link to="/history" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">View all <ArrowRight className="h-3.5 w-3.5" /></Link>}>
+      <Card title="Latest movements" className="mt-6" right={<Link to="/statements" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">All statements <ArrowRight className="h-3.5 w-3.5" /></Link>}>
         <TxTable rows={tx.slice(0, 5)} />
       </Card>
     </div>
   );
 }
-

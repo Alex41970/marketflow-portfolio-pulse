@@ -16,25 +16,67 @@ export function useAccount() {
   });
 }
 
-export function useHoldings() {
-  return useQuery({
-    queryKey: ["holdings"],
-    queryFn: async () => (await supabase.from("holdings").select("*").order("symbol")).data ?? [],
-  });
-}
+/** Queries below filter by the signed-in client so admins see only their own records in the client area. */
+function useUid() { return useAccount().data?.user.id; }
 
 export function useTransactions() {
+  const uid = useUid();
   return useQuery({
-    queryKey: ["transactions"],
-    queryFn: async () =>
-      (await supabase.from("transactions").select("*").order("created_at", { ascending: false }).limit(500)).data ?? [],
+    queryKey: ["transactions", uid], enabled: !!uid,
+    queryFn: async () => (await supabase.from("transactions").select("*").eq("user_id", uid!).order("created_at", { ascending: false }).limit(1000)).data ?? [],
   });
 }
 
-export function useOrders() {
+export function useRequests() {
+  const uid = useUid();
   return useQuery({
-    queryKey: ["orders"],
-    queryFn: async () =>
-      (await supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(100)).data ?? [],
+    queryKey: ["funding-mine", uid], enabled: !!uid,
+    queryFn: async () => (await supabase.from("funding_requests").select("*").eq("user_id", uid!).order("created_at", { ascending: false })).data ?? [],
   });
+}
+
+export function useCards() {
+  const uid = useUid();
+  return useQuery({
+    queryKey: ["cards", uid], enabled: !!uid,
+    queryFn: async () => (await supabase.from("cards").select("*").eq("user_id", uid!).order("created_at")).data ?? [],
+  });
+}
+
+export function useTermDeposits() {
+  const uid = useUid();
+  return useQuery({
+    queryKey: ["term-deposits", uid], enabled: !!uid,
+    queryFn: async () => (await supabase.from("term_deposits").select("*").eq("user_id", uid!).order("opened_at", { ascending: false })).data ?? [],
+  });
+}
+
+export function useKycDocs() {
+  const uid = useUid();
+  return useQuery({
+    queryKey: ["kyc-docs", uid], enabled: !!uid,
+    queryFn: async () => (await supabase.from("kyc_documents").select("*").eq("user_id", uid!)).data ?? [],
+  });
+}
+
+export function useBeneficiaries() {
+  const uid = useUid();
+  return useQuery({
+    queryKey: ["beneficiaries", uid], enabled: !!uid,
+    queryFn: async () => (await supabase.from("beneficiaries").select("*").order("name")).data ?? [],
+  });
+}
+
+/** Balances every client page needs: ledger, pending outgoing, available, cards and deposits. */
+export function useBalances() {
+  const { data } = useAccount();
+  const { data: reqs = [] } = useRequests();
+  const { data: cards = [] } = useCards();
+  const { data: deposits = [] } = useTermDeposits();
+  const ledger = Number(data?.profile?.virtual_balance ?? 0);
+  const pendingOut = reqs.filter((r) => r.kind === "withdrawal" && r.status === "pending").reduce((s, r) => s + Number(r.amount), 0);
+  const onCards = cards.reduce((s, c) => s + Number(c.balance), 0);
+  const inDeposits = deposits.filter((d) => d.status === "active").reduce((s, d) => s + Number(d.principal), 0);
+  const promo = Number(data?.profile?.bonus ?? 0);
+  return { ledger, pendingOut, available: Math.max(0, ledger - pendingOut), onCards, inDeposits, promo, total: ledger + onCards + inDeposits + promo };
 }

@@ -1,8 +1,15 @@
-# Euro accounts and registration
-- [x] Switch monetary displays to EUR without changing FX pairs or existing numeric balances.
-- [x] Add registration fields, validation, profile storage and client/admin details.
-- [x] Supply external database upgrade SQL and VPS instructions.
-- [x] Verify registration persistence and admin readback, signed-in EUR overview/funding, mobile form, 19 tests and preview.
-- [ ] New-account email confirmation and sign-in: confirmation email did not arrive at the controlled test inbox.
-- [ ] Buyer supplies approved legal terms/privacy copy; current pages are marked drafts.
-- [ ] External database and VPS rollout: owner must run the supplied SQL and commands.
+# Private bank rebuild
+- [x] Database: profile details, cards, term deposits, beneficiaries, verification documents, enquiries.
+- [x] Brand, colours, fonts, logo icon.
+- [x] Client area: Overview, Accounts, Cards, Transfers, Beneficiaries, Statements, Term Deposits, Documents, Settings.
+- [x] Admin: clients and tiers, transfer requests, document review, deposit rates, enquiries, branding.
+- [x] Public site: home, private banking, virtual cards, fees, security, about, contact, help, legal.
+- [x] Three-step registration and sign-in.
+- [x] Checked in the running app: public pages, registration steps, overview, cards, beneficiaries, transfer form, deposits preview, documents page, mobile. Money rules checked in the database.
+- [ ] Not yet checked in the running app: admin pages (tier, document review, deposit rates, enquiries), a real document upload, and a full registration through to the welcome summary.
+- [ ] Bank supplies real fees, deposit rates, contact details and approved legal wording (current values are placeholders).
+- [ ] Footer regulatory lines: left out until the bank confirms them; editable in Admin, Branding.
+- [ ] Second sign-in step: the brief asked for a code shown on screen, which protects nothing; a real authenticator-app step is not built.
+- [ ] Cards are balances inside the bank only; real card issuing needs a card provider.
+- [ ] External server: run docs/upgrade-private-bank.sql, then the usual update commands. Not done by us.
+- [ ] Carried over: new-account confirmation email delivery was never verified.
