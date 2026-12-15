@@ -13,21 +13,20 @@ import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useBrand, rebrandText } from "@/lib/useBrand";
 import { useRouterState } from "@tanstack/react-router";
+import { btn } from "@/components/site/ui";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-semibold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <div className="mt-6">
-          <Link to="/" className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
-            Go home
-          </Link>
-        </div>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-navy px-6 text-center text-navy-foreground">
+      <p className="label-caps text-gold-soft">Error 404</p>
+      <h1 className="display mt-6 max-w-3xl text-5xl text-balance md:text-7xl">This page could not be found</h1>
+      <p className="mt-6 max-w-md text-[17px] leading-relaxed text-navy-muted">The address may have changed, or the page may have been withdrawn.</p>
+      <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <Link to="/" className={btn("gold", "lg")}>Return home</Link>
+        <Link to="/help" className={btn("light", "lg")}>Help centre</Link>
       </div>
     </div>
   );
@@ -59,9 +58,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Panama Holdings Ventura — Istmo Private Bank" },
-      { name: "description", content: "Private banking from Panama City: multi-currency accounts, virtual cards and term deposits." },
+      { name: "description", content: "Private banking from Panama City: accounts in dollars, balboas and euros, fixed-term deposits and a named banker." },
       { property: "og:title", content: "Panama Holdings Ventura — Istmo Private Bank" },
-      { property: "og:description", content: "Private banking from Panama City: multi-currency accounts, virtual cards and term deposits." },
+      { property: "og:description", content: "Private banking from Panama City: accounts in dollars, balboas and euros, fixed-term deposits and a named banker." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -69,7 +68,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),

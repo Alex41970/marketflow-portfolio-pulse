@@ -1,11 +1,18 @@
-# Private bank rebuild
-- [x] Database: profile details, cards, term deposits, beneficiaries, verification documents, enquiries.
-- [x] Brand, colours, fonts, logo icon.
-- [x] Client area: Overview, Accounts, Cards, Transfers, Beneficiaries, Statements, Term Deposits, Documents, Settings.
-- [x] Admin: clients and tiers, transfer requests, document review, deposit rates, enquiries, branding.
-- [x] Public site: home, private banking, virtual cards, fees, security, about, contact, help, legal.
-- [x] Three-step registration and sign-in.
-- [x] Checked in the running app: public pages, registration steps, overview, cards, beneficiaries, transfer form, deposits preview, documents page, mobile. Money rules checked in the database.
+# Public site redesign (private-bank editorial look)
+- [x] New type, colours and motion; reference study of established private banks.
+- [x] Photo set: one art direction across every page (26 photographs).
+- [x] Header with menus, utility bar and phone menu; rich footer.
+- [x] Home page: long, photo-led, no virtual cards.
+- [x] Pages: Private Banking, Accounts, Term Deposits (with calculator), Online Banking, Individuals and Families, Entrepreneurs and Companies, International Clients, Why Panama, About, Security, Fees, Opening an Account, Insights (six guides), Contact, Help, Terms, Privacy.
+- [x] Sign-in and registration screens and the not-found page in the new look.
+- [x] Old links redirect to the new pages.
+- [x] Checked in the running app: every page at desktop width, five at phone width, menu, phone menu, calculator, help search, contact form, old links, missing pages.
+- [ ] Client area: review against the new look and polish.
+- [ ] Search engines: sitemap for the new pages.
+- [ ] Show the bank's live deposit rates on the public Term Deposits page (needs a one-line database permission; today visitors set the rate in the calculator themselves).
+- [ ] Insights: more guides as the bank supplies topics; move to the database if it becomes a regular publication.
+
+# Carried over
 - [ ] Not yet checked in the running app: admin pages (tier, document review, deposit rates, enquiries), a real document upload, and a full registration through to the welcome summary.
 - [ ] Bank supplies real fees, deposit rates, contact details and approved legal wording (current values are placeholders).
 - [ ] Footer regulatory lines: left out until the bank confirms them; editable in Admin, Branding.

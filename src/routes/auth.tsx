@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Brand } from "@/components/Brand";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useBrand } from "@/lib/useBrand";
+import { taglineLines, useBrand } from "@/lib/useBrand";
+import { IMG } from "@/lib/images";
 import { BRAND } from "@/lib/brand";
 import { registrationSchema, registrationMetadata, passwordStrength } from "@/lib/registration";
 import { CURRENCIES, CURRENCY_NAMES, type Currency } from "@/lib/currency";
@@ -48,7 +49,7 @@ function PasswordInput({ id, label, value, on, autoComplete }: { id: string; lab
     <div className="space-y-1.5"><Label htmlFor={id}>{label}</Label>
       <div className="relative">
         <Input id={id} type={show ? "text" : "password"} autoComplete={autoComplete} value={value} onChange={(e) => on(e.target.value)} className="pr-11" />
-        <Button type="button" size="icon" variant="ghost" className="absolute right-0 top-0 h-9 w-9" aria-label={`${show ? "Hide" : "Show"} ${label.toLowerCase()}`} onClick={() => setShow(!show)}>{show ? <EyeOff /> : <Eye />}</Button>
+        <Button type="button" size="icon" variant="ghost" className="absolute right-1 top-1 h-9 w-9" aria-label={`${show ? "Hide" : "Show"} ${label.toLowerCase()}`} onClick={() => setShow(!show)}>{show ? <EyeOff /> : <Eye />}</Button>
       </div>
     </div>
   );
@@ -59,16 +60,26 @@ function AuthPage() {
   const { mode = "login" } = Route.useSearch();
   const signup = mode === "signup";
   return (
-    <div className="grid min-h-screen lg:grid-cols-[0.8fr_1.2fr]">
-      <div className="hidden bg-navy p-12 text-navy-foreground lg:flex lg:flex-col lg:justify-between">
-        <Link to="/"><Brand /></Link>
-        <div><p className="max-w-sm font-serif text-4xl font-semibold leading-tight">{brand.tagline}</p><div className="hairline-gold mt-8 w-24" /><p className="mt-8 text-sm text-navy-muted">Accounts in USD, PAB and EUR · Panama City</p></div>
-        <p className="eyebrow text-navy-muted">Secure client area</p>
+    <div className="grid min-h-screen bg-paper text-navy lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative isolate hidden overflow-hidden bg-navy p-12 text-navy-foreground lg:flex lg:flex-col lg:justify-between xl:p-16">
+        <img src={IMG.heroBay.src} alt="" width={IMG.heroBay.w} height={IMG.heroBay.h} className="absolute inset-0 -z-20 size-full object-cover object-[72%_center]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-navy/90 via-navy/55 to-navy/95" />
+        <Link to="/" aria-label="Home"><Brand /></Link>
+        <div>
+          <p className="display text-[3.4rem] xl:text-[4rem]">{taglineLines(brand.tagline).map((l, i) => <span key={l} className={i > 0 ? "block italic text-gold-soft" : "block"}>{l}</span>)}</p>
+          <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-navy-foreground/75">Accounts in US dollars, balboas and euros, fixed-term deposits and a banker who knows your file.</p>
+        </div>
+        <p className="label-caps flex items-center gap-3 text-gold-soft"><Lock aria-hidden className="size-3.5" strokeWidth={1.5} />Secure client area</p>
       </div>
-      <div className="flex items-center justify-center px-6 py-12">
-        <div className={`w-full ${signup ? "max-w-xl" : "max-w-sm"}`}>
-          <Link to="/" className="lg:hidden"><Brand /></Link>
-          {signup ? <Signup /> : <SignIn key={mode} forgot={mode === "forgot"} />}
+      <div className="flex flex-col px-6 py-8 md:px-12">
+        <div className="flex items-center justify-between">
+          <Link to="/" aria-label="Home" className="lg:invisible"><Brand compact /></Link>
+          <Link to="/" className="group inline-flex items-center gap-2 text-xs text-ink-soft transition-colors hover:text-navy"><ArrowLeft aria-hidden className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1" strokeWidth={1.5} />Back to the site</Link>
+        </div>
+        <div className="flex flex-1 items-center justify-center py-10">
+          <div className={`w-full [&_[role=combobox]]:h-11 [&_input]:h-11 ${signup ? "max-w-xl" : "max-w-sm"}`}>
+            {signup ? <Signup /> : <SignIn key={mode} forgot={mode === "forgot"} />}
+          </div>
         </div>
       </div>
     </div>
@@ -101,13 +112,13 @@ function SignIn({ forgot }: { forgot: boolean }) {
 
   return (
     <>
-      <h1 className="mt-8 text-3xl font-semibold lg:mt-0">{forgot ? "Reset your password" : "Log in"}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">{forgot ? "Enter the email address registered with the bank." : "Enter your credentials to open your client area."}</p>
+      <h1 className="display text-[2.75rem]">{forgot ? "Reset your password" : "Log in"}</h1>
+      <p className="mt-3 text-[15px] text-ink-soft">{forgot ? "Enter the email address registered with the bank." : "Enter your credentials to open your client area."}</p>
       {sent ? <p role="status" className="mt-8 rounded border bg-accent p-4 text-sm">If that address holds an account, a reset link is on its way.</p> : (
         <form onSubmit={submit} className="mt-8 space-y-5">
           <div className="space-y-1.5"><Label htmlFor="email">Email address</Label><Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
           {!forgot && <PasswordInput id="password" label="Password" value={password} on={setPassword} autoComplete="current-password" />}
-          <Button type="submit" variant="gold" className="w-full" disabled={busy}>{busy ? "Please wait…" : forgot ? "Send reset link" : "Log in"}</Button>
+          <Button type="submit" variant="gold" className="h-12 w-full rounded-none tracking-[0.03em]" disabled={busy}>{busy ? "Please wait…" : forgot ? "Send reset link" : "Log in"}</Button>
         </form>
       )}
       <div className="mt-8 space-y-2 border-t pt-6 text-sm text-muted-foreground">
@@ -159,13 +170,13 @@ function Signup() {
     const rows: [string, string][] = [["Account holder", `${f.firstName} ${f.lastName}`], ["Account", `${f.product === "numbered" ? "Numbered Account" : "Multi-currency Current Account"} · ${f.accountType === "business" ? "Business" : "Personal"}`], ["Base currency", `${f.baseCurrency} (${CURRENCY_NAMES[f.baseCurrency]})`], ...(done.iban ? [["IBAN", done.iban] as [string, string]] : [])];
     return (
       <div role="status">
-        <p className="eyebrow mt-8 text-gold lg:mt-0">Registration complete</p>
-        <h1 className="mt-3 text-3xl font-semibold">Welcome, {f.firstName}</h1>
+        <p className="label-caps text-gold-ink">Registration complete</p>
+        <h1 className="display mt-4 text-[2.75rem]">Welcome, {f.firstName}</h1>
         <dl className="mt-8 divide-y rounded border">{rows.map(([l, v]) => <div key={l} className="flex justify-between gap-4 px-5 py-3.5 text-sm"><dt className="text-muted-foreground">{l}</dt><dd className="num text-right font-medium">{v}</dd></div>)}</dl>
-        {done.confirmed ? <Button variant="gold" className="mt-8 w-full" onClick={() => navigate({ to: "/dashboard" })}>Enter your client area</Button> : (
+        {done.confirmed ? <Button variant="gold" className="mt-8 h-12 w-full rounded-none tracking-[0.03em]" onClick={() => navigate({ to: "/dashboard" })}>Enter your client area</Button> : (
           <>
             <p className="mt-6 rounded border bg-accent p-4 text-sm">We have sent a confirmation link to {f.email}. Confirm your address, then log in. Your IBAN is shown in your client area.</p>
-            <Button asChild variant="gold" className="mt-6 w-full"><Link to="/auth" search={{ mode: "login" }}>Go to log in</Link></Button>
+            <Button asChild variant="gold" className="mt-6 h-12 w-full rounded-none tracking-[0.03em]"><Link to="/auth" search={{ mode: "login" }}>Go to log in</Link></Button>
           </>
         )}
       </div>
@@ -174,7 +185,7 @@ function Signup() {
 
   return (
     <>
-      <h1 className="mt-8 text-3xl font-semibold lg:mt-0">Open an account</h1>
+      <h1 className="display text-[2.75rem]">Open an account</h1>
       <ol className="mt-6 grid grid-cols-3 gap-2" aria-label="Registration steps">
         {STEPS.map((s, i) => <li key={s} aria-current={i === step ? "step" : undefined} className={`border-t-2 pt-2 text-xs ${i <= step ? "border-gold text-foreground" : "border-border text-muted-foreground"}`}><span className="num mr-1.5 font-semibold">{i + 1}</span>{s}</li>)}
       </ol>
@@ -213,8 +224,8 @@ function Signup() {
           <div className="flex items-start gap-3"><Checkbox id="terms" checked={f.termsAccepted} onCheckedChange={(v) => set("termsAccepted", v === true)} className="mt-0.5" /><Label htmlFor="terms" className="block text-sm font-normal leading-relaxed">I agree to the <Link to="/terms" target="_blank" className="text-primary underline">Terms and Conditions</Link> and <Link to="/privacy" target="_blank" className="text-primary underline">Privacy Notice</Link>.</Label></div>
         </>}
         <div className="flex gap-3">
-          {step > 0 && <Button type="button" variant="outline" onClick={() => setStep(step - 1)}>Back</Button>}
-          <Button type="submit" variant="gold" className="flex-1" disabled={busy}>{busy ? "Please wait…" : step < 2 ? "Continue" : "Open account"}</Button>
+          {step > 0 && <Button type="button" variant="outline" className="h-12 rounded-none px-6" onClick={() => setStep(step - 1)}>Back</Button>}
+          <Button type="submit" variant="gold" className="h-12 flex-1 rounded-none tracking-[0.03em]" disabled={busy}>{busy ? "Please wait…" : step < 2 ? "Continue" : "Open account"}</Button>
         </div>
       </form>
       <p className="mt-8 border-t pt-6 text-sm text-muted-foreground">Already a client? <Link to="/auth" search={{ mode: "login" }} className="text-primary hover:underline">Log in</Link></p>

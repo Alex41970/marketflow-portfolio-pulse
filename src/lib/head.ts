@@ -14,3 +14,8 @@ export function pageMeta(title: string, description: string) {
     ],
   };
 }
+
+/** Title, share text and canonical link for a public page. */
+export function pageHead(title: string, description: string, path: string) {
+  return { ...pageMeta(title, description), links: [{ rel: "canonical", href: path }] };
+}

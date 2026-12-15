@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountTypesRouteImport } from './routes/account-types'
 import { Route as AdvisorsRouteImport } from './routes/advisors'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BusinessRouteImport } from './routes/business'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EducationRouteImport } from './routes/education'
@@ -21,7 +23,10 @@ import { Route as FeesRouteImport } from './routes/fees'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as IndividualsRouteImport } from './routes/individuals'
 import { Route as InstitutionsRouteImport } from './routes/institutions'
+import { Route as InternationalClientsRouteImport } from './routes/international-clients'
 import { Route as MarketsRouteImport } from './routes/markets'
+import { Route as OnlineBankingRouteImport } from './routes/online-banking'
+import { Route as OpenAnAccountRouteImport } from './routes/open-an-account'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PressRouteImport } from './routes/press'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -30,8 +35,10 @@ import { Route as PrivateBankingRouteImport } from './routes/private-banking'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as TermDepositsRouteImport } from './routes/term-deposits'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualCardsRouteImport } from './routes/virtual-cards'
+import { Route as WhyPanamaRouteImport } from './routes/why-panama'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAccountsRouteImport } from './routes/_authenticated/accounts'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -46,6 +53,8 @@ import { Route as AuthenticatedPortfolioRouteImport } from './routes/_authentica
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedStatementsRouteImport } from './routes/_authenticated/statements'
 import { Route as AuthenticatedTransfersRouteImport } from './routes/_authenticated/transfers'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as MarketsSplatRouteImport } from './routes/markets.$'
 import { Route as PlatformSplatRouteImport } from './routes/platform.$'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -71,6 +80,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountTypesRoute = AccountTypesRouteImport.update({
+  id: '/account-types',
+  path: '/account-types',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdvisorsRoute = AdvisorsRouteImport.update({
   id: '/advisors',
   path: '/advisors',
@@ -79,6 +93,11 @@ const AdvisorsRoute = AdvisorsRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessRoute = BusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -116,9 +135,24 @@ const InstitutionsRoute = InstitutionsRouteImport.update({
   path: '/institutions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternationalClientsRoute = InternationalClientsRouteImport.update({
+  id: '/international-clients',
+  path: '/international-clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketsRoute = MarketsRouteImport.update({
   id: '/markets',
   path: '/markets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnlineBankingRoute = OnlineBankingRouteImport.update({
+  id: '/online-banking',
+  path: '/online-banking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpenAnAccountRoute = OpenAnAccountRouteImport.update({
+  id: '/open-an-account',
+  path: '/open-an-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformRoute = PlatformRouteImport.update({
@@ -161,6 +195,11 @@ const StatusRoute = StatusRouteImport.update({
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermDepositsRoute = TermDepositsRouteImport.update({
+  id: '/term-deposits',
+  path: '/term-deposits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -169,6 +208,11 @@ const TermsRoute = TermsRouteImport.update({
 const VirtualCardsRoute = VirtualCardsRouteImport.update({
   id: '/virtual-cards',
   path: '/virtual-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyPanamaRoute = WhyPanamaRouteImport.update({
+  id: '/why-panama',
+  path: '/why-panama',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -242,6 +286,16 @@ const AuthenticatedTransfersRoute = AuthenticatedTransfersRouteImport.update({
   path: '/transfers',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights/$slug',
+  path: '/insights/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketsSplatRoute = MarketsSplatRouteImport.update({
   id: '/$',
   path: '/$',
@@ -301,8 +355,10 @@ const AuthenticatedAdminRequestsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account-types': typeof AccountTypesRoute
   '/advisors': typeof AdvisorsRoute
   '/auth': typeof AuthRoute
+  '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
@@ -310,7 +366,10 @@ export interface FileRoutesByFullPath {
   '/help': typeof HelpRoute
   '/individuals': typeof IndividualsRoute
   '/institutions': typeof InstitutionsRoute
+  '/international-clients': typeof InternationalClientsRoute
   '/markets': typeof MarketsRouteWithChildren
+  '/online-banking': typeof OnlineBankingRoute
+  '/open-an-account': typeof OpenAnAccountRoute
   '/platform': typeof PlatformRouteWithChildren
   '/press': typeof PressRoute
   '/pricing': typeof PricingRoute
@@ -319,8 +378,10 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
   '/status': typeof StatusRoute
+  '/term-deposits': typeof TermDepositsRoute
   '/terms': typeof TermsRoute
   '/virtual-cards': typeof VirtualCardsRoute
+  '/why-panama': typeof WhyPanamaRoute
   '/account': typeof AuthenticatedAccountRoute
   '/accounts': typeof AuthenticatedAccountsRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -335,8 +396,10 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/statements': typeof AuthenticatedStatementsRoute
   '/transfers': typeof AuthenticatedTransfersRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/markets/$': typeof MarketsSplatRoute
   '/platform/$': typeof PlatformSplatRoute
+  '/insights/': typeof InsightsIndexRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/branding': typeof AuthenticatedAdminBrandingRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
@@ -349,8 +412,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account-types': typeof AccountTypesRoute
   '/advisors': typeof AdvisorsRoute
   '/auth': typeof AuthRoute
+  '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
@@ -358,7 +423,10 @@ export interface FileRoutesByTo {
   '/help': typeof HelpRoute
   '/individuals': typeof IndividualsRoute
   '/institutions': typeof InstitutionsRoute
+  '/international-clients': typeof InternationalClientsRoute
   '/markets': typeof MarketsRouteWithChildren
+  '/online-banking': typeof OnlineBankingRoute
+  '/open-an-account': typeof OpenAnAccountRoute
   '/platform': typeof PlatformRouteWithChildren
   '/press': typeof PressRoute
   '/pricing': typeof PricingRoute
@@ -367,8 +435,10 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
   '/status': typeof StatusRoute
+  '/term-deposits': typeof TermDepositsRoute
   '/terms': typeof TermsRoute
   '/virtual-cards': typeof VirtualCardsRoute
+  '/why-panama': typeof WhyPanamaRoute
   '/account': typeof AuthenticatedAccountRoute
   '/accounts': typeof AuthenticatedAccountsRoute
   '/beneficiaries': typeof AuthenticatedBeneficiariesRoute
@@ -382,8 +452,10 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/statements': typeof AuthenticatedStatementsRoute
   '/transfers': typeof AuthenticatedTransfersRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/markets/$': typeof MarketsSplatRoute
   '/platform/$': typeof PlatformSplatRoute
+  '/insights': typeof InsightsIndexRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/branding': typeof AuthenticatedAdminBrandingRoute
   '/admin/documents': typeof AuthenticatedAdminDocumentsRoute
@@ -398,8 +470,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/account-types': typeof AccountTypesRoute
   '/advisors': typeof AdvisorsRoute
   '/auth': typeof AuthRoute
+  '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
@@ -407,7 +481,10 @@ export interface FileRoutesById {
   '/help': typeof HelpRoute
   '/individuals': typeof IndividualsRoute
   '/institutions': typeof InstitutionsRoute
+  '/international-clients': typeof InternationalClientsRoute
   '/markets': typeof MarketsRouteWithChildren
+  '/online-banking': typeof OnlineBankingRoute
+  '/open-an-account': typeof OpenAnAccountRoute
   '/platform': typeof PlatformRouteWithChildren
   '/press': typeof PressRoute
   '/pricing': typeof PricingRoute
@@ -416,8 +493,10 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
   '/status': typeof StatusRoute
+  '/term-deposits': typeof TermDepositsRoute
   '/terms': typeof TermsRoute
   '/virtual-cards': typeof VirtualCardsRoute
+  '/why-panama': typeof WhyPanamaRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/accounts': typeof AuthenticatedAccountsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -432,8 +511,10 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/statements': typeof AuthenticatedStatementsRoute
   '/_authenticated/transfers': typeof AuthenticatedTransfersRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/markets/$': typeof MarketsSplatRoute
   '/platform/$': typeof PlatformSplatRoute
+  '/insights/': typeof InsightsIndexRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/branding': typeof AuthenticatedAdminBrandingRoute
   '/_authenticated/admin/documents': typeof AuthenticatedAdminDocumentsRoute
@@ -448,8 +529,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/account-types'
     | '/advisors'
     | '/auth'
+    | '/business'
     | '/careers'
     | '/contact'
     | '/education'
@@ -457,7 +540,10 @@ export interface FileRouteTypes {
     | '/help'
     | '/individuals'
     | '/institutions'
+    | '/international-clients'
     | '/markets'
+    | '/online-banking'
+    | '/open-an-account'
     | '/platform'
     | '/press'
     | '/pricing'
@@ -466,8 +552,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/security'
     | '/status'
+    | '/term-deposits'
     | '/terms'
     | '/virtual-cards'
+    | '/why-panama'
     | '/account'
     | '/accounts'
     | '/admin'
@@ -482,8 +570,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/statements'
     | '/transfers'
+    | '/insights/$slug'
     | '/markets/$'
     | '/platform/$'
+    | '/insights/'
     | '/admin/audit'
     | '/admin/branding'
     | '/admin/documents'
@@ -496,8 +586,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/account-types'
     | '/advisors'
     | '/auth'
+    | '/business'
     | '/careers'
     | '/contact'
     | '/education'
@@ -505,7 +597,10 @@ export interface FileRouteTypes {
     | '/help'
     | '/individuals'
     | '/institutions'
+    | '/international-clients'
     | '/markets'
+    | '/online-banking'
+    | '/open-an-account'
     | '/platform'
     | '/press'
     | '/pricing'
@@ -514,8 +609,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/security'
     | '/status'
+    | '/term-deposits'
     | '/terms'
     | '/virtual-cards'
+    | '/why-panama'
     | '/account'
     | '/accounts'
     | '/beneficiaries'
@@ -529,8 +626,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/statements'
     | '/transfers'
+    | '/insights/$slug'
     | '/markets/$'
     | '/platform/$'
+    | '/insights'
     | '/admin/audit'
     | '/admin/branding'
     | '/admin/documents'
@@ -544,8 +643,10 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/account-types'
     | '/advisors'
     | '/auth'
+    | '/business'
     | '/careers'
     | '/contact'
     | '/education'
@@ -553,7 +654,10 @@ export interface FileRouteTypes {
     | '/help'
     | '/individuals'
     | '/institutions'
+    | '/international-clients'
     | '/markets'
+    | '/online-banking'
+    | '/open-an-account'
     | '/platform'
     | '/press'
     | '/pricing'
@@ -562,8 +666,10 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/security'
     | '/status'
+    | '/term-deposits'
     | '/terms'
     | '/virtual-cards'
+    | '/why-panama'
     | '/_authenticated/account'
     | '/_authenticated/accounts'
     | '/_authenticated/admin'
@@ -578,8 +684,10 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/statements'
     | '/_authenticated/transfers'
+    | '/insights/$slug'
     | '/markets/$'
     | '/platform/$'
+    | '/insights/'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/branding'
     | '/_authenticated/admin/documents'
@@ -594,8 +702,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AccountTypesRoute: typeof AccountTypesRoute
   AdvisorsRoute: typeof AdvisorsRoute
   AuthRoute: typeof AuthRoute
+  BusinessRoute: typeof BusinessRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
@@ -603,7 +713,10 @@ export interface RootRouteChildren {
   HelpRoute: typeof HelpRoute
   IndividualsRoute: typeof IndividualsRoute
   InstitutionsRoute: typeof InstitutionsRoute
+  InternationalClientsRoute: typeof InternationalClientsRoute
   MarketsRoute: typeof MarketsRouteWithChildren
+  OnlineBankingRoute: typeof OnlineBankingRoute
+  OpenAnAccountRoute: typeof OpenAnAccountRoute
   PlatformRoute: typeof PlatformRouteWithChildren
   PressRoute: typeof PressRoute
   PricingRoute: typeof PricingRoute
@@ -612,8 +725,12 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SecurityRoute: typeof SecurityRoute
   StatusRoute: typeof StatusRoute
+  TermDepositsRoute: typeof TermDepositsRoute
   TermsRoute: typeof TermsRoute
   VirtualCardsRoute: typeof VirtualCardsRoute
+  WhyPanamaRoute: typeof WhyPanamaRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -639,6 +756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account-types': {
+      id: '/account-types'
+      path: '/account-types'
+      fullPath: '/account-types'
+      preLoaderRoute: typeof AccountTypesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/advisors': {
       id: '/advisors'
       path: '/advisors'
@@ -651,6 +775,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business': {
+      id: '/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof BusinessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -702,11 +833,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstitutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/international-clients': {
+      id: '/international-clients'
+      path: '/international-clients'
+      fullPath: '/international-clients'
+      preLoaderRoute: typeof InternationalClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/markets': {
       id: '/markets'
       path: '/markets'
       fullPath: '/markets'
       preLoaderRoute: typeof MarketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/online-banking': {
+      id: '/online-banking'
+      path: '/online-banking'
+      fullPath: '/online-banking'
+      preLoaderRoute: typeof OnlineBankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/open-an-account': {
+      id: '/open-an-account'
+      path: '/open-an-account'
+      fullPath: '/open-an-account'
+      preLoaderRoute: typeof OpenAnAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform': {
@@ -765,6 +917,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/term-deposits': {
+      id: '/term-deposits'
+      path: '/term-deposits'
+      fullPath: '/term-deposits'
+      preLoaderRoute: typeof TermDepositsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -777,6 +936,13 @@ declare module '@tanstack/react-router' {
       path: '/virtual-cards'
       fullPath: '/virtual-cards'
       preLoaderRoute: typeof VirtualCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-panama': {
+      id: '/why-panama'
+      path: '/why-panama'
+      fullPath: '/why-panama'
+      preLoaderRoute: typeof WhyPanamaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -876,6 +1042,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/transfers'
       preLoaderRoute: typeof AuthenticatedTransfersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/$slug': {
+      id: '/insights/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/markets/$': {
       id: '/markets/$'
@@ -1039,8 +1219,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AccountTypesRoute: AccountTypesRoute,
   AdvisorsRoute: AdvisorsRoute,
   AuthRoute: AuthRoute,
+  BusinessRoute: BusinessRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
@@ -1048,7 +1230,10 @@ const rootRouteChildren: RootRouteChildren = {
   HelpRoute: HelpRoute,
   IndividualsRoute: IndividualsRoute,
   InstitutionsRoute: InstitutionsRoute,
+  InternationalClientsRoute: InternationalClientsRoute,
   MarketsRoute: MarketsRouteWithChildren,
+  OnlineBankingRoute: OnlineBankingRoute,
+  OpenAnAccountRoute: OpenAnAccountRoute,
   PlatformRoute: PlatformRouteWithChildren,
   PressRoute: PressRoute,
   PricingRoute: PricingRoute,
@@ -1057,8 +1242,12 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SecurityRoute: SecurityRoute,
   StatusRoute: StatusRoute,
+  TermDepositsRoute: TermDepositsRoute,
   TermsRoute: TermsRoute,
   VirtualCardsRoute: VirtualCardsRoute,
+  WhyPanamaRoute: WhyPanamaRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -22,4 +22,9 @@
 - Client-area queries filter by the signed-in user id even where RLS would allow more, because admins can read every client's rows.
 - Shared values and components are exported from src/components/portal/Portal.tsx or src/lib, never from route files, because route modules are code-split.
 - Database changes are written idempotently in supabase/sql/ and mirrored into docs/upgrade-private-bank.sql (existing external databases) and docs/setup.sql (empty databases only), so self-hosted installs stay in step.
+- Public pages are composed from src/components/site (SitePage frame, ui.tsx primitives, blocks.tsx sections) on the paper, sand and navy tones, with photographs from IMG in src/lib/images.ts; no icon-card grids or one-off colours, so every page keeps the same private-bank editorial look.
+- Every public path is listed in SitePath (src/components/site/nav.ts) and must not reuse a client-area path such as /accounts, /cards, /transfers or /documents, because the pathless _authenticated routes share the same URL space.
+- Virtual cards never appear on the landing page; publicly they are described only on /online-banking, because the owner wants them presented as a feature inside the bank.
+- Public copy states only what the app does and well-known public facts about Panama; no invented figures, history, licences or rates, and drawn previews of the client area are aria-hidden with a caption saying the figures are examples.
+- Insights are a small fixed set in src/lib/insights.ts; move them to the database if they become a growing publication, since code-file text loads on every request.
 - place_trade, orders and holdings are deprecated leftovers of the earlier trading portal; do not build on them.

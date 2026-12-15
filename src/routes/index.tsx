@@ -1,14 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Banknote, CreditCard, Hash, Landmark, Lock, Scale, TrendingUp, UserRound, Wallet } from "lucide-react";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { FeatureGrid, KeyValueTable, Section } from "@/components/site/Sections";
-import { ContactForm, FEES } from "@/components/site/Bank";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { SitePage } from "@/components/site/SiteChrome";
+import { Container, Cta, Eyebrow, OpenAccountCta, Photo, Reveal, Section, SectionHead, TextLink } from "@/components/site/ui";
+import { CtaBand, Figures, HairlineList, ImageTiles, IndexList, InsightCard, QuoteBand, Statement, Steps } from "@/components/site/blocks";
+import { DepositCalculator } from "@/components/site/DepositCalculator";
+import { PortalPreview } from "@/components/site/PortalPreview";
 import { BRAND } from "@/lib/brand";
-import { useBrand } from "@/lib/useBrand";
+import { taglineLines, useBrand } from "@/lib/useBrand";
 import { IMG } from "@/lib/images";
+import { INSIGHTS } from "@/lib/insights";
+import { cn } from "@/lib/utils";
 
-const DESC = "Private banking from Panama City: multi-currency current accounts, numbered accounts, term deposits and virtual cards.";
+const DESC = "Private banking from Panama City: current and numbered accounts in dollars, balboas and euros, fixed-term deposits and a named banker.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,75 +27,195 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PRODUCTS = [
-  { icon: Wallet, title: "Multi-currency Current Account", body: "A current account held in US dollars, Panamanian balboas or euros, with wires, statements and a dedicated account identifier." },
-  { icon: Hash, title: "Numbered Account", body: "An account referenced by number rather than by name in day-to-day correspondence, for clients who value reserve." },
-  { icon: TrendingUp, title: "Term Deposit", body: "Fixed-rate deposits across a range of tenors. The rate is set on the day you subscribe and interest is paid at maturity." },
-  { icon: UserRound, title: "Private Banking", body: "A named banker, tiered service from Silver to Private, and arrangements shaped around your affairs." },
-];
+const STRIP = [
+  { to: "/account-types", title: "Accounts", body: "Current and numbered, in three currencies" },
+  { to: "/term-deposits", title: "Term deposits", body: "A rate fixed on the day you subscribe" },
+  { to: "/online-banking", title: "Online banking", body: "Transfers, statements and documents" },
+  { to: "/why-panama", title: "Why Panama", body: "A dollar economy between two oceans" },
+] as const;
+
+const PANAMA_FACTS = [
+  ["1904", "The year the US dollar became legal tender in Panama. It has circulated ever since."],
+  ["1 : 1", "The balboa stands at par with the dollar. There is no exchange rate between them."],
+  ["UTC−5", "The same business day as New York, all year round, with no clock changes."],
+] as const;
 
 function Index() {
   const b = useBrand();
+  const lines = taglineLines(b.tagline);
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
-      <section className="relative isolate overflow-hidden bg-navy text-navy-foreground">
-        <img src={IMG.skyline} alt="" fetchPriority="high" width={1792} height={1008} className="absolute inset-0 -z-20 size-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-navy/80" />
-        <div className="mx-auto max-w-7xl px-6 py-28 md:py-40">
-          <p className="eyebrow text-gold">{b.suffix || "Private Bank"} · Panama City</p>
-          <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-7xl">{b.tagline}</h1>
-          <div className="hairline-gold mt-8 w-32" />
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-navy-foreground/85">Accounts in dollars, balboas and euros, term deposits and virtual cards, with a private banker who knows your affairs.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild size="lg" variant="gold"><Link to="/auth" search={{ mode: "signup" }}>Open an account <ArrowRight /></Link></Button>
-            <Button asChild size="lg" variant="outline" className="border-navy-foreground/40 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><Link to="/auth">Log in</Link></Button>
+    <SitePage overlay>
+      {/* Hero */}
+      <section className="relative isolate flex min-h-[min(100svh,1040px)] flex-col overflow-hidden bg-navy text-navy-foreground">
+        <img src={IMG.heroBay.src} alt="" width={IMG.heroBay.w} height={IMG.heroBay.h} fetchPriority="high" className="animate-settle absolute inset-0 -z-20 size-full object-cover object-[70%_center]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-navy/70 via-navy/10 to-navy/90" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy/55 to-transparent" />
+        <Container className="flex flex-1 flex-col justify-end pt-40">
+          <div className="max-w-4xl pb-14 md:pb-20">
+            <Eyebrow dark className="animate-rise">{b.suffix || "Private Bank"} · Panama City</Eyebrow>
+            <h1 className="display animate-rise mt-7 text-[3.1rem] [animation-delay:120ms] sm:text-7xl lg:text-[6.25rem]">
+              {lines.map((l, i) => <span key={i} className={cn("block", i > 0 && "italic text-gold-soft")}>{l}</span>)}
+            </h1>
+            <p className="animate-rise mt-8 max-w-xl text-lg leading-relaxed text-navy-foreground/85 [animation-delay:240ms]">
+              A private bank for clients whose lives cross borders. Accounts in dollars, balboas and euros, fixed-term deposits, and a banker who knows your file.
+            </p>
+            <div className="animate-rise mt-10 flex flex-wrap gap-4 [animation-delay:340ms]">
+              <OpenAccountCta size="lg" />
+              <Cta to="/private-banking" variant="light" size="lg" arrow={false}>Discover private banking</Cta>
+            </div>
           </div>
-        </div>
+          <nav aria-label="Highlights" className="animate-rise hidden border-t border-navy-foreground/20 [animation-delay:460ms] md:grid md:grid-cols-4">
+            {STRIP.map((s, i) => (
+              <Link key={s.to} to={s.to} className="group relative border-l border-navy-foreground/20 px-7 py-7 transition-colors duration-300 first:border-l-0 first:pl-0 hover:bg-navy-foreground/5">
+                <span aria-hidden className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="num text-[11px] tracking-[0.2em] text-gold-soft">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-3 flex items-center justify-between gap-3 font-serif text-[1.35rem]">
+                  {s.title}
+                  <ArrowUpRight aria-hidden className="size-4 text-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" strokeWidth={1.5} />
+                </span>
+                <span className="mt-1.5 block text-[13px] leading-relaxed text-navy-foreground/70">{s.body}</span>
+              </Link>
+            ))}
+          </nav>
+        </Container>
       </section>
 
-      <Section eyebrow="Accounts and services" title="Banking arranged around the client" sub="Four services form the core of the relationship. Each is opened from the same registration.">
-        <FeatureGrid cols={4} items={PRODUCTS} />
-      </Section>
-
-      <section className="border-y bg-card">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2">
-          <div>
-            <p className="eyebrow text-gold">Virtual cards</p>
-            <h2 className="mt-3 text-3xl font-semibold">A card you fund when you need it</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">Issue a virtual card from your client area, move money onto it from your current account, and freeze it at any moment. Credit cards will follow.</p>
-            <Button asChild variant="outline" className="mt-6"><Link to="/virtual-cards">About virtual cards <ArrowRight /></Link></Button>
-          </div>
-          <div className="mx-auto flex aspect-[1.586] w-full max-w-sm flex-col justify-between rounded-lg border border-navy bg-navy p-6 text-navy-foreground">
-            <div className="flex items-start justify-between"><div><div className="font-serif text-sm font-semibold">{b.name}</div><div className="eyebrow mt-1 text-gold">Virtual card</div></div><CreditCard className="h-6 w-6 text-gold" strokeWidth={1.25} /></div>
-            <div><div className="num text-xl tracking-[0.14em]">•••• •••• •••• ••••</div><div className="mt-4 flex justify-between text-xs"><span className="uppercase tracking-wider opacity-70">Cardholder</span><span className="opacity-70">Valid thru</span></div></div>
-          </div>
-        </div>
-      </section>
-
-      <Section eyebrow="Why Panama" title="A jurisdiction built for international clients">
-        <FeatureGrid items={[
-          { icon: Lock, title: "Confidentiality", body: "Panamanian law treats client banking information as confidential. Your affairs are discussed with you and with no one else, within the limits the law sets." },
-          { icon: Banknote, title: "The US dollar as legal tender", body: "The dollar circulates as legal tender alongside the balboa, at par. Clients hold and move dollars without a domestic currency in between." },
-          { icon: Scale, title: "Jurisdictional stability", body: "A long-established international banking centre at the crossing point of the Americas, with a legal system familiar to international counsel." },
+      {/* The bank in a paragraph */}
+      <Section>
+        <Statement eyebrow="The bank" after={<TextLink to="/about">Our approach</TextLink>}>
+          A private bank is a relationship before it is an account. We keep the offering deliberately short, and we run it with people who know the client and answer for the file.
+        </Statement>
+        <Figures className="mt-20 md:mt-28" items={[
+          { value: "3", label: "Base currencies: US dollars, Panamanian balboas and euros" },
+          { value: "1", label: "Banker responsible for your file, from the first day" },
+          { value: "3", label: "Steps to register, completed in a few minutes" },
+          { value: "4", label: "Service tiers, from Silver to Private" },
         ]} />
       </Section>
 
-      <Section muted eyebrow="Schedule of charges" title="Fees" sub="Charges are stated in US dollars and applied in your base currency.">
-        <KeyValueTable head={["Service", "Basis", "Charge"]} rows={FEES} />
-        <Link to="/fees" className="mt-6 inline-flex items-center gap-1 text-sm text-primary hover:underline">Full schedule <ArrowRight className="h-3.5 w-3.5" /></Link>
+      {/* Services */}
+      <Section tone="white">
+        <SectionHead eyebrow="What we do" title="A short list, done properly" lead="Everything the bank offers is on this page. Each service is opened from the same registration and managed from the same client area." className="mb-14 md:mb-20" />
+        <IndexList items={[
+          { to: "/account-types", title: "Current account", body: "Held in US dollars, balboas or euros, with its own account identifier, wires in and out, and monthly statements.", img: IMG.desk },
+          { to: "/account-types", hash: "numbered", title: "Numbered account", body: "Referred to by number rather than by name in day-to-day correspondence, for clients who value reserve.", img: IMG.vault },
+          { to: "/term-deposits", title: "Term deposits", body: "A fixed rate over three, six, twelve or twenty-four months. Interest is paid with your principal at maturity.", img: IMG.staircase },
+          { to: "/online-banking", title: "Online banking", body: "Transfers, saved beneficiaries, statements and documents, in one client area that shows the status of every instruction.", img: IMG.cafePhone },
+          { to: "/private-banking", title: "A named banker", body: "One person who follows your file, and a service tier that reflects the scope of the relationship.", img: IMG.bankerPortrait },
+        ]} />
       </Section>
 
-      <Section eyebrow="Contact" title="Write to the bank">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
-          <ContactForm />
-          <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
-            <div className="flex gap-4"><Landmark className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.25} /><div><div className="font-medium text-foreground">{b.name}</div><div>Panama City, Republic of Panama</div></div></div>
-            <p>Existing clients are asked to write from the address registered with the bank. Please do not include passwords or card details in your message.</p>
+      {/* Who we serve */}
+      <Section>
+        <div className="mb-14 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
+          <SectionHead eyebrow="Who we serve" title="Clients whose affairs cross more than one border" />
+          <TextLink to="/open-an-account" className="shrink-0">How to become a client</TextLink>
+        </div>
+        <ImageTiles items={[
+          { to: "/individuals", img: IMG.family, label: "Individuals and families", title: "A calm home for savings", body: "Funds held in a reserve currency, apart from the day-to-day, with a banker who knows your file." },
+          { to: "/business", img: IMG.entrepreneur, label: "Entrepreneurs and companies", title: "An account for trade", body: "Receive and pay in dollars across the Americas, with every wire checked before it leaves." },
+          { to: "/international-clients", img: IMG.traveller, label: "International clients", title: "Banking from wherever you are", body: "Open and run your account without living in Panama. Your documents are reviewed online." },
+        ]} />
+      </Section>
+
+      {/* Why Panama */}
+      <section className="bg-navy text-navy-foreground">
+        <div className="grid lg:grid-cols-2">
+          <div className="group relative min-h-[380px] overflow-hidden lg:min-h-[820px]">
+            <img src={IMG.canal.src} alt="A cargo ship passing through the Panama Canal at dawn" width={IMG.canal.w} height={IMG.canal.h} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[2400ms] ease-out group-hover:scale-[1.03]" />
+          </div>
+          <div className="flex flex-col justify-center px-6 py-20 md:px-14 lg:py-28 xl:px-24">
+            <Reveal className="max-w-xl">
+              <Eyebrow dark>Why Panama</Eyebrow>
+              <h2 className="headline mt-6 text-[2.1rem] text-balance md:text-5xl">A dollar economy at the crossing of two oceans</h2>
+              <p className="mt-6 text-[17px] leading-[1.7] text-navy-muted">For more than a century Panama has been where the trade of the Americas changes hands. Its money is the dollar, its hours are New York's, and its banking centre was built for clients from abroad.</p>
+              <dl className="mt-12 border-t border-navy-foreground/20">
+                {PANAMA_FACTS.map(([k, v]) => (
+                  <div key={k} className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-6 border-b border-navy-foreground/20 py-6 md:grid-cols-[10rem_minmax(0,1fr)]">
+                    <dt className="display num text-[2.2rem] text-gold-soft md:text-5xl">{k}</dt>
+                    <dd className="text-[15px] leading-relaxed text-navy-foreground/85">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <TextLink to="/why-panama" dark className="mt-10">Why clients choose Panama</TextLink>
+            </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* Term deposits */}
+      <Section tone="sand">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-6">
+            <Eyebrow>Term deposits</Eyebrow>
+            <h2 className="headline mt-6 text-[2.1rem] text-balance md:text-5xl">A rate fixed on the day you subscribe</h2>
+            <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-ink-soft">Place a sum for three months or for two years. The rate you confirm is the rate you receive, whatever happens to rates afterwards.</p>
+            <HairlineList className="mt-9 max-w-xl" items={[
+              "Simple interest, calculated for the full term",
+              "Paid with your principal at maturity, to your current account",
+              "Closing early returns your principal in full",
+            ]} />
+            <TextLink to="/term-deposits" className="mt-10">How term deposits work</TextLink>
+          </Reveal>
+          <Reveal delay={140} className="min-w-0 lg:col-span-6 lg:pl-6">
+            <DepositCalculator />
+          </Reveal>
+        </div>
       </Section>
-      <SiteFooter />
-    </div>
+
+      {/* Online banking */}
+      <Section>
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <SectionHead eyebrow="Online banking" title="Every instruction, and where it stands" />
+            <p className="mt-6 text-[17px] leading-[1.7] text-ink-soft">Your client area shows what is booked, what is available and what is waiting for the bank. Nothing is left to guesswork.</p>
+            <HairlineList className="mt-9" items={[
+              "Wires to saved beneficiaries",
+              "Monthly statements to print or export",
+              "Term deposits opened in a few clicks",
+              "Verification documents uploaded privately",
+            ]} />
+            <TextLink to="/online-banking" className="mt-10">Tour the client area</TextLink>
+          </div>
+          <Reveal delay={120} className="lg:col-span-8">
+            <figure>
+              <PortalPreview />
+              <figcaption className="mt-4 text-xs text-ink-soft">An illustration of the client area. Names and figures are examples.</figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </Section>
+
+      <QuoteBand quote="We would rather do a few things properly than many things adequately." cite="Our approach" />
+
+      {/* Opening an account */}
+      <Section tone="white">
+        <div className="mb-16 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
+          <SectionHead eyebrow="Becoming a client" title="Three steps, and no branch visit" />
+          <OpenAccountCta variant="navy" className="self-start md:self-auto" />
+        </div>
+        <Steps items={[
+          { title: "Register", body: "Give your details, your country and tax residence, then choose your account type and base currency. It takes a few minutes." },
+          { title: "Verify", body: "Upload a passport, a utility bill and proof of residence in your client area. The bank reviews each one and tells you where it stands." },
+          { title: "Fund", body: "Send a wire using the instructions shown in your client area. Your account is credited once the payment is confirmed." },
+        ]} />
+        <Reveal className="group mt-20 md:mt-24">
+          <Photo img={IMG.signing} alt="A client signing a document with a fountain pen" className="aspect-[16/9] md:aspect-[21/9]" />
+        </Reveal>
+      </Section>
+
+      {/* Insights */}
+      <Section>
+        <div className="mb-14 flex flex-col justify-between gap-8 md:mb-16 md:flex-row md:items-end">
+          <SectionHead eyebrow="Insights" title="Plain guides to banking across borders" />
+          <TextLink to="/insights" className="shrink-0">All insights</TextLink>
+        </div>
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-3">
+          {INSIGHTS.slice(0, 3).map((a, i) => <Reveal key={a.slug} delay={i * 100}><InsightCard a={a} /></Reveal>)}
+        </div>
+      </Section>
+
+      <CtaBand />
+    </SitePage>
   );
 }

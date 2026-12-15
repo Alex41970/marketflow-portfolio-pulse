@@ -37,14 +37,14 @@ function ResetPassword() {
   }
   return (
     <div className="flex min-h-screen items-center justify-center bg-navy p-6">
-      <form onSubmit={submit} className="w-full max-w-sm space-y-5 rounded border bg-card p-8">
+      <form onSubmit={submit} className="w-full max-w-md space-y-6 bg-paper p-8 text-navy md:p-12 [&_input]:h-11">
         <Brand />
-        <h1 className="text-2xl font-semibold">Set a new password</h1>
+        <h1 className="display pt-4 text-[2.5rem]">Set a new password</h1>
         <div className="space-y-1.5">
           <Label htmlFor="pw">New password</Label>
           <Input id="pw" type="password" minLength={8} required value={pw} onChange={(e) => setPw(e.target.value)} />
         </div>
-        <Button variant="gold" className="w-full" disabled={busy}>Update password</Button>
+        <Button variant="gold" className="h-12 w-full rounded-none tracking-[0.03em]" disabled={busy}>Update password</Button>
       </form>
     </div>
   );

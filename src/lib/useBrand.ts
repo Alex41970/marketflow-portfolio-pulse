@@ -23,6 +23,9 @@ export function useBrand(): SiteBrand {
   };
 }
 
+/** The tagline split into its sentences, so each can sit on its own line. */
+export const taglineLines = (tagline: string) => tagline.match(/[^.!?]+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [tagline];
+
 /** Full display name, e.g. "Panama Holdings Ventura Istmo Private Bank". */
 export const fullName = (b: Pick<SiteBrand, "name" | "suffix">) => [b.name, b.suffix].filter(Boolean).join(" ");
 

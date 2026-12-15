@@ -1,25 +1,34 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { btn } from "@/components/site/ui";
+import { cn } from "@/lib/utils";
 
-/** Schedule of charges shown on the home and fees pages. */
-export const FEES: string[][] = [
-  ["Account opening", "Current and numbered accounts", "No charge"],
-  ["Account maintenance", "Per month, per account", "USD 25"],
-  ["Incoming wire", "Any currency", "No charge"],
-  ["Outgoing wire", "Per transfer", "USD 35"],
-  ["Internal transfer", "Between your account and your cards", "No charge"],
-  ["Virtual card", "Issuance and monthly use", "No charge"],
-  ["Term deposit", "Subscription and redemption at maturity", "No charge"],
-  ["Term deposit, early closure", "Before the maturity date", "Interest forfeited"],
+/** Schedule of charges shown on the fees page: service, basis, charge. */
+export const FEE_GROUPS: { title: string; rows: [string, string, string][] }[] = [
+  { title: "Accounts", rows: [
+    ["Account opening", "Current and numbered accounts", "No charge"],
+    ["Account maintenance", "Per month, per account", "USD 25"],
+  ] },
+  { title: "Transfers", rows: [
+    ["Incoming wire", "Any currency", "No charge"],
+    ["Outgoing wire", "Per transfer", "USD 35"],
+    ["Internal transfer", "Between your account and your cards", "No charge"],
+  ] },
+  { title: "Term deposits", rows: [
+    ["Subscription and redemption", "At maturity", "No charge"],
+    ["Early closure", "Before the maturity date", "Interest forfeited"],
+  ] },
+  { title: "Cards", rows: [
+    ["Virtual card", "Issuance and monthly use", "No charge"],
+  ] },
 ];
 
+const FIELD = "mt-2 w-full border-b border-navy/25 bg-transparent pb-3 pt-1 text-[17px] text-navy outline-none transition-colors placeholder:text-ink-soft/60 focus:border-gold";
+const LABEL = "label-caps text-ink-soft";
+
 /** Stores the message for the bank's team; shown under Admin, Enquiries. */
-export function ContactForm({ topics = ["Opening an account", "Private banking", "Virtual cards", "Existing client"] }: { topics?: string[] }) {
+export function ContactForm({ topics = ["Opening an account", "Private banking", "Term deposits", "Existing client"] }: { topics?: string[] }) {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [topic, setTopic] = useState(topics[0] ?? "");
@@ -36,18 +45,33 @@ export function ContactForm({ topics = ["Opening an account", "Private banking",
     setSent(true);
   }
 
-  if (sent) return <div role="status" className="rounded border bg-card p-10"><h3 className="font-serif text-2xl font-semibold">Message received</h3><p className="mt-3 text-sm text-muted-foreground">Thank you. A member of the bank's team will reply to the address you provided.</p></div>;
+  if (sent) {
+    return (
+      <div role="status" className="border-t border-gold pt-10">
+        <h3 className="headline text-4xl">Message received</h3>
+        <p className="mt-5 max-w-md text-[17px] leading-[1.7] text-ink-soft">Thank you. A member of the bank's team will reply to the address you provided.</p>
+      </div>
+    );
+  }
   return (
-    <form onSubmit={submit} className="space-y-5 rounded border bg-card p-8">
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="space-y-1.5"><Label htmlFor="c-name">Name</Label><Input id="c-name" name="name" required maxLength={120} autoComplete="name" /></div>
-        <div className="space-y-1.5"><Label htmlFor="c-email">Email address</Label><Input id="c-email" name="email" type="email" required maxLength={255} autoComplete="email" /></div>
+    <form onSubmit={submit} className="space-y-10">
+      <div className="grid gap-10 md:grid-cols-2">
+        <div><label htmlFor="c-name" className={LABEL}>Name</label><input id="c-name" name="name" required maxLength={120} autoComplete="name" className={FIELD} /></div>
+        <div><label htmlFor="c-email" className={LABEL}>Email address</label><input id="c-email" name="email" type="email" required maxLength={255} autoComplete="email" className={FIELD} /></div>
       </div>
-      <div className="space-y-1.5"><Label>Subject</Label>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Subject">{topics.map((t) => <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`rounded-sm border px-3 py-1.5 text-xs font-medium ${topic === t ? "border-primary bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted"}`}>{t}</button>)}</div>
+      <div>
+        <p id="c-subject" className={LABEL}>Subject</p>
+        <div className="mt-4 flex flex-wrap gap-2.5" role="group" aria-labelledby="c-subject">
+          {topics.map((t) => (
+            <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={cn("h-10 border px-4 text-[13px] font-medium transition-colors duration-200", topic === t ? "border-navy bg-navy text-navy-foreground" : "border-navy/25 text-navy hover:border-navy")}>{t}</button>
+          ))}
+        </div>
       </div>
-      <div className="space-y-1.5"><Label htmlFor="c-message">Message</Label><Textarea id="c-message" name="message" required rows={5} maxLength={2000} /></div>
-      <Button type="submit" variant="gold" disabled={busy}>{busy ? "Sending…" : "Send message"}</Button>
+      <div><label htmlFor="c-message" className={LABEL}>Message</label><textarea id="c-message" name="message" required rows={5} maxLength={2000} className={cn(FIELD, "resize-y leading-relaxed")} /></div>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <button type="submit" disabled={busy} className={btn("navy", "lg", "disabled:opacity-60")}>{busy ? "Sending…" : "Send message"}</button>
+        <p className="max-w-xs text-xs leading-relaxed text-ink-soft">Please do not include passwords or card details in your message.</p>
+      </div>
     </form>
   );
 }

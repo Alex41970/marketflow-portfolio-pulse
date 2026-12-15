@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Catches old sub-pages; the parent route redirects before this renders.
-export const Route = createFileRoute("/platform/$")({ component: () => null });
+// Page retired; old links land on its successor.
+export const Route = createFileRoute("/platform/$")({ beforeLoad: () => { throw redirect({ to: "/online-banking", replace: true, statusCode: 301 }); } });

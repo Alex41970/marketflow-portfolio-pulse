@@ -1,4 +1,4 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Page retired with the move to private banking; old links land on the current site.
-export const Route = createFileRoute("/status")({ beforeLoad: () => { throw redirect({ to: "/", replace: true, statusCode: 301 }); } });
+// Page retired; old links land on its successor.
+export const Route = createFileRoute("/status")({ beforeLoad: () => { throw redirect({ to: "/help", replace: true, statusCode: 301 }); } });
