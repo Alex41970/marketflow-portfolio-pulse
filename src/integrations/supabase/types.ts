@@ -24,6 +24,7 @@ export type Database = {
           reason: string
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -51,7 +52,7 @@ export type Database = {
           created_at: string
           decided_at: string | null
           decided_by: string | null
-          details: Json
+          details: NonNullable<Json>
           id: string
           kind: string
           method: string
@@ -60,13 +61,14 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
           created_at?: string
           decided_at?: string | null
           decided_by?: string | null
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           kind: string
           method: string
@@ -81,7 +83,7 @@ export type Database = {
           created_at?: string
           decided_at?: string | null
           decided_by?: string | null
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           kind?: string
           method?: string
@@ -100,6 +102,7 @@ export type Database = {
           symbol: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_cost?: number
           id?: string
@@ -129,6 +132,7 @@ export type Database = {
           symbol: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           filled_at?: string | null
@@ -159,17 +163,18 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           kind: string
           label: string
           network: string | null
           sort: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           kind: string
           label: string
@@ -179,7 +184,7 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           kind?: string
           label?: string
@@ -205,6 +210,7 @@ export type Database = {
           username: string
           virtual_balance: number
         }
+        ComputedFields: never
         Insert: {
           account_type?: string
           bonus?: number
@@ -241,7 +247,7 @@ export type Database = {
       }
       site_settings: {
         Row: {
-          awards: Json
+          awards: NonNullable<Json>
           awards_enabled: boolean
           awards_heading: string
           brand_mark: string
@@ -253,8 +259,9 @@ export type Database = {
           tagline: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          awards?: Json
+          awards?: NonNullable<Json>
           awards_enabled?: boolean
           awards_heading?: string
           brand_mark?: string
@@ -267,7 +274,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          awards?: Json
+          awards?: NonNullable<Json>
           awards_enabled?: boolean
           awards_heading?: string
           brand_mark?: string
@@ -293,6 +300,7 @@ export type Database = {
           symbol: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -323,6 +331,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -340,7 +349,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      accept_disclaimer: { Args: never; Returns: undefined }
+      accept_disclaimer: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       admin_adjust: {
         Args: {
           _delta: number
@@ -350,7 +362,10 @@ export type Database = {
         }
         Returns: undefined
       }
-      clear_password_flag: { Args: never; Returns: undefined }
+      clear_password_flag: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       create_funding_request: {
         Args: {
           _amount: number
@@ -377,7 +392,7 @@ export type Database = {
         Args: { _price: number; _qty: number; _side: string; _symbol: string }
         Returns: undefined
       }
-      touch_seen: { Args: never; Returns: undefined }
+      touch_seen: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "user"
