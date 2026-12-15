@@ -7,6 +7,13 @@ export type SitePath =
   | "/why-panama" | "/about" | "/security" | "/insights" | "/contact" | "/help"
   | "/terms" | "/privacy" | "/auth";
 
+/** Public pages listed for search engines, in menu order. */
+export const SITE_PATHS: SitePath[] = [
+  "/", "/private-banking", "/account-types", "/term-deposits", "/online-banking", "/fees", "/open-an-account",
+  "/individuals", "/business", "/international-clients", "/why-panama",
+  "/about", "/security", "/insights", "/contact", "/help", "/terms", "/privacy",
+];
+
 export type NavLink = { to: SitePath; label: string; desc: string };
 export type NavGroup = {
   label: string;

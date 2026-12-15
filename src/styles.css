@@ -65,7 +65,7 @@
 /* Deep navy #0A1A2F, institutional blue #14406B, stone grey #6B7785, restrained gold #B08D57 */
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.985 0.002 250);
+  --background: oklch(0.982 0.006 85);
   --foreground: oklch(0.216 0.047 256);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.216 0.047 256);
@@ -73,16 +73,16 @@
   --popover-foreground: oklch(0.216 0.047 256);
   --primary: oklch(0.365 0.088 251);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.005 250);
+  --secondary: oklch(0.958 0.009 85);
   --secondary-foreground: oklch(0.216 0.047 256);
-  --muted: oklch(0.967 0.004 250);
+  --muted: oklch(0.964 0.008 85);
   --muted-foreground: oklch(0.564 0.026 252);
   --accent: oklch(0.955 0.012 250);
   --accent-foreground: oklch(0.365 0.088 251);
   --destructive: oklch(0.5 0.17 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.926 0.008 254);
-  --input: oklch(0.89 0.01 254);
+  --border: oklch(0.908 0.011 85);
+  --input: oklch(0.868 0.012 85);
   --ring: oklch(0.365 0.088 251);
   --gain: oklch(0.5 0.1 158);
   --loss: oklch(0.5 0.16 27);

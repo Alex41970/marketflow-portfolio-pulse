@@ -34,6 +34,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrivateBankingRouteImport } from './routes/private-banking'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TermDepositsRouteImport } from './routes/term-deposits'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -188,6 +189,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SecurityRoute = SecurityRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatusRoute = StatusRouteImport.update({
@@ -377,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/private-banking': typeof PrivateBankingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/term-deposits': typeof TermDepositsRoute
   '/terms': typeof TermsRoute
@@ -434,6 +441,7 @@ export interface FileRoutesByTo {
   '/private-banking': typeof PrivateBankingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/term-deposits': typeof TermDepositsRoute
   '/terms': typeof TermsRoute
@@ -492,6 +500,7 @@ export interface FileRoutesById {
   '/private-banking': typeof PrivateBankingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/term-deposits': typeof TermDepositsRoute
   '/terms': typeof TermsRoute
@@ -551,6 +560,7 @@ export interface FileRouteTypes {
     | '/private-banking'
     | '/reset-password'
     | '/security'
+    | '/sitemap.xml'
     | '/status'
     | '/term-deposits'
     | '/terms'
@@ -608,6 +618,7 @@ export interface FileRouteTypes {
     | '/private-banking'
     | '/reset-password'
     | '/security'
+    | '/sitemap.xml'
     | '/status'
     | '/term-deposits'
     | '/terms'
@@ -665,6 +676,7 @@ export interface FileRouteTypes {
     | '/private-banking'
     | '/reset-password'
     | '/security'
+    | '/sitemap.xml'
     | '/status'
     | '/term-deposits'
     | '/terms'
@@ -724,6 +736,7 @@ export interface RootRouteChildren {
   PrivateBankingRoute: typeof PrivateBankingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SecurityRoute: typeof SecurityRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
   TermDepositsRoute: typeof TermDepositsRoute
   TermsRoute: typeof TermsRoute
@@ -908,6 +921,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/status': {
@@ -1241,6 +1261,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivateBankingRoute: PrivateBankingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SecurityRoute: SecurityRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
   TermDepositsRoute: TermDepositsRoute,
   TermsRoute: TermsRoute,

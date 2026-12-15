@@ -29,7 +29,7 @@ function CardFace({ holder, number, expiry, label, muted, children }: { holder: 
   return (
     <div className={`relative flex aspect-[1.586] w-full max-w-sm flex-col justify-between rounded-lg border p-6 ${muted ? "border-dashed bg-muted text-muted-foreground" : "border-navy bg-navy text-navy-foreground"}`}>
       <div className="flex items-start justify-between gap-3">
-        <div><div className="font-serif text-sm font-semibold">{b.name}</div><div className={`eyebrow mt-1 ${muted ? "" : "text-gold"}`}>{label}</div></div>
+        <div><div className="font-serif text-sm font-medium">{b.name}</div><div className={`eyebrow mt-1 ${muted ? "" : "text-gold"}`}>{label}</div></div>
         {children}
       </div>
       <div>
@@ -90,7 +90,7 @@ function Cards() {
                   {c.frozen && <Pill tone="gold">Frozen</Pill>}
                 </CardFace>
                 <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
-                  <div><dt className="text-xs text-muted-foreground">Card balance</dt><dd className="figure-serif mt-1 text-xl font-semibold">{fmt(Number(c.balance))}</dd></div>
+                  <div><dt className="text-xs text-muted-foreground">Card balance</dt><dd className="figure-serif mt-1 text-xl font-normal">{fmt(Number(c.balance))}</dd></div>
                   <div><dt className="text-xs text-muted-foreground">Security code</dt><dd className="num mt-1 text-xl">{open ? c.cvv : "•••"}</dd></div>
                 </dl>
               </div>
@@ -104,12 +104,12 @@ function Cards() {
           );
         })}
         {!isLoading && cards.length === 0 && (
-          <Card><div className="p-8"><h2 className="text-xl font-semibold">No virtual card yet</h2><p className="mt-2 text-sm text-muted-foreground">Create a virtual card, then move money onto it from your current account whenever you need it.</p><Button variant="gold" className="mt-5" onClick={() => setCreating(true)}><Plus />New virtual card</Button></div></Card>
+          <Card><div className="p-8"><h2 className="text-[1.45rem] font-normal">No virtual card yet</h2><p className="mt-2 text-sm text-muted-foreground">Create a virtual card, then move money onto it from your current account whenever you need it.</p><Button variant="gold" className="mt-5" onClick={() => setCreating(true)}><Plus />New virtual card</Button></div></Card>
         )}
         <Card>
           <div className="p-5">
             <CardFace muted holder={holder} label="Credit card" number="•••• •••• •••• ••••" expiry="--/--"><Pill>Coming soon</Pill></CardFace>
-            <h2 className="mt-5 text-xl font-semibold">Credit cards</h2>
+            <h2 className="mt-5 text-[1.45rem] font-normal">Credit cards</h2>
             <p className="mt-2 text-sm text-muted-foreground">A credit card with a limit agreed with your banker is in preparation. It will appear here once it is available to your account.</p>
           </div>
         </Card>

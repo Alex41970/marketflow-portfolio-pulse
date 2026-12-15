@@ -53,7 +53,7 @@ function Documents() {
           return (
             <Card key={d.type}>
               <div className="flex h-full flex-col p-6">
-                <div className="flex items-start justify-between gap-3"><h2 className="text-xl font-semibold">{d.label}</h2><Pill tone={status === "approved" ? "good" : status === "rejected" ? "bad" : status === "under_review" ? "wait" : "neutral"}>{DOC_STATUS_LABEL[status]}</Pill></div>
+                <div className="flex items-start justify-between gap-3"><h2 className="text-[1.45rem] font-normal">{d.label}</h2><Pill tone={status === "approved" ? "good" : status === "rejected" ? "bad" : status === "under_review" ? "wait" : "neutral"}>{DOC_STATUS_LABEL[status]}</Pill></div>
                 <p className="mt-2 text-sm text-muted-foreground">{d.hint}</p>
                 {doc && <p className="mt-3 text-xs text-muted-foreground">Submitted {dateLong(doc.created_at)}</p>}
                 {status === "rejected" && doc?.note && <p className="mt-3 rounded border border-loss/30 bg-loss-soft p-3 text-sm text-loss">{doc.note}</p>}

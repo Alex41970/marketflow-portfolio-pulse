@@ -107,8 +107,8 @@ export function Figures({ items, dark, className }: { items: { value: string; la
   return (
     <div className={cn("grid grid-cols-2 gap-x-8 gap-y-10 lg:gap-x-0", items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4", className)}>
       {items.map((f, i) => (
-        <Reveal key={f.label} delay={i * 90} className={cn("border-t pt-7 lg:border-l lg:border-t-0 lg:px-9 lg:pt-0 lg:first:border-l-0 lg:first:pl-0", dark ? "border-navy-foreground/20" : "border-line")}>
-          <p className={cn("display text-6xl md:text-7xl", dark ? "text-gold-soft" : "text-navy")}>{f.value}</p>
+        <Reveal key={f.label} delay={i * 90} className={cn("min-w-0 border-t pt-7 lg:border-l lg:border-t-0 lg:px-9 lg:pt-0 lg:first:border-l-0 lg:first:pl-0", dark ? "border-navy-foreground/20" : "border-line")}>
+          <p className={cn("display whitespace-nowrap text-[2.75rem] sm:text-6xl md:text-7xl", dark ? "text-gold-soft" : "text-navy")}>{f.value}</p>
           <p className={cn("mt-4 max-w-[17rem] text-sm leading-relaxed", dark ? "text-navy-muted" : "text-ink-soft")}>{f.label}</p>
         </Reveal>
       ))}

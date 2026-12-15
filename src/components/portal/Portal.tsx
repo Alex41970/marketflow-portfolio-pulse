@@ -5,7 +5,7 @@ export function PageTitle({ title, sub, right }: { title: string; sub?: string; 
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b pb-6">
       <div className="min-w-0">
-        <h1 className="text-3xl font-semibold">{title}</h1>
+        <h1 className="headline text-[2.25rem] md:text-[2.5rem]">{title}</h1>
         {sub && <p className="mt-2 text-sm text-muted-foreground">{sub}</p>}
       </div>
       {right && <div className="no-print flex flex-wrap gap-2">{right}</div>}
@@ -32,7 +32,7 @@ export function Stat({ label, value, hint, lead }: { label: string; value: strin
   return (
     <div className={`rounded border p-5 ${lead ? "border-navy bg-navy text-navy-foreground" : "bg-card"}`}>
       <div className={`eyebrow ${lead ? "text-gold" : "text-muted-foreground"}`}>{label}</div>
-      <div className="figure-serif mt-3 break-words text-2xl font-semibold">{value}</div>
+      <div className="figure-serif mt-3 break-words text-[1.7rem] font-normal">{value}</div>
       {hint && <div className={`mt-1.5 text-xs ${lead ? "text-navy-muted" : "text-muted-foreground"}`}>{hint}</div>}
     </div>
   );

@@ -68,7 +68,7 @@ function Deposits() {
                 {rates.map((r) => (
                   <tr key={r.tenor_months} className={`border-t ${rate?.tenor_months === r.tenor_months ? "bg-accent" : ""}`}>
                     <td className="px-5 py-3.5">{r.tenor_months} months</td>
-                    <td className="figure-serif py-3.5 text-right text-lg font-semibold">{Number(r.rate).toFixed(2)}%</td>
+                    <td className="figure-serif py-3.5 text-right text-lg font-normal">{Number(r.rate).toFixed(2)}%</td>
                     <td className="px-5 py-3.5 text-right"><Button size="sm" variant="outline" onClick={() => setTenor(r.tenor_months)}>Select</Button></td>
                   </tr>
                 ))}

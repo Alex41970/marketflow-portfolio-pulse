@@ -74,8 +74,8 @@ function Statements() {
             <>
               <div className="border-b p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div><div className="font-serif text-lg font-semibold">{fullName(brand)}</div><div className="eyebrow mt-1 text-muted-foreground">Statement of account</div></div>
-                  <div className="text-right text-sm"><div className="font-serif text-xl font-semibold">{monthLabel(selected)}</div><div className="text-muted-foreground">{FILTERS[filter]}</div></div>
+                  <div><div className="font-serif text-lg font-medium">{fullName(brand)}</div><div className="eyebrow mt-1 text-muted-foreground">Statement of account</div></div>
+                  <div className="text-right text-sm"><div className="font-serif text-xl font-medium">{monthLabel(selected)}</div><div className="text-muted-foreground">{FILTERS[filter]}</div></div>
                 </div>
                 <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-4">
                   <div><dt className="text-xs text-muted-foreground">Account holder</dt><dd className="mt-1 font-medium">{displayName(p)}</dd></div>

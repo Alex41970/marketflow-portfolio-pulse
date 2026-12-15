@@ -45,7 +45,7 @@ function Page() {
 
       <Section id="crossing">
         <SplitFeature reverse img={IMG.canal} alt="A cargo ship passing through the Panama Canal at dawn" eyebrow="The crossing" title="Where the trade of two oceans meets" body={[
-          "The canal opened in 1914 and has been enlarged since to take the largest ships of the present day. A considerable share of the goods that move between Asia, the Americas and Europe passes through it.",
+          "The canal opened in 1914 and was enlarged in 2016 to take far larger ships. A considerable share of the goods that move between Asia, the Americas and Europe passes through it.",
           "Trade brings the things trade needs: shipping agents, insurers, lawyers, and banks that are used to payments arriving from, and leaving for, every part of the world.",
         ]} bullets={["A century of handling international payments", "Direct air links across the Americas and to Europe", "Spanish in daily life, English in business"]} />
       </Section>

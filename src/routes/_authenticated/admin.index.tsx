@@ -75,7 +75,7 @@ function Admin() {
     <div>
       <PageTitle title="Clients & funds" sub="Balances, tiers and passwords for every client." />
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {kpis.map(([l, v]) => <div key={l} className="rounded border bg-card p-5"><div className="eyebrow text-muted-foreground">{l}</div><div className="figure-serif mt-3 whitespace-pre-line text-xl font-semibold">{v}</div></div>)}
+        {kpis.map(([l, v]) => <div key={l} className="rounded border bg-card p-5"><div className="eyebrow text-muted-foreground">{l}</div><div className="figure-serif mt-3 whitespace-pre-line text-xl font-normal">{v}</div></div>)}
       </div>
       <Card title="Registered clients" right={<Input placeholder="Search name, email or phone" className="h-8 w-64" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />}>
         <div className="overflow-x-auto">

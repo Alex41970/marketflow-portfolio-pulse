@@ -47,7 +47,7 @@ function Page() {
         <Columns numbered items={[
           { title: "Hours", body: "Panama keeps UTC−5 all year. Instructions given outside the bank's day are dealt with on the next one." },
           { title: "Currency", body: "Hold dollars, balboas or euros. The account keeps to its base currency; nothing is converted inside it." },
-          { title: "Documents", body: "Documents from your own country are accepted. If one is not in a language the bank reads, it will ask for a translation." },
+          { title: "Documents", body: "Upload the documents you hold in your own country. If the bank needs a translation or something further, it says so on the document." },
           { title: "Language", body: "The client area and the bank's correspondence are in English." },
         ]} />
       </Section>

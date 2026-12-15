@@ -32,7 +32,7 @@ export function BalanceHistory({ tx }: { tx: Tx[] }) {
         {RANGES.map((r) => <button key={r.l} onClick={() => setRange(r.d)} className={`rounded-md px-2.5 py-1 font-medium transition ${range === r.d ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>{r.l}</button>)}
       </div>}>
       <div className="flex items-baseline gap-3 px-5 pt-4">
-        <span className="figure-serif text-2xl font-semibold">{fmt(data.at(-1)?.v ?? 0)}</span>
+        <span className="figure-serif text-2xl font-normal">{fmt(data.at(-1)?.v ?? 0)}</span>
         <span className={`num rounded-md px-1.5 py-0.5 text-xs font-medium ${change >= 0 ? "bg-gain-soft text-gain" : "bg-loss-soft text-loss"}`}>{change >= 0 ? "+" : ""}{fmt(change)}</span>
         <span className="text-xs text-muted-foreground">in period</span>
       </div>

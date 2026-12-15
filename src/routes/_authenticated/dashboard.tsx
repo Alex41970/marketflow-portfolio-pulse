@@ -34,7 +34,7 @@ function Overview() {
       <section className="grid gap-px overflow-hidden rounded border bg-border lg:grid-cols-[1.4fr_1fr]">
         <div className="bg-navy p-8 text-navy-foreground">
           <div className="eyebrow text-gold">Total balance</div>
-          <div className="figure-serif mt-4 break-words text-4xl font-semibold md:text-5xl">{fmt(b.total)}</div>
+          <div className="figure-serif mt-4 break-words text-[2.6rem] font-light md:text-6xl">{fmt(b.total)}</div>
           <div className="hairline-gold mt-6 w-24" />
           <dl className="mt-6 grid gap-6 sm:grid-cols-2">
             <div><dt className="text-xs text-navy-muted">Available balance</dt><dd className="num mt-1 text-lg">{fmt(b.available)}</dd></div>
@@ -65,7 +65,7 @@ function Overview() {
             <div className="p-5 text-sm">
               {next ? (
                 <>
-                  <div className="figure-serif text-2xl font-semibold">{dateLong(next.matures_at)}</div>
+                  <div className="figure-serif text-2xl font-normal">{dateLong(next.matures_at)}</div>
                   <p className="mt-2 text-muted-foreground">{fmt(Number(next.principal))} at {Number(next.rate).toFixed(2)}% · interest at maturity {fmt(maturityInterest(Number(next.principal), Number(next.rate), next.tenor_months))}</p>
                 </>
               ) : <p className="text-muted-foreground">You have no active term deposits.</p>}

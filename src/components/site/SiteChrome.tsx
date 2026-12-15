@@ -137,15 +137,15 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             </nav>
           </Container>
         </div>
-        <Container className="flex h-[72px] items-center justify-between gap-6 lg:h-20">
-          <Link to="/" aria-label="Home" className="shrink-0"><Brand /></Link>
+        <Container className="flex h-[72px] items-center justify-between gap-4 lg:h-20 xl:gap-6">
+          <Link to="/" aria-label="Home" className="min-w-0"><Brand truncate /></Link>
           <Nav.Root value={open} onValueChange={setOpen} delayDuration={60} className="hidden lg:block" aria-label="Main">
-            <Nav.List className="flex items-center">
+            <Nav.List className="flex items-center whitespace-nowrap">
               {NAV.map((g) => {
                 const direct = NAV.find((x) => x.links.length === 0 && x.to === pathname);
                 const current = direct ? g === direct : g.links.some((l) => l.to === pathname);
                 const item = cn(
-                  "relative flex h-20 items-center gap-1.5 px-4 text-sm tracking-[0.01em] outline-none after:absolute after:inset-x-4 after:bottom-[22px] after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 data-[state=open]:after:scale-x-100",
+                  "relative flex h-20 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-sm tracking-[0.01em] outline-none after:absolute after:inset-x-3 after:bottom-[22px] xl:px-4 xl:after:inset-x-4 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 data-[state=open]:after:scale-x-100",
                   current && "after:scale-x-100",
                 );
                 return g.links.length === 0 ? (
@@ -169,8 +169,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <Nav.Viewport className="relative h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden border-t border-line bg-paper text-navy shadow-[0_28px_48px_-32px_color-mix(in_oklab,var(--navy)_55%,transparent)] transition-[height] duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
             </div>
           </Nav.Root>
-          <div className="hidden items-center gap-7 lg:flex">
-            <Link to="/auth" className="link-line pb-0.5 text-sm">Log in</Link>
+          <div className="hidden shrink-0 items-center gap-5 lg:flex xl:gap-7">
+            <Link to="/auth" className="link-line whitespace-nowrap pb-0.5 text-sm">Log in</Link>
             <OpenAccountCta size="sm" variant={solid ? "navy" : "gold"} arrow={false} />
           </div>
           <button type="button" className="-mr-2 grid size-11 place-items-center lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu"><Menu strokeWidth={1.25} /></button>

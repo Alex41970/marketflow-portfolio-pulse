@@ -6,11 +6,17 @@
 - [x] Pages: Private Banking, Accounts, Term Deposits (with calculator), Online Banking, Individuals and Families, Entrepreneurs and Companies, International Clients, Why Panama, About, Security, Fees, Opening an Account, Insights (six guides), Contact, Help, Terms, Privacy.
 - [x] Sign-in and registration screens and the not-found page in the new look.
 - [x] Old links redirect to the new pages.
-- [x] Checked in the running app: every page at desktop width, five at phone width, menu, phone menu, calculator, help search, contact form, old links, missing pages.
-- [ ] Client area: review against the new look and polish.
-- [ ] Search engines: sitemap for the new pages.
+- [x] Client area: headings, figures and background brought in line with the new look.
+- [x] Sitemap for search engines at /sitemap.xml.
+- [x] Checked in the running app: all 19 public pages at phone, tablet and desktop widths (no sideways scroll, no errors), menu, phone menu, calculator, help search, contact form, old links, missing pages, sign-in and registration screens, client area pages.
+
+# Ready next
+- [ ] Bank reviews the wording of every public page, the six guides and the service-tier descriptions (written by us).
+- [ ] Replace the illustrative photographs with the bank's own (office, people) where it has them.
 - [ ] Show the bank's live deposit rates on the public Term Deposits page (needs a one-line database permission; today visitors set the rate in the calculator themselves).
-- [ ] Insights: more guides as the bank supplies topics; move to the database if it becomes a regular publication.
+- [ ] Spanish version of the public site.
+- [ ] More guides for Insights; move them to the database if it becomes a regular publication.
+- [ ] Client area: a deeper layout pass on the Overview page.
 
 # Carried over
 - [ ] Not yet checked in the running app: admin pages (tier, document review, deposit rates, enquiries), a real document upload, and a full registration through to the welcome summary.
