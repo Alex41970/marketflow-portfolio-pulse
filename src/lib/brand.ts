@@ -1,9 +1,9 @@
-// Single place to rebrand the pilot for a client.
+// Fallback brand until the admin-edited settings load. Static page titles use `name`.
 export const BRAND = {
-  name: "Ledgerline",
-  suffix: "Markets",
-  mark: "L",
-  tagline: "Institutional-grade client portal",
+  name: "Panama Holdings Ventura",
+  suffix: "Istmo Private Bank",
+  mark: "PHV",
+  tagline: "Swiss discretion. Panamanian agility.",
   disclaimer:
-    "Market prices shown on this website are indicative only and are not live exchange data. Trading leveraged products carries a high level of risk and may not be suitable for all investors.",
+    "Panama Holdings Ventura (Istmo Private Bank), Panama City, Republic of Panama. Accounts, cards and deposits are opened subject to approval and client due-diligence requirements.",
 };

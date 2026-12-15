@@ -45,6 +45,146 @@ export type Database = {
         }
         Relationships: []
       }
+      beneficiaries: {
+        Row: {
+          bank: string | null
+          country: string | null
+          created_at: string
+          iban: string
+          id: string
+          name: string
+          swift: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bank?: string | null
+          country?: string | null
+          created_at?: string
+          iban: string
+          id?: string
+          name: string
+          swift?: string | null
+          user_id?: string
+        }
+        Update: {
+          bank?: string | null
+          country?: string | null
+          created_at?: string
+          iban?: string
+          id?: string
+          name?: string
+          swift?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "beneficiaries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cards: {
+        Row: {
+          balance: number
+          created_at: string
+          cvv: string
+          exp_month: number
+          exp_year: number
+          frozen: boolean
+          id: string
+          label: string
+          pan: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          created_at?: string
+          cvv: string
+          exp_month: number
+          exp_year: number
+          frozen?: boolean
+          id?: string
+          label?: string
+          pan: string
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          cvv?: string
+          exp_month?: number
+          exp_year?: number
+          frozen?: boolean
+          id?: string
+          label?: string
+          pan?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cards_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          handled: boolean
+          id: string
+          message: string
+          name: string
+          topic: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          handled?: boolean
+          id?: string
+          message: string
+          name: string
+          topic?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          handled?: boolean
+          id?: string
+          message?: string
+          name?: string
+          topic?: string | null
+        }
+        Relationships: []
+      }
+      deposit_rates: {
+        Row: {
+          active: boolean
+          rate: number
+          tenor_months: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          rate: number
+          tenor_months: number
+        }
+        Update: {
+          active?: boolean
+          rate?: number
+          tenor_months?: number
+        }
+        Relationships: []
+      }
       funding_requests: {
         Row: {
           admin_note: string | null
@@ -118,6 +258,51 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      kyc_documents: {
+        Row: {
+          created_at: string
+          doc_type: string
+          id: string
+          note: string | null
+          path: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          doc_type: string
+          id?: string
+          note?: string | null
+          path: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          doc_type?: string
+          id?: string
+          note?: string | null
+          path?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "kyc_documents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       orders: {
         Row: {
@@ -196,50 +381,68 @@ export type Database = {
       profiles: {
         Row: {
           account_type: string
+          base_currency: string
           bonus: number
+          country: string | null
           created_at: string
           disclaimer_accepted_at: string | null
           email: string
           first_name: string | null
+          iban: string | null
           id: string
           last_name: string | null
           last_seen_at: string | null
           must_change_password: boolean
           phone: string | null
+          product: string
+          tax_residence: string | null
           terms_accepted_at: string | null
+          tier: string
           username: string
           virtual_balance: number
         }
         ComputedFields: never
         Insert: {
           account_type?: string
+          base_currency?: string
           bonus?: number
+          country?: string | null
           created_at?: string
           disclaimer_accepted_at?: string | null
           email: string
           first_name?: string | null
+          iban?: string | null
           id: string
           last_name?: string | null
           last_seen_at?: string | null
           must_change_password?: boolean
           phone?: string | null
+          product?: string
+          tax_residence?: string | null
           terms_accepted_at?: string | null
+          tier?: string
           username: string
           virtual_balance?: number
         }
         Update: {
           account_type?: string
+          base_currency?: string
           bonus?: number
+          country?: string | null
           created_at?: string
           disclaimer_accepted_at?: string | null
           email?: string
           first_name?: string | null
+          iban?: string | null
           id?: string
           last_name?: string | null
           last_seen_at?: string | null
           must_change_password?: boolean
           phone?: string | null
+          product?: string
+          tax_residence?: string | null
           terms_accepted_at?: string | null
+          tier?: string
           username?: string
           virtual_balance?: number
         }
@@ -287,6 +490,54 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      term_deposits: {
+        Row: {
+          closed_at: string | null
+          id: string
+          matures_at: string
+          opened_at: string
+          payout: number | null
+          principal: number
+          rate: number
+          status: string
+          tenor_months: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          id?: string
+          matures_at: string
+          opened_at?: string
+          payout?: number | null
+          principal: number
+          rate: number
+          status?: string
+          tenor_months: number
+          user_id: string
+        }
+        Update: {
+          closed_at?: string | null
+          id?: string
+          matures_at?: string
+          opened_at?: string
+          payout?: number | null
+          principal?: number
+          rate?: number
+          status?: string
+          tenor_months?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "term_deposits_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       transactions: {
         Row: {
@@ -362,10 +613,20 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_set_tier: {
+        Args: { _target: string; _tier: string }
+        Returns: undefined
+      }
+      available_balance: { Args: { _uid: string }; Returns: number }
+      card_transfer: {
+        Args: { _amount: number; _card: string; _load: boolean }
+        Returns: undefined
+      }
       clear_password_flag: {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      create_card: { Args: { _label: string }; Returns: string }
       create_funding_request: {
         Args: {
           _amount: number
@@ -381,6 +642,7 @@ export type Database = {
         Args: { _approve: boolean; _id: string; _note: string }
         Returns: undefined
       }
+      gen_iban: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -388,8 +650,25 @@ export type Database = {
         }
         Returns: boolean
       }
+      open_term_deposit: {
+        Args: { _amount: number; _tenor: number }
+        Returns: string
+      }
       place_trade: {
         Args: { _price: number; _qty: number; _side: string; _symbol: string }
+        Returns: undefined
+      }
+      redeem_term_deposit: { Args: { _id: string }; Returns: number }
+      review_kyc_document: {
+        Args: { _approve: boolean; _id: string; _note: string }
+        Returns: undefined
+      }
+      set_card_frozen: {
+        Args: { _card: string; _frozen: boolean }
+        Returns: undefined
+      }
+      submit_kyc_document: {
+        Args: { _doc_type: string; _path: string }
         Returns: undefined
       }
       touch_seen: { Args: Record<PropertyKey, never>; Returns: undefined }

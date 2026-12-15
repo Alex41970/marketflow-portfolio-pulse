@@ -1,12 +1,17 @@
 import { z } from "zod";
+import { CURRENCIES } from "@/lib/currency";
 
 export const registrationSchema = z.object({
   accountType: z.enum(["personal", "business"]),
+  product: z.enum(["current", "numbered"]),
+  baseCurrency: z.enum(CURRENCIES),
   firstName: z.string().trim().min(1, "Enter your first name").max(100),
   lastName: z.string().trim().min(1, "Enter your last name").max(100),
   email: z.string().trim().email("Enter a valid email address"),
   callingCode: z.string().regex(/^\+[1-9]\d{0,3}$/, "Choose a country calling code"),
   phone: z.string().trim().regex(/^[0-9 ()-]+$/, "Enter a valid phone number"),
+  country: z.string().trim().min(2, "Choose your country of residence").max(80),
+  taxResidence: z.string().trim().min(2, "Choose your tax residence").max(80),
   password: z.string().min(8, "Password must contain at least 8 characters"),
   confirmPassword: z.string(),
   termsAccepted: z.boolean().refine((v) => v, "Accept the Terms and Conditions and Privacy Notice"),
@@ -20,7 +25,22 @@ export function registrationMetadata(data: z.infer<typeof registrationSchema>) {
   return {
     first_name: data.firstName, last_name: data.lastName,
     account_type: data.accountType,
+    product: data.product,
+    base_currency: data.baseCurrency,
+    country: data.country,
+    tax_residence: data.taxResidence,
     phone: data.callingCode + data.phone.replace(/\D/g, ""),
     terms_accepted: data.termsAccepted,
   };
+}
+
+/** 0 (empty) to 4 (strong): length, mixed case, digit, symbol. */
+export function passwordStrength(pw: string) {
+  if (!pw) return 0;
+  let s = 0;
+  if (pw.length >= 8) s++;
+  if (pw.length >= 12) s++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++;
+  if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) s++;
+  return Math.max(1, s);
 }

@@ -35,19 +35,10 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedFundingRouteImport } from './routes/_authenticated/funding'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedPortfolioRouteImport } from './routes/_authenticated/portfolio'
-import { Route as MarketsCryptoRouteImport } from './routes/markets_.crypto'
-import { Route as MarketsEtfsRouteImport } from './routes/markets_.etfs'
-import { Route as MarketsForexRouteImport } from './routes/markets_.forex'
-import { Route as MarketsStocksRouteImport } from './routes/markets_.stocks'
-import { Route as PlatformApiRouteImport } from './routes/platform_.api'
-import { Route as PlatformMobileRouteImport } from './routes/platform_.mobile'
-import { Route as PlatformRiskToolsRouteImport } from './routes/platform_.risk-tools'
-import { Route as PlatformWorkstationRouteImport } from './routes/platform_.workstation'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 import { Route as AuthenticatedAdminBrandingRouteImport } from './routes/_authenticated/admin.branding'
 import { Route as AuthenticatedAdminPaymentsRouteImport } from './routes/_authenticated/admin.payments'
 import { Route as AuthenticatedAdminRequestsRouteImport } from './routes/_authenticated/admin.requests'
-import { Route as MarketsQuoteSymbolRouteImport } from './routes/markets_.quote.$symbol'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -178,46 +169,6 @@ const AuthenticatedPortfolioRoute = AuthenticatedPortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const MarketsCryptoRoute = MarketsCryptoRouteImport.update({
-  id: '/markets_/crypto',
-  path: '/markets/crypto',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketsEtfsRoute = MarketsEtfsRouteImport.update({
-  id: '/markets_/etfs',
-  path: '/markets/etfs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketsForexRoute = MarketsForexRouteImport.update({
-  id: '/markets_/forex',
-  path: '/markets/forex',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarketsStocksRoute = MarketsStocksRouteImport.update({
-  id: '/markets_/stocks',
-  path: '/markets/stocks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlatformApiRoute = PlatformApiRouteImport.update({
-  id: '/platform_/api',
-  path: '/platform/api',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlatformMobileRoute = PlatformMobileRouteImport.update({
-  id: '/platform_/mobile',
-  path: '/platform/mobile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlatformRiskToolsRoute = PlatformRiskToolsRouteImport.update({
-  id: '/platform_/risk-tools',
-  path: '/platform/risk-tools',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlatformWorkstationRoute = PlatformWorkstationRouteImport.update({
-  id: '/platform_/workstation',
-  path: '/platform/workstation',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
@@ -241,11 +192,6 @@ const AuthenticatedAdminRequestsRoute =
     path: '/requests',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const MarketsQuoteSymbolRoute = MarketsQuoteSymbolRouteImport.update({
-  id: '/markets_/quote/$symbol',
-  path: '/markets/quote/$symbol',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -273,19 +219,10 @@ export interface FileRoutesByFullPath {
   '/funding': typeof AuthenticatedFundingRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/portfolio': typeof AuthenticatedPortfolioRoute
-  '/markets/crypto': typeof MarketsCryptoRoute
-  '/markets/etfs': typeof MarketsEtfsRoute
-  '/markets/forex': typeof MarketsForexRoute
-  '/markets/stocks': typeof MarketsStocksRoute
-  '/platform/api': typeof PlatformApiRoute
-  '/platform/mobile': typeof PlatformMobileRoute
-  '/platform/risk-tools': typeof PlatformRiskToolsRoute
-  '/platform/workstation': typeof PlatformWorkstationRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/branding': typeof AuthenticatedAdminBrandingRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/requests': typeof AuthenticatedAdminRequestsRoute
-  '/markets/quote/$symbol': typeof MarketsQuoteSymbolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -313,19 +250,10 @@ export interface FileRoutesByTo {
   '/funding': typeof AuthenticatedFundingRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/portfolio': typeof AuthenticatedPortfolioRoute
-  '/markets/crypto': typeof MarketsCryptoRoute
-  '/markets/etfs': typeof MarketsEtfsRoute
-  '/markets/forex': typeof MarketsForexRoute
-  '/markets/stocks': typeof MarketsStocksRoute
-  '/platform/api': typeof PlatformApiRoute
-  '/platform/mobile': typeof PlatformMobileRoute
-  '/platform/risk-tools': typeof PlatformRiskToolsRoute
-  '/platform/workstation': typeof PlatformWorkstationRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/branding': typeof AuthenticatedAdminBrandingRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/requests': typeof AuthenticatedAdminRequestsRoute
-  '/markets/quote/$symbol': typeof MarketsQuoteSymbolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -355,19 +283,10 @@ export interface FileRoutesById {
   '/_authenticated/funding': typeof AuthenticatedFundingRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/portfolio': typeof AuthenticatedPortfolioRoute
-  '/markets_/crypto': typeof MarketsCryptoRoute
-  '/markets_/etfs': typeof MarketsEtfsRoute
-  '/markets_/forex': typeof MarketsForexRoute
-  '/markets_/stocks': typeof MarketsStocksRoute
-  '/platform_/api': typeof PlatformApiRoute
-  '/platform_/mobile': typeof PlatformMobileRoute
-  '/platform_/risk-tools': typeof PlatformRiskToolsRoute
-  '/platform_/workstation': typeof PlatformWorkstationRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/branding': typeof AuthenticatedAdminBrandingRoute
   '/_authenticated/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/_authenticated/admin/requests': typeof AuthenticatedAdminRequestsRoute
-  '/markets_/quote/$symbol': typeof MarketsQuoteSymbolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -397,19 +316,10 @@ export interface FileRouteTypes {
     | '/funding'
     | '/history'
     | '/portfolio'
-    | '/markets/crypto'
-    | '/markets/etfs'
-    | '/markets/forex'
-    | '/markets/stocks'
-    | '/platform/api'
-    | '/platform/mobile'
-    | '/platform/risk-tools'
-    | '/platform/workstation'
     | '/admin/audit'
     | '/admin/branding'
     | '/admin/payments'
     | '/admin/requests'
-    | '/markets/quote/$symbol'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -437,19 +347,10 @@ export interface FileRouteTypes {
     | '/funding'
     | '/history'
     | '/portfolio'
-    | '/markets/crypto'
-    | '/markets/etfs'
-    | '/markets/forex'
-    | '/markets/stocks'
-    | '/platform/api'
-    | '/platform/mobile'
-    | '/platform/risk-tools'
-    | '/platform/workstation'
     | '/admin/audit'
     | '/admin/branding'
     | '/admin/payments'
     | '/admin/requests'
-    | '/markets/quote/$symbol'
   id:
     | '__root__'
     | '/'
@@ -478,19 +379,10 @@ export interface FileRouteTypes {
     | '/_authenticated/funding'
     | '/_authenticated/history'
     | '/_authenticated/portfolio'
-    | '/markets_/crypto'
-    | '/markets_/etfs'
-    | '/markets_/forex'
-    | '/markets_/stocks'
-    | '/platform_/api'
-    | '/platform_/mobile'
-    | '/platform_/risk-tools'
-    | '/platform_/workstation'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/branding'
     | '/_authenticated/admin/payments'
     | '/_authenticated/admin/requests'
-    | '/markets_/quote/$symbol'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -514,15 +406,6 @@ export interface RootRouteChildren {
   SecurityRoute: typeof SecurityRoute
   StatusRoute: typeof StatusRoute
   TermsRoute: typeof TermsRoute
-  MarketsCryptoRoute: typeof MarketsCryptoRoute
-  MarketsEtfsRoute: typeof MarketsEtfsRoute
-  MarketsForexRoute: typeof MarketsForexRoute
-  MarketsStocksRoute: typeof MarketsStocksRoute
-  PlatformApiRoute: typeof PlatformApiRoute
-  PlatformMobileRoute: typeof PlatformMobileRoute
-  PlatformRiskToolsRoute: typeof PlatformRiskToolsRoute
-  PlatformWorkstationRoute: typeof PlatformWorkstationRoute
-  MarketsQuoteSymbolRoute: typeof MarketsQuoteSymbolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -709,62 +592,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortfolioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/markets_/crypto': {
-      id: '/markets_/crypto'
-      path: '/markets/crypto'
-      fullPath: '/markets/crypto'
-      preLoaderRoute: typeof MarketsCryptoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markets_/etfs': {
-      id: '/markets_/etfs'
-      path: '/markets/etfs'
-      fullPath: '/markets/etfs'
-      preLoaderRoute: typeof MarketsEtfsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markets_/forex': {
-      id: '/markets_/forex'
-      path: '/markets/forex'
-      fullPath: '/markets/forex'
-      preLoaderRoute: typeof MarketsForexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markets_/stocks': {
-      id: '/markets_/stocks'
-      path: '/markets/stocks'
-      fullPath: '/markets/stocks'
-      preLoaderRoute: typeof MarketsStocksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/platform_/api': {
-      id: '/platform_/api'
-      path: '/platform/api'
-      fullPath: '/platform/api'
-      preLoaderRoute: typeof PlatformApiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/platform_/mobile': {
-      id: '/platform_/mobile'
-      path: '/platform/mobile'
-      fullPath: '/platform/mobile'
-      preLoaderRoute: typeof PlatformMobileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/platform_/risk-tools': {
-      id: '/platform_/risk-tools'
-      path: '/platform/risk-tools'
-      fullPath: '/platform/risk-tools'
-      preLoaderRoute: typeof PlatformRiskToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/platform_/workstation': {
-      id: '/platform_/workstation'
-      path: '/platform/workstation'
-      fullPath: '/platform/workstation'
-      preLoaderRoute: typeof PlatformWorkstationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/admin/audit': {
       id: '/_authenticated/admin/audit'
       path: '/audit'
@@ -792,13 +619,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/requests'
       preLoaderRoute: typeof AuthenticatedAdminRequestsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/markets_/quote/$symbol': {
-      id: '/markets_/quote/$symbol'
-      path: '/markets/quote/$symbol'
-      fullPath: '/markets/quote/$symbol'
-      preLoaderRoute: typeof MarketsQuoteSymbolRouteImport
-      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -862,15 +682,6 @@ const rootRouteChildren: RootRouteChildren = {
   SecurityRoute: SecurityRoute,
   StatusRoute: StatusRoute,
   TermsRoute: TermsRoute,
-  MarketsCryptoRoute: MarketsCryptoRoute,
-  MarketsEtfsRoute: MarketsEtfsRoute,
-  MarketsForexRoute: MarketsForexRoute,
-  MarketsStocksRoute: MarketsStocksRoute,
-  PlatformApiRoute: PlatformApiRoute,
-  PlatformMobileRoute: PlatformMobileRoute,
-  PlatformRiskToolsRoute: PlatformRiskToolsRoute,
-  PlatformWorkstationRoute: PlatformWorkstationRoute,
-  MarketsQuoteSymbolRoute: MarketsQuoteSymbolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

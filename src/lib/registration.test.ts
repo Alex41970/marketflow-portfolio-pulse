@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { registrationSchema, registrationMetadata } from "./registration";
+import { registrationSchema, registrationMetadata, passwordStrength } from "./registration";
 
-const valid = { accountType: "personal", firstName: "Alex", lastName: "Example", email: "alex@example.com", callingCode: "+44", phone: "7700 900123", password: "Example123", confirmPassword: "Example123", termsAccepted: true };
+const valid = { accountType: "personal", product: "current", baseCurrency: "USD", country: "Panama", taxResidence: "Panama", firstName: "Alex", lastName: "Example", email: "alex@example.com", callingCode: "+44", phone: "7700 900123", password: "Example123", confirmPassword: "Example123", termsAccepted: true };
 describe("registration requirements", () => {
   it("accepts personal and business accounts only", () => {
     expect(registrationSchema.safeParse(valid).success).toBe(true);
@@ -24,6 +24,18 @@ describe("registration requirements", () => {
   it("requires matching confirmation", () => expect(registrationSchema.safeParse({ ...valid, confirmPassword: "Different123" }).success).toBe(false));
   it("requires terms and privacy agreement", () => expect(registrationSchema.safeParse({ ...valid, termsAccepted: false }).success).toBe(false));
   it("stores profile details, not passwords or privileges in metadata", () => {
-    expect(registrationMetadata(registrationSchema.parse(valid))).toEqual({ first_name: "Alex", last_name: "Example", account_type: "personal", phone: "+447700900123", terms_accepted: true });
+    expect(registrationMetadata(registrationSchema.parse(valid))).toEqual({ first_name: "Alex", last_name: "Example", account_type: "personal", product: "current", base_currency: "USD", country: "Panama", tax_residence: "Panama", phone: "+447700900123", terms_accepted: true });
+  });
+  it("offers USD, PAB and EUR as base currencies only", () => {
+    for (const c of ["USD", "PAB", "EUR"]) expect(registrationSchema.safeParse({ ...valid, baseCurrency: c }).success).toBe(true);
+    expect(registrationSchema.safeParse({ ...valid, baseCurrency: "GBP" }).success).toBe(false);
+  });
+  it("requires country and tax residence", () => {
+    for (const field of ["country", "taxResidence"]) expect(registrationSchema.safeParse({ ...valid, [field]: "" }).success).toBe(false);
+  });
+  it("rates password strength from weak to strong", () => {
+    expect(passwordStrength("")).toBe(0);
+    expect(passwordStrength("abc")).toBe(1);
+    expect(passwordStrength("Abcdefgh1!xyz")).toBe(4);
   });
 });

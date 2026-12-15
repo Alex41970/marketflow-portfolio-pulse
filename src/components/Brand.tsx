@@ -1,26 +1,17 @@
 import { useBrand } from "@/lib/useBrand";
 
-export function Brand({ className = "" }: { className?: string }) {
-  const BRAND = useBrand();
+/** Monogram plus name; the descriptor sits beneath in small capitals. */
+export function Brand({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  const b = useBrand();
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}>
-      <span className="grid h-7 w-7 place-items-center rounded-sm bg-primary text-primary-foreground num text-sm">{BRAND.mark}</span>
-      <span className="text-[15px]">{BRAND.name}<span className="ml-1 font-normal opacity-70">{BRAND.suffix}</span></span>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <span className="grid h-9 min-w-9 shrink-0 place-items-center border border-gold px-1.5 font-serif text-[13px] font-semibold tracking-wide text-gold">{b.mark}</span>
+      {!compact && (
+        <span className="leading-tight">
+          <span className="block font-serif text-[15px] font-semibold tracking-tight">{b.name}</span>
+          {b.suffix && <span className="block text-[10px] font-medium uppercase tracking-[0.2em] opacity-70">{b.suffix}</span>}
+        </span>
+      )}
     </span>
   );
-}
-
-
-export function Sparkline({ data, up, w = 80, h = 24 }: { data: number[]; up: boolean; w?: number; h?: number }) {
-  const min = Math.min(...data), max = Math.max(...data);
-  const pts = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - ((v - min) / (max - min || 1)) * h}`).join(" ");
-  return (
-    <svg width={w} height={h} className={up ? "text-gain" : "text-loss"} aria-hidden>
-      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-export function SimTag() {
-  return <span className="rounded-sm border px-1 py-px text-[9px] font-medium uppercase tracking-wider text-muted-foreground">Indicative</span>;
 }
