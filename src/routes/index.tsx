@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { SitePage } from "@/components/site/SiteChrome";
 import { Container, Cta, Eyebrow, OpenAccountCta, Photo, Reveal, Section, SectionHead, TextLink } from "@/components/site/ui";
-import { CtaBand, Figures, HairlineList, ImageTiles, IndexList, InsightCard, QuoteBand, Statement, Steps } from "@/components/site/blocks";
+import { CtaBand, Figures, HairlineList, ImageTiles, IndexList, InsightCard, QuoteBand, Statement, Steps, SupervisionBand } from "@/components/site/blocks";
 import { DepositCalculator } from "@/components/site/DepositCalculator";
 import { PortalPreview } from "@/components/site/PortalPreview";
 import { BRAND } from "@/lib/brand";
@@ -214,6 +214,8 @@ function Index() {
           {INSIGHTS.slice(0, 3).map((a, i) => <Reveal key={a.slug} delay={i * 100}><InsightCard a={a} /></Reveal>)}
         </div>
       </Section>
+
+      <SupervisionBand />
 
       <CtaBand />
     </SitePage>

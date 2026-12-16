@@ -21,7 +21,8 @@
 # Carried over
 - [ ] Not yet checked in the running app: admin pages (tier, document review, deposit rates, enquiries), a real document upload, and a full registration through to the welcome summary.
 - [ ] Bank supplies real fees, deposit rates, contact details and approved legal wording (current values are placeholders).
-- [ ] Footer regulatory lines: left out until the bank confirms them; editable in Admin, Branding.
+- [x] Supervision mark of the Superintendencia de Bancos de Panamá on the home page, redrawn in the site's own ink from the seal the bank supplied.
+- [ ] Deposit-protection wording: still left out until the bank confirms it; editable in Admin, Branding.
 - [ ] Second sign-in step: the brief asked for a code shown on screen, which protects nothing; a real authenticator-app step is not built.
 - [ ] Cards are balances inside the bank only; real card issuing needs a card provider.
 - [ ] External server: run docs/upgrade-private-bank.sql, then the usual update commands. Not done by us.

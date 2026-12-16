@@ -422,4 +422,44 @@ export function SubNav({ items }: { items: { id: string; label: string }[] }) {
   );
 }
 
+/** The regulator's mark, redrawn in the site's own ink so it sits natively on the page. */
+export function RegulatorSeal({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 220 190"
+      role="img"
+      aria-label="Entidad regulada y supervisada por la Superintendencia de Bancos de Panamá"
+      className={cn("text-navy", className)}
+    >
+      <rect x="1" y="1" width="218" height="188" rx="12" fill="none" stroke="currentColor" strokeOpacity="0.28" />
+      <path d="M1 13a12 12 0 0 1 12-12h194a12 12 0 0 1 12 12v37H1Z" fill="currentColor" fillOpacity="0.05" />
+      <line x1="1" y1="50" x2="219" y2="50" stroke="currentColor" strokeOpacity="0.28" />
+      <text x="110" y="25" textAnchor="middle" fontFamily="inherit" fontSize="11.5" fontWeight="600" letterSpacing="0.1em" fill="currentColor">ENTIDAD REGULADA Y</text>
+      <text x="110" y="41" textAnchor="middle" fontFamily="inherit" fontSize="11.5" fontWeight="600" letterSpacing="0.1em" fill="currentColor">SUPERVISADA POR</text>
+      <rect x="86" y="66" width="48" height="48" rx="11" fill="none" stroke="currentColor" strokeOpacity="0.55" />
+      <path d="M92 106C103 92 114 82 128 74" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <text x="110" y="99" textAnchor="middle" fontFamily="inherit" fontSize="19" fontStyle="italic" fontWeight="500" fill="currentColor">SBP</text>
+      <text x="110" y="141" textAnchor="middle" fontFamily="inherit" fontSize="13.5" fill="currentColor">Superintendencia</text>
+      <text x="110" y="159" textAnchor="middle" fontFamily="inherit" fontSize="13.5" fill="currentColor">de Bancos de Panamá</text>
+    </svg>
+  );
+}
+
+/** Slim band carrying the regulator's mark, shown at the foot of the home page. */
+export function SupervisionBand() {
+  return (
+    <section className="border-t border-line bg-paper">
+      <Container className="flex flex-col items-start gap-9 py-14 md:flex-row md:items-center md:gap-14 md:py-16">
+        <RegulatorSeal className="w-48 shrink-0" />
+        <div className="min-w-0">
+          <Eyebrow>Supervision</Eyebrow>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
+            The bank is regulated and supervised by the Superintendencia de Bancos de Panamá.
+          </p>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 export { TextLink };
