@@ -132,14 +132,22 @@ function Shell() {
 }
 
 function ForceChange() {
+  const [current, setCurrent] = useState("");
   const [pw, setPw] = useState("");
   const [open, setOpen] = useState(true);
+  const [busy, setBusy] = useState(false);
   const qc = useQueryClient();
-  async function save() {
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (!current) { toast.error("Enter the temporary password you used to sign in"); return; }
     if (pw.length < 8) { toast.error("At least 8 characters"); return; }
-    const { error } = await supabase.auth.updateUser({ password: pw });
-    if (error) { toast.error(error.message); return; }
-    await supabase.rpc("clear_password_flag");
+    if (pw === current) { toast.error("Choose a new password different from the temporary one"); return; }
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: pw, current_password: current } as { password: string });
+    if (error) { toast.error(error.message); setBusy(false); return; }
+    const { error: flagError } = await supabase.rpc("clear_password_flag");
+    setBusy(false);
+    if (flagError) { toast.error("Password updated, but the confirmation could not be cleared. Please contact support."); return; }
     qc.invalidateQueries({ queryKey: ["account"] });
     toast.success("Password updated");
     setOpen(false);
@@ -149,10 +157,19 @@ function ForceChange() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Choose a new password</DialogTitle>
-          <DialogDescription>You signed in with a temporary password issued by the bank. Please set your own.</DialogDescription>
+          <DialogDescription>Enter the temporary password you used to sign in, then choose your own.</DialogDescription>
         </DialogHeader>
-        <Input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="New password" />
-        <div className="flex gap-2"><Button variant="outline" className="flex-1" onClick={() => setOpen(false)}>Later</Button><Button className="flex-1" onClick={save}>Save password</Button></div>
+        <form onSubmit={save} className="space-y-4">
+          <div className="space-y-1.5">
+            <label htmlFor="temporary-password" className="text-sm font-medium">Temporary password</label>
+            <Input id="temporary-password" type="password" autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="replacement-password" className="text-sm font-medium">New password</label>
+            <Input id="replacement-password" type="password" autoComplete="new-password" required minLength={8} maxLength={72} value={pw} onChange={(e) => setPw(e.target.value)} />
+          </div>
+          <div className="flex gap-2"><Button type="button" variant="outline" className="flex-1" disabled={busy} onClick={() => setOpen(false)}>Later</Button><Button type="submit" className="flex-1" disabled={busy}>{busy ? "Saving…" : "Save password"}</Button></div>
+        </form>
       </DialogContent>
     </Dialog>
   );

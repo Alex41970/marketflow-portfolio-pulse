@@ -197,9 +197,9 @@ function UserDrawer({ user, onClose }: { user: Profile | null; onClose: () => vo
           <TabsContent value="password" className="space-y-3 pt-2">
             <Button variant="outline" className="w-full" onClick={sendReset}>Email a reset link</Button>
             <div className="space-y-1.5">
-              <Label>Or set a temporary password</Label>
-              <div className="flex gap-2"><Input value={temp} onChange={(e) => setTempPw(e.target.value)} /><Button disabled={busy} onClick={issueTemp}>Set</Button></div>
-              <p className="text-xs text-muted-foreground">The client must choose a new password after signing in.</p>
+              <Label htmlFor="admin-temporary-password">Or set a temporary password</Label>
+              <div className="flex gap-2"><Input id="admin-temporary-password" type="password" autoComplete="new-password" minLength={8} maxLength={72} value={temp} onChange={(e) => setTempPw(e.target.value)} /><Button disabled={busy || temp.length < 8} onClick={issueTemp}>{busy ? "Setting…" : "Set password"}</Button></div>
+              <p className="text-xs text-muted-foreground">Use 8–72 characters. Share it privately; the client will be asked to choose a new password after signing in.</p>
             </div>
           </TabsContent>
           <TabsContent value="audit" className="pt-2">
