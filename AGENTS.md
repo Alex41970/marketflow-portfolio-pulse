@@ -19,6 +19,7 @@
 - Signup validation and safe metadata mapping live in src/lib/registration.ts; handle_new_user whitelists every metadata value and assigns only the user role, preventing registration metadata from granting privileges.
 - Rules the UI mirrors from SQL (wire approval label, deposit interest, KYC status, withdraw limits) live as pure functions in src/lib with a test beside them, keeping client hints and database rules in step.
 - Verification files live in the private kyc-documents bucket under <user id>/; rows change only via submit_kyc_document and admin-only review_kyc_document, and admins open files through short-lived signed URLs.
+- Admin document review defaults to all submissions, uses URL status/page filters and database pagination, and distinguishes loading or query failure from an empty list so reviewed files stay discoverable.
 - Client-area queries filter by the signed-in user id even where RLS would allow more, because admins can read every client's rows.
 - Shared values and components are exported from src/components/portal/Portal.tsx or src/lib, never from route files, because route modules are code-split.
 - Database changes are written idempotently in supabase/sql/ and mirrored into docs/upgrade-private-bank.sql (existing external databases) and docs/setup.sql (empty databases only), so self-hosted installs stay in step.
