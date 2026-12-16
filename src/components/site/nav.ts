@@ -5,13 +5,14 @@ export type SitePath =
   | "/" | "/private-banking" | "/account-types" | "/term-deposits" | "/online-banking" | "/fees"
   | "/individuals" | "/business" | "/international-clients" | "/open-an-account"
   | "/why-panama" | "/about" | "/security" | "/banking-secrecy" | "/insights" | "/contact" | "/help"
+  | "/how-secrecy-is-kept" | "/online-traceability" | "/confidentiality-legal-basis"
   | "/terms" | "/privacy" | "/auth";
 
 /** Public pages listed for search engines, in menu order. */
 export const SITE_PATHS: SitePath[] = [
   "/", "/private-banking", "/account-types", "/term-deposits", "/online-banking", "/fees", "/open-an-account",
   "/individuals", "/business", "/international-clients", "/why-panama",
-  "/about", "/security", "/banking-secrecy", "/insights", "/contact", "/help", "/terms", "/privacy",
+  "/about", "/security", "/banking-secrecy", "/how-secrecy-is-kept", "/online-traceability", "/confidentiality-legal-basis", "/insights", "/contact", "/help", "/terms", "/privacy",
 ];
 
 export type NavLink = { to: SitePath; label: string; desc: string };
@@ -82,9 +83,9 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   ] },
   { title: "Confidentiality", links: [
     { to: "/banking-secrecy", label: "Banking secrecy" },
-    { to: "/banking-secrecy", hash: "practices", label: "How secrecy is kept" },
-    { to: "/banking-secrecy", hash: "search", label: "What a search returns" },
-    { to: "/banking-secrecy", hash: "legal", label: "Legal basis" },
+    { to: "/how-secrecy-is-kept", label: "How secrecy is kept" },
+    { to: "/online-traceability", label: "What a search returns" },
+    { to: "/confidentiality-legal-basis", label: "Legal basis" },
   ] },
   { title: "Client services", links: [
     { to: "/open-an-account", label: "Opening an account" }, { to: "/auth", label: "Client login" }, { to: "/help", label: "Help center" },

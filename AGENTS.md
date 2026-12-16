@@ -29,3 +29,5 @@
 - Public copy states only what the app does and well-known public facts about Panama; no invented figures, history, licences or rates, and drawn previews of the client area are aria-hidden with a caption saying the figures are examples.
 - Insights are a small fixed set in src/lib/insights.ts; move them to the database if they become a growing publication, since code-file text loads on every request.
 - place_trade, orders and holdings are deprecated leftovers of the earlier trading portal; do not build on them.
+
+- Confidentiality topics use separate public routes linked directly from the footer; keep their related-page links together so readers can navigate between topics.

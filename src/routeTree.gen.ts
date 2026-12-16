@@ -18,15 +18,18 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BankingSecrecyRouteImport } from './routes/banking-secrecy'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ConfidentialityLegalBasisRouteImport } from './routes/confidentiality-legal-basis'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as HowSecrecyIsKeptRouteImport } from './routes/how-secrecy-is-kept'
 import { Route as IndividualsRouteImport } from './routes/individuals'
 import { Route as InstitutionsRouteImport } from './routes/institutions'
 import { Route as InternationalClientsRouteImport } from './routes/international-clients'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as OnlineBankingRouteImport } from './routes/online-banking'
+import { Route as OnlineTraceabilityRouteImport } from './routes/online-traceability'
 import { Route as OpenAnAccountRouteImport } from './routes/open-an-account'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PressRouteImport } from './routes/press'
@@ -112,6 +115,12 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfidentialityLegalBasisRoute =
+  ConfidentialityLegalBasisRouteImport.update({
+    id: '/confidentiality-legal-basis',
+    path: '/confidentiality-legal-basis',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -130,6 +139,11 @@ const FeesRoute = FeesRouteImport.update({
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowSecrecyIsKeptRoute = HowSecrecyIsKeptRouteImport.update({
+  id: '/how-secrecy-is-kept',
+  path: '/how-secrecy-is-kept',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndividualsRoute = IndividualsRouteImport.update({
@@ -155,6 +169,11 @@ const MarketsRoute = MarketsRouteImport.update({
 const OnlineBankingRoute = OnlineBankingRouteImport.update({
   id: '/online-banking',
   path: '/online-banking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnlineTraceabilityRoute = OnlineTraceabilityRouteImport.update({
+  id: '/online-traceability',
+  path: '/online-traceability',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpenAnAccountRoute = OpenAnAccountRouteImport.update({
@@ -373,15 +392,18 @@ export interface FileRoutesByFullPath {
   '/banking-secrecy': typeof BankingSecrecyRoute
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
+  '/confidentiality-legal-basis': typeof ConfidentialityLegalBasisRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/fees': typeof FeesRoute
   '/help': typeof HelpRoute
+  '/how-secrecy-is-kept': typeof HowSecrecyIsKeptRoute
   '/individuals': typeof IndividualsRoute
   '/institutions': typeof InstitutionsRoute
   '/international-clients': typeof InternationalClientsRoute
   '/markets': typeof MarketsRouteWithChildren
   '/online-banking': typeof OnlineBankingRoute
+  '/online-traceability': typeof OnlineTraceabilityRoute
   '/open-an-account': typeof OpenAnAccountRoute
   '/platform': typeof PlatformRouteWithChildren
   '/press': typeof PressRoute
@@ -432,15 +454,18 @@ export interface FileRoutesByTo {
   '/banking-secrecy': typeof BankingSecrecyRoute
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
+  '/confidentiality-legal-basis': typeof ConfidentialityLegalBasisRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/fees': typeof FeesRoute
   '/help': typeof HelpRoute
+  '/how-secrecy-is-kept': typeof HowSecrecyIsKeptRoute
   '/individuals': typeof IndividualsRoute
   '/institutions': typeof InstitutionsRoute
   '/international-clients': typeof InternationalClientsRoute
   '/markets': typeof MarketsRouteWithChildren
   '/online-banking': typeof OnlineBankingRoute
+  '/online-traceability': typeof OnlineTraceabilityRoute
   '/open-an-account': typeof OpenAnAccountRoute
   '/platform': typeof PlatformRouteWithChildren
   '/press': typeof PressRoute
@@ -492,15 +517,18 @@ export interface FileRoutesById {
   '/banking-secrecy': typeof BankingSecrecyRoute
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
+  '/confidentiality-legal-basis': typeof ConfidentialityLegalBasisRoute
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/fees': typeof FeesRoute
   '/help': typeof HelpRoute
+  '/how-secrecy-is-kept': typeof HowSecrecyIsKeptRoute
   '/individuals': typeof IndividualsRoute
   '/institutions': typeof InstitutionsRoute
   '/international-clients': typeof InternationalClientsRoute
   '/markets': typeof MarketsRouteWithChildren
   '/online-banking': typeof OnlineBankingRoute
+  '/online-traceability': typeof OnlineTraceabilityRoute
   '/open-an-account': typeof OpenAnAccountRoute
   '/platform': typeof PlatformRouteWithChildren
   '/press': typeof PressRoute
@@ -553,15 +581,18 @@ export interface FileRouteTypes {
     | '/banking-secrecy'
     | '/business'
     | '/careers'
+    | '/confidentiality-legal-basis'
     | '/contact'
     | '/education'
     | '/fees'
     | '/help'
+    | '/how-secrecy-is-kept'
     | '/individuals'
     | '/institutions'
     | '/international-clients'
     | '/markets'
     | '/online-banking'
+    | '/online-traceability'
     | '/open-an-account'
     | '/platform'
     | '/press'
@@ -612,15 +643,18 @@ export interface FileRouteTypes {
     | '/banking-secrecy'
     | '/business'
     | '/careers'
+    | '/confidentiality-legal-basis'
     | '/contact'
     | '/education'
     | '/fees'
     | '/help'
+    | '/how-secrecy-is-kept'
     | '/individuals'
     | '/institutions'
     | '/international-clients'
     | '/markets'
     | '/online-banking'
+    | '/online-traceability'
     | '/open-an-account'
     | '/platform'
     | '/press'
@@ -671,15 +705,18 @@ export interface FileRouteTypes {
     | '/banking-secrecy'
     | '/business'
     | '/careers'
+    | '/confidentiality-legal-basis'
     | '/contact'
     | '/education'
     | '/fees'
     | '/help'
+    | '/how-secrecy-is-kept'
     | '/individuals'
     | '/institutions'
     | '/international-clients'
     | '/markets'
     | '/online-banking'
+    | '/online-traceability'
     | '/open-an-account'
     | '/platform'
     | '/press'
@@ -732,15 +769,18 @@ export interface RootRouteChildren {
   BankingSecrecyRoute: typeof BankingSecrecyRoute
   BusinessRoute: typeof BusinessRoute
   CareersRoute: typeof CareersRoute
+  ConfidentialityLegalBasisRoute: typeof ConfidentialityLegalBasisRoute
   ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
   FeesRoute: typeof FeesRoute
   HelpRoute: typeof HelpRoute
+  HowSecrecyIsKeptRoute: typeof HowSecrecyIsKeptRoute
   IndividualsRoute: typeof IndividualsRoute
   InstitutionsRoute: typeof InstitutionsRoute
   InternationalClientsRoute: typeof InternationalClientsRoute
   MarketsRoute: typeof MarketsRouteWithChildren
   OnlineBankingRoute: typeof OnlineBankingRoute
+  OnlineTraceabilityRoute: typeof OnlineTraceabilityRoute
   OpenAnAccountRoute: typeof OpenAnAccountRoute
   PlatformRoute: typeof PlatformRouteWithChildren
   PressRoute: typeof PressRoute
@@ -824,6 +864,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confidentiality-legal-basis': {
+      id: '/confidentiality-legal-basis'
+      path: '/confidentiality-legal-basis'
+      fullPath: '/confidentiality-legal-basis'
+      preLoaderRoute: typeof ConfidentialityLegalBasisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -850,6 +897,13 @@ declare module '@tanstack/react-router' {
       path: '/help'
       fullPath: '/help'
       preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-secrecy-is-kept': {
+      id: '/how-secrecy-is-kept'
+      path: '/how-secrecy-is-kept'
+      fullPath: '/how-secrecy-is-kept'
+      preLoaderRoute: typeof HowSecrecyIsKeptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/individuals': {
@@ -885,6 +939,13 @@ declare module '@tanstack/react-router' {
       path: '/online-banking'
       fullPath: '/online-banking'
       preLoaderRoute: typeof OnlineBankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/online-traceability': {
+      id: '/online-traceability'
+      path: '/online-traceability'
+      fullPath: '/online-traceability'
+      preLoaderRoute: typeof OnlineTraceabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/open-an-account': {
@@ -1265,15 +1326,18 @@ const rootRouteChildren: RootRouteChildren = {
   BankingSecrecyRoute: BankingSecrecyRoute,
   BusinessRoute: BusinessRoute,
   CareersRoute: CareersRoute,
+  ConfidentialityLegalBasisRoute: ConfidentialityLegalBasisRoute,
   ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
   FeesRoute: FeesRoute,
   HelpRoute: HelpRoute,
+  HowSecrecyIsKeptRoute: HowSecrecyIsKeptRoute,
   IndividualsRoute: IndividualsRoute,
   InstitutionsRoute: InstitutionsRoute,
   InternationalClientsRoute: InternationalClientsRoute,
   MarketsRoute: MarketsRouteWithChildren,
   OnlineBankingRoute: OnlineBankingRoute,
+  OnlineTraceabilityRoute: OnlineTraceabilityRoute,
   OpenAnAccountRoute: OpenAnAccountRoute,
   PlatformRoute: PlatformRouteWithChildren,
   PressRoute: PressRoute,
