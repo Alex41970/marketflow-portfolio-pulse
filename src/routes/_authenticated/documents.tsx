@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount, useKycDocs } from "@/hooks/use-account";
-import { Card, PageTitle, Pill, dateLong } from "@/components/portal/Portal";
+import { Card, PageTitle, Pill } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { DOC_STATUS_LABEL, KYC_DOCS, kycStatus, type KycDocType } from "@/lib/kyc";
 import { pageMeta } from "@/lib/head";
@@ -55,7 +55,6 @@ function Documents() {
               <div className="flex h-full flex-col p-6">
                 <div className="flex items-start justify-between gap-3"><h2 className="text-[1.45rem] font-normal">{d.label}</h2><Pill tone={status === "approved" ? "good" : status === "rejected" ? "bad" : status === "under_review" ? "wait" : "neutral"}>{DOC_STATUS_LABEL[status]}</Pill></div>
                 <p className="mt-2 text-sm text-muted-foreground">{d.hint}</p>
-                {doc && <p className="mt-3 text-xs text-muted-foreground">Submitted {dateLong(doc.created_at)}</p>}
                 {status === "rejected" && doc?.note && <p className="mt-3 rounded border border-loss/30 bg-loss-soft p-3 text-sm text-loss">{doc.note}</p>}
                 <div className="mt-auto pt-6">
                   <input ref={(el) => { inputs.current[d.type] = el; }} type="file" accept={TYPES.join(",")} className="hidden" aria-label={`${d.label} file`} onChange={(e) => { void upload(d.type, e.target.files?.[0]); e.target.value = ""; }} />

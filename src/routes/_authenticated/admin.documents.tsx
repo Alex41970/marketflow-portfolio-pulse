@@ -83,11 +83,10 @@ function DocReview() {
         {isPending ? <Empty>Loading submitted documents…</Empty> : isError ? <div role="alert" className="p-6 text-sm"><p>Documents could not be loaded. Please try again.</p><Button variant="outline" className="mt-3" onClick={() => refetch()}>Try again</Button></div> : rows.length === 0 ? <Empty>{status === "all" ? "No documents have been submitted yet." : `No ${DOC_STATUS_LABEL[status]?.toLowerCase()} documents in this list. Select All to see every submission.`}</Empty> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="text-left text-[11px] uppercase tracking-wider text-muted-foreground"><tr><th className="px-5 py-3 font-medium">Submitted</th><th className="py-3 pr-4 font-medium">Client</th><th className="py-3 pr-4 font-medium">Document</th><th className="py-3 pr-4 font-medium">Status</th><th className="px-5 py-3 font-medium">Decision</th></tr></thead>
+              <thead className="text-left text-[11px] uppercase tracking-wider text-muted-foreground"><tr><th className="py-3 pr-4 font-medium">Client</th><th className="py-3 pr-4 font-medium">Document</th><th className="py-3 pr-4 font-medium">Status</th><th className="px-5 py-3 font-medium">Decision</th></tr></thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t align-top">
-                    <td className="num whitespace-nowrap px-5 py-3.5 text-muted-foreground">{dateLong(r.created_at)}</td>
                     <td className="py-3.5 pr-4"><div className="font-medium">{displayName(r.user) || "—"}</div><div className="text-xs text-muted-foreground">{r.user?.email}</div></td>
                     <td className="py-3.5 pr-4"><div>{KYC_DOCS.find((d) => d.type === r.doc_type)?.label ?? r.doc_type}</div><button onClick={() => view(r.path)} className="text-xs text-primary hover:underline">Open file</button></td>
                     <td className="py-3.5 pr-4"><Pill tone={r.status === "approved" ? "good" : r.status === "rejected" ? "bad" : "wait"}>{DOC_STATUS_LABEL[r.status]}</Pill>{r.note && <div className="mt-1 max-w-56 text-xs text-muted-foreground">{r.note}</div>}</td>
