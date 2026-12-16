@@ -66,7 +66,7 @@ function Page() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Charges in brief" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Charges in brief" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["Is there a charge to open an account?", "No. Opening a current or a numbered account carries no charge."],

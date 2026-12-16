@@ -70,7 +70,7 @@ function Page() {
 
       <Section id="questions">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="For individuals" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="For individuals" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["Do I need to live in Panama?", "No. Registration and verification are completed online, and many clients live elsewhere."],

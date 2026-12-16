@@ -78,7 +78,7 @@ export const FOOTER_COLUMNS: { title: string; links: { to: SitePath; label: stri
     { to: "/about", label: "About the bank" }, { to: "/security", label: "Security" }, { to: "/insights", label: "Insights" }, { to: "/contact", label: "Contact" },
   ] },
   { title: "Client services", links: [
-    { to: "/open-an-account", label: "Opening an account" }, { to: "/auth", label: "Client login" }, { to: "/help", label: "Help centre" },
+    { to: "/open-an-account", label: "Opening an account" }, { to: "/auth", label: "Client login" }, { to: "/help", label: "Help center" },
   ] },
 ];
 

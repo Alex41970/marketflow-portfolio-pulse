@@ -87,7 +87,7 @@ function MobileMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (o: b
               </div>
             ))}
             <div className="flex gap-6 border-t border-navy-foreground/15 pt-6 text-sm text-navy-muted">
-              <Link to="/help">Help centre</Link>
+              <Link to="/help">Help center</Link>
               <Link to="/contact">Contact</Link>
               <Link to="/fees">Fees</Link>
             </div>
@@ -131,7 +131,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               {time && <span className="num text-navy-foreground/55">{time} local time</span>}
             </span>
             <nav aria-label="Client services" className="flex items-center gap-7">
-              <Link to="/help" className="transition-colors hover:text-navy-foreground">Help centre</Link>
+              <Link to="/help" className="transition-colors hover:text-navy-foreground">Help center</Link>
               <Link to="/contact" className="transition-colors hover:text-navy-foreground">Contact</Link>
               <Link to="/auth" className="flex items-center gap-1.5 text-navy-foreground"><Lock aria-hidden className="size-3" strokeWidth={1.5} />Client login</Link>
             </nav>

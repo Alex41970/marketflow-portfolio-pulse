@@ -98,7 +98,7 @@ function Page() {
 
       <Section id="questions" tone="white">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Security in brief" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Security in brief" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["Can the bank see my password?", "No. The bank can send you a reset link or issue a temporary password, but it cannot read the one you have set."],
@@ -114,7 +114,7 @@ function Page() {
       <Related title="The Bank" items={[
         { to: "/online-banking", label: "Client area", title: "Online banking" },
         { to: "/about", label: "About", title: "How the bank works" },
-        { to: "/help", label: "Support", title: "Help centre" },
+        { to: "/help", label: "Support", title: "Help center" },
       ]} />
       <CtaBand />
     </SitePage>

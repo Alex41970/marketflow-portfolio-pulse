@@ -26,7 +26,7 @@ function NotFoundComponent() {
       <p className="mt-6 max-w-md text-[17px] leading-relaxed text-navy-muted">The address may have changed, or the page may have been withdrawn.</p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
         <Link to="/" className={btn("gold", "lg")}>Return home</Link>
-        <Link to="/help" className={btn("light", "lg")}>Help centre</Link>
+        <Link to="/help" className={btn("light", "lg")}>Help center</Link>
       </div>
     </div>
   );

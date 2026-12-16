@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
 
 const BEFORE = [
   { to: "/open-an-account", label: "Becoming a client", title: "What to prepare before you register" },
-  { to: "/help", label: "Existing clients", title: "Answers in the help centre" },
+  { to: "/help", label: "Existing clients", title: "Answers in the help center" },
   { to: "/fees", label: "Charges", title: "The schedule of charges" },
 ] as const;
 

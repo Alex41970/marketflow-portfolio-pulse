@@ -74,7 +74,7 @@ function Page() {
 
       <Section id="questions" tone="white">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="For companies" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="For companies" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["Does the company need to be Panamanian?", "No. Tell the bank where the company is established when you write or register, and it will explain what it needs."],

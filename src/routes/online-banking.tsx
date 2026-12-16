@@ -107,7 +107,7 @@ function Page() {
 
       <Section id="questions">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Online banking in brief" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Online banking in brief" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["How do I get access?", "Register on this site. Your client area opens once you have registered; the bank may restrict services until your documents are approved."],
@@ -123,7 +123,7 @@ function Page() {
       <Related items={[
         { to: "/security", label: "Security", title: "How your account is protected" },
         { to: "/term-deposits", label: "Deposits", title: "Term deposits and calculator" },
-        { to: "/help", label: "Support", title: "Help centre" },
+        { to: "/help", label: "Support", title: "Help center" },
       ]} />
       <CtaBand img={IMG.cafePhone} />
     </SitePage>

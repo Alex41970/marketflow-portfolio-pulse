@@ -94,7 +94,7 @@ function Page() {
 
       <Section id="questions" tone="white">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Private banking in brief" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Private banking in brief" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["Who can become a client?", "Individuals and companies. You register online, the bank reviews your documents, and your account is opened subject to that review."],

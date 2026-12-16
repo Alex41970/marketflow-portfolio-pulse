@@ -93,7 +93,7 @@ function Page() {
 
       <Section id="questions">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Accounts in brief" /><TextLink to="/help" className="mt-8">Help centre</TextLink></div>
+          <div className="lg:col-span-4"><SectionHead eyebrow="Questions" title="Accounts in brief" /><TextLink to="/help" className="mt-8">Help center</TextLink></div>
           <div className="lg:col-span-8">
             <Faq items={[
               ["Can I change my base currency later?", "The base currency is set when the account is opened. If your circumstances change, write to the bank and your banker will explain the options."],

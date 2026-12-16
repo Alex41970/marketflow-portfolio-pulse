@@ -7,7 +7,7 @@ import { Faq, PlainHero } from "@/components/site/blocks";
 import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/help")({
-  head: () => pageHead("Help Centre", "Answers on accounts, transfers, cards, term deposits, documents and passwords.", "/help"),
+  head: () => pageHead("Help Center", "Answers on accounts, transfers, cards, term deposits, documents and passwords.", "/help"),
   component: Page,
 });
 
@@ -47,11 +47,11 @@ function Page() {
   const shown = CATS.map((c) => ({ c, items: FAQ.filter((f) => f[0] === c && match(f)) })).filter((g) => g.items.length);
   return (
     <SitePage>
-      <PlainHero crumbs={[{ label: "Help centre" }]} eyebrow="Help centre" title="Answers for clients" lead="Guidance on your accounts, transfers, deposits, cards and documents.">
+      <PlainHero crumbs={[{ label: "Help center" }]} eyebrow="Help center" title="Answers for clients" lead="Guidance on your accounts, transfers, deposits, cards and documents.">
         <label className="relative block w-full max-w-xl">
-          <span className="sr-only">Search the help centre</span>
+          <span className="sr-only">Search the help center</span>
           <Search aria-hidden className="pointer-events-none absolute left-0 top-1/2 size-5 -translate-y-1/2 text-gold-ink" strokeWidth={1.25} />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the help centre" className="w-full border-b border-navy/30 bg-transparent py-4 pl-9 font-serif text-2xl text-navy outline-none transition-colors placeholder:text-ink-soft/60 focus:border-gold" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the help center" className="w-full border-b border-navy/30 bg-transparent py-4 pl-9 font-serif text-2xl text-navy outline-none transition-colors placeholder:text-ink-soft/60 focus:border-gold" />
         </label>
       </PlainHero>
 
