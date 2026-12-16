@@ -8,6 +8,7 @@
 - [x] Old links redirect to the new pages.
 - [x] Client area: headings, figures and background brought in line with the new look.
 - [x] Sitemap for search engines at /sitemap.xml.
+- [x] Banking secrecy page at /banking-secrecy, its sections linked as sublinks in the footer's Confidentiality column.
 - [x] Checked in the running app: all 19 public pages at phone, tablet and desktop widths (no sideways scroll, no errors), menu, phone menu, calculator, help search, contact form, old links, missing pages, sign-in and registration screens, client area pages.
 
 # Ready next
@@ -21,6 +22,7 @@
 # Carried over
 - [ ] Not yet checked in the running app: admin pages (tier, document review, deposit rates, enquiries), a real document upload, and a full registration through to the welcome summary.
 - [ ] Bank supplies real fees, deposit rates, contact details and approved legal wording (current values are placeholders).
+- [ ] Bank checks the legal citations on /banking-secrecy (Commercial Code art. 89, Law 52 of 1917, Decree-Law 9 of 1998, Law 25 of 1995 art. 35, Law 2 of 2011, Law 81 of 2019 with Executive Decree 285 of 2021) before publishing.
 - [x] Supervision mark of the Superintendencia de Bancos de Panamá on the home page, redrawn in the site's own ink from the seal the bank supplied.
 - [ ] Deposit-protection wording: still left out until the bank confirms it; editable in Admin, Branding.
 - [ ] Second sign-in step: the brief asked for a code shown on screen, which protects nothing; a real authenticator-app step is not built.

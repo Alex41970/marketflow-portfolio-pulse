@@ -187,7 +187,7 @@ export function SiteFooter() {
   const time = usePanamaTime();
   return (
     <footer className="bg-navy-deep text-navy-muted">
-      <Container className="grid gap-14 py-20 lg:grid-cols-[1fr_1.9fr] lg:gap-24 lg:py-24">
+      <Container className="grid gap-14 py-20 lg:grid-cols-[1fr_2.15fr] lg:gap-20 lg:py-24">
         <div>
           <Link to="/" aria-label="Home" className="inline-block text-navy-foreground"><Brand /></Link>
           <p className="display mt-10 text-[2rem] italic leading-[1.15] text-navy-foreground">{taglineLines(b.tagline).map((l) => <span key={l} className="block">{l}</span>)}</p>
@@ -197,12 +197,16 @@ export function SiteFooter() {
           </div>
           <TextLink to="/contact" dark className="mt-8">Write to the bank</TextLink>
         </div>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
           {FOOTER_COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <p className="label-caps text-gold-soft">{c.title}</p>
               <ul className="mt-6 space-y-3.5 text-sm">
-                {c.links.map((l) => <li key={l.to}><Link to={l.to} className="transition-colors hover:text-navy-foreground">{l.label}</Link></li>)}
+                {c.links.map((l) => (
+                  <li key={l.to + (l.hash ?? "")}>
+                    <Link to={l.to} {...(l.hash ? { hash: l.hash } : {})} className="transition-colors hover:text-navy-foreground">{l.label}</Link>
+                  </li>
+                ))}
               </ul>
             </nav>
           ))}

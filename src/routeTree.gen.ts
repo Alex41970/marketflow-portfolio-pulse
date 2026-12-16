@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountTypesRouteImport } from './routes/account-types'
 import { Route as AdvisorsRouteImport } from './routes/advisors'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BankingSecrecyRouteImport } from './routes/banking-secrecy'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -94,6 +95,11 @@ const AdvisorsRoute = AdvisorsRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BankingSecrecyRoute = BankingSecrecyRouteImport.update({
+  id: '/banking-secrecy',
+  path: '/banking-secrecy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessRoute = BusinessRouteImport.update({
@@ -364,6 +370,7 @@ export interface FileRoutesByFullPath {
   '/account-types': typeof AccountTypesRoute
   '/advisors': typeof AdvisorsRoute
   '/auth': typeof AuthRoute
+  '/banking-secrecy': typeof BankingSecrecyRoute
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
@@ -422,6 +429,7 @@ export interface FileRoutesByTo {
   '/account-types': typeof AccountTypesRoute
   '/advisors': typeof AdvisorsRoute
   '/auth': typeof AuthRoute
+  '/banking-secrecy': typeof BankingSecrecyRoute
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
@@ -481,6 +489,7 @@ export interface FileRoutesById {
   '/account-types': typeof AccountTypesRoute
   '/advisors': typeof AdvisorsRoute
   '/auth': typeof AuthRoute
+  '/banking-secrecy': typeof BankingSecrecyRoute
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
@@ -541,6 +550,7 @@ export interface FileRouteTypes {
     | '/account-types'
     | '/advisors'
     | '/auth'
+    | '/banking-secrecy'
     | '/business'
     | '/careers'
     | '/contact'
@@ -599,6 +609,7 @@ export interface FileRouteTypes {
     | '/account-types'
     | '/advisors'
     | '/auth'
+    | '/banking-secrecy'
     | '/business'
     | '/careers'
     | '/contact'
@@ -657,6 +668,7 @@ export interface FileRouteTypes {
     | '/account-types'
     | '/advisors'
     | '/auth'
+    | '/banking-secrecy'
     | '/business'
     | '/careers'
     | '/contact'
@@ -717,6 +729,7 @@ export interface RootRouteChildren {
   AccountTypesRoute: typeof AccountTypesRoute
   AdvisorsRoute: typeof AdvisorsRoute
   AuthRoute: typeof AuthRoute
+  BankingSecrecyRoute: typeof BankingSecrecyRoute
   BusinessRoute: typeof BusinessRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
@@ -788,6 +801,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/banking-secrecy': {
+      id: '/banking-secrecy'
+      path: '/banking-secrecy'
+      fullPath: '/banking-secrecy'
+      preLoaderRoute: typeof BankingSecrecyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business': {
@@ -1242,6 +1262,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountTypesRoute: AccountTypesRoute,
   AdvisorsRoute: AdvisorsRoute,
   AuthRoute: AuthRoute,
+  BankingSecrecyRoute: BankingSecrecyRoute,
   BusinessRoute: BusinessRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,

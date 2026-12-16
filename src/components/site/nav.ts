@@ -4,14 +4,14 @@ import type { ImgKey } from "@/lib/images";
 export type SitePath =
   | "/" | "/private-banking" | "/account-types" | "/term-deposits" | "/online-banking" | "/fees"
   | "/individuals" | "/business" | "/international-clients" | "/open-an-account"
-  | "/why-panama" | "/about" | "/security" | "/insights" | "/contact" | "/help"
+  | "/why-panama" | "/about" | "/security" | "/banking-secrecy" | "/insights" | "/contact" | "/help"
   | "/terms" | "/privacy" | "/auth";
 
 /** Public pages listed for search engines, in menu order. */
 export const SITE_PATHS: SitePath[] = [
   "/", "/private-banking", "/account-types", "/term-deposits", "/online-banking", "/fees", "/open-an-account",
   "/individuals", "/business", "/international-clients", "/why-panama",
-  "/about", "/security", "/insights", "/contact", "/help", "/terms", "/privacy",
+  "/about", "/security", "/banking-secrecy", "/insights", "/contact", "/help", "/terms", "/privacy",
 ];
 
 export type NavLink = { to: SitePath; label: string; desc: string };
@@ -65,7 +65,10 @@ export const NAV: NavGroup[] = [
   },
 ];
 
-export const FOOTER_COLUMNS: { title: string; links: { to: SitePath; label: string }[] }[] = [
+/** A footer link, optionally to one section of a longer page. */
+export type FooterLink = { to: SitePath; label: string; hash?: string };
+
+export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   { title: "Private Banking", links: [
     { to: "/private-banking", label: "Overview" }, { to: "/account-types", label: "Accounts" }, { to: "/term-deposits", label: "Term deposits" },
     { to: "/online-banking", label: "Online banking" }, { to: "/fees", label: "Fees" },
@@ -76,6 +79,12 @@ export const FOOTER_COLUMNS: { title: string; links: { to: SitePath; label: stri
   ] },
   { title: "The Bank", links: [
     { to: "/about", label: "About the bank" }, { to: "/security", label: "Security" }, { to: "/insights", label: "Insights" }, { to: "/contact", label: "Contact" },
+  ] },
+  { title: "Confidentiality", links: [
+    { to: "/banking-secrecy", label: "Banking secrecy" },
+    { to: "/banking-secrecy", hash: "practices", label: "How secrecy is kept" },
+    { to: "/banking-secrecy", hash: "search", label: "What a search returns" },
+    { to: "/banking-secrecy", hash: "legal", label: "Legal basis" },
   ] },
   { title: "Client services", links: [
     { to: "/open-an-account", label: "Opening an account" }, { to: "/auth", label: "Client login" }, { to: "/help", label: "Help center" },
