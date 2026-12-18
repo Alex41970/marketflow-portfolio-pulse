@@ -29,3 +29,9 @@
 - [ ] Cards are balances inside the bank only; real card issuing needs a card provider.
 - [ ] External server: run docs/upgrade-private-bank.sql, then the usual update commands. Not done by us.
 - [ ] Carried over: new-account confirmation email delivery was never verified.
+
+# Security lock-down
+- [x] Registration by admin-issued promo code only, enforced in the database.
+- [x] Admin: Promo codes page, Blocked IPs page, block / unblock client, delete client, ban a client's last IP.
+- [x] Request limits: 10,000,000 per request, 5 waiting at a time; placeholder email domains refused.
+- [ ] External server: run docs/upgrade-security.sql, then the usual update commands. Not done by us.

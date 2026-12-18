@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { taglineLines, useBrand } from "@/lib/useBrand";
 import { IMG } from "@/lib/images";
 import { BRAND } from "@/lib/brand";
-import { registrationSchema, registrationMetadata, passwordStrength } from "@/lib/registration";
+import { registrationSchema, registrationMetadata, passwordStrength, normalizePromoCode } from "@/lib/registration";
 import { CURRENCIES, CURRENCY_NAMES, type Currency } from "@/lib/currency";
 import { CALLING_CODES, COUNTRIES } from "@/lib/countries";
 
@@ -29,9 +29,9 @@ export const Route = createFileRoute("/auth")({
 
 const STEPS = ["Personal details", "Account", "Security"] as const;
 const STRENGTH = ["", "Weak", "Fair", "Good", "Strong"];
-const BLANK = { firstName: "", lastName: "", email: "", callingCode: "+507", phone: "", country: "", taxResidence: "", accountType: "personal" as "personal" | "business", product: "current" as "current" | "numbered", baseCurrency: "USD" as Currency, password: "", confirmPassword: "", termsAccepted: false };
+const BLANK = { promoCode: "", firstName: "", lastName: "", email: "", callingCode: "+507", phone: "", country: "", taxResidence: "", accountType: "personal" as "personal" | "business", product: "current" as "current" | "numbered", baseCurrency: "USD" as Currency, password: "", confirmPassword: "", termsAccepted: false };
 type Form = typeof BLANK;
-const STEP_FIELDS: (keyof Form)[][] = [["firstName", "lastName", "email", "callingCode", "phone", "country", "taxResidence"], ["accountType", "product", "baseCurrency"], ["password", "confirmPassword", "termsAccepted"]];
+const STEP_FIELDS: (keyof Form)[][] = [["promoCode", "firstName", "lastName", "email", "callingCode", "phone", "country", "taxResidence"], ["accountType", "product", "baseCurrency"], ["password", "confirmPassword", "termsAccepted"]];
 
 function Choice<T extends string>({ label, value, options, on }: { label: string; value: T; options: readonly (readonly [T, string, string?])[]; on: (v: T) => void }) {
   return (
@@ -152,6 +152,14 @@ function Signup() {
     e.preventDefault();
     const p = problem(step);
     if (p) return void toast.error(p);
+    if (step === 0) {
+      // The database refuses the registration anyway; asking first gives a clear message before the other steps.
+      setBusy(true);
+      const { data: ok, error } = await supabase.rpc("check_promo_code", { _code: normalizePromoCode(f.promoCode) });
+      setBusy(false);
+      if (error) return void toast.error("The promo code could not be checked. Please try again.");
+      if (!ok) return void toast.error("This promo code is not valid. Registration is by invitation only.");
+    }
     if (step < 2) return setStep(step + 1);
     const parsed = registrationSchema.safeParse(f);
     if (!parsed.success) return void toast.error(parsed.error.issues[0]?.message ?? "Check your details");
@@ -162,7 +170,10 @@ function Signup() {
       let iban: string | null = null;
       if (data.session && data.user) iban = (await supabase.from("profiles").select("iban").eq("id", data.user.id).maybeSingle()).data?.iban ?? null;
       setDone({ iban, confirmed: !!data.session });
-    } catch (error) { toast.error(error instanceof Error ? error.message : "Please try again"); }
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : "Please try again";
+      toast.error(/database error/i.test(msg) ? "Registration was refused. Check that your promo code is still valid, or contact the bank." : msg);
+    }
     finally { setBusy(false); }
   }
 
@@ -191,6 +202,7 @@ function Signup() {
       </ol>
       <form onSubmit={next} className="mt-8 space-y-5">
         {step === 0 && <>
+          <div className="space-y-1.5"><Label htmlFor="promoCode">Promo code</Label><Input id="promoCode" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={40} className="num uppercase tracking-[0.12em]" value={f.promoCode} onChange={(e) => set("promoCode", e.target.value)} aria-describedby="promoCode-hint" /><p id="promoCode-hint" className="text-xs text-muted-foreground">Accounts are opened by invitation. Enter the code you received from the bank.</p></div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5"><Label htmlFor="firstName">First name</Label><Input id="firstName" autoComplete="given-name" maxLength={100} value={f.firstName} onChange={(e) => set("firstName", e.target.value)} /></div>
             <div className="space-y-1.5"><Label htmlFor="lastName">Last name</Label><Input id="lastName" autoComplete="family-name" maxLength={100} value={f.lastName} onChange={(e) => set("lastName", e.target.value)} /></div>

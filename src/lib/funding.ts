@@ -3,6 +3,19 @@ export function canWithdraw(balance: number, pendingWithdrawals: number, amount:
   return amount > 0 && amount + pendingWithdrawals <= balance;
 }
 
+/** Mirrors create_funding_request: one request can't exceed this amount. */
+export const MAX_REQUEST_AMOUNT = 10_000_000;
+/** Mirrors create_funding_request: at most this many requests may await a decision. */
+export const MAX_PENDING_REQUESTS = 5;
+
+/** Why a top-up or transfer request would be refused before it is sent, or null. */
+export function requestProblem(amount: number, pendingCount: number) {
+  if (!(amount > 0)) return "Enter a valid amount";
+  if (amount > MAX_REQUEST_AMOUNT) return "Amount exceeds the limit of 10,000,000 per request";
+  if (pendingCount >= MAX_PENDING_REQUESTS) return "You already have 5 requests awaiting a decision";
+  return null;
+}
+
 /** Outgoing wires above this amount are labelled "Awaiting approval". */
 export const WIRE_APPROVAL_THRESHOLD = 10_000;
 

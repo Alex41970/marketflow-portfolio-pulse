@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ArrowLeftRight, ChevronDown, CreditCard, FileCheck2, FileText, Inbox, Landmark, LayoutDashboard, LogOut, Mail, Palette, Percent, ScrollText, Settings, Shield, TrendingUp, Users, Wallet } from "lucide-react";
+import { ArrowLeftRight, Ban, ChevronDown, CreditCard, FileCheck2, FileText, Inbox, Landmark, LayoutDashboard, LogOut, Mail, Palette, Percent, ScrollText, Settings, Shield, Ticket, TrendingUp, Users, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/use-account";
 import { setActiveCurrency } from "@/lib/currency";
@@ -40,6 +40,8 @@ const ADMIN_LINKS = [
   { to: "/admin/rates", label: "Deposit rates", icon: Percent },
   { to: "/admin/payments", label: "Funding details", icon: Wallet },
   { to: "/admin/enquiries", label: "Enquiries", icon: Mail },
+  { to: "/admin/promo", label: "Promo codes", icon: Ticket },
+  { to: "/admin/ips", label: "Blocked IPs", icon: Ban },
   { to: "/admin/audit", label: "Audit log", icon: ScrollText },
   { to: "/admin/branding", label: "Branding", icon: Palette },
 ] as const;
@@ -75,6 +77,16 @@ function Shell() {
   const active = { className: "!border-gold bg-navy-accent !text-navy-foreground" };
   const name = displayName(data?.profile);
   const initials = name.split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase() || "?";
+
+  if (data?.profile?.blocked) return (
+    <div className="grid min-h-screen place-items-center bg-background p-6 text-center">
+      <div className="max-w-sm">
+        <h1 className="figure-serif text-2xl">This account is blocked</h1>
+        <p className="mt-3 text-sm text-muted-foreground">Access to the client area has been suspended. Please contact the bank.</p>
+        <Button className="mt-6" onClick={signOut}>Sign out</Button>
+      </div>
+    </div>
+  );
 
   return (
     <div className="flex h-screen bg-background text-foreground print:h-auto">

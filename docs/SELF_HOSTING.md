@@ -46,6 +46,7 @@ server {
   location / {
     proxy_pass http://127.0.0.1:3000;
     proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
   }
@@ -77,3 +78,10 @@ on conflict do nothing;
 - Under **Administration -> Branding**, set the footer text, including any regulatory wording that applies to the bank.
 - Virtual cards are balances held inside this system. Issuing cards that work at merchants requires a card issuing provider.
 - Taking client deposits requires the appropriate banking licence in your jurisdiction.
+
+## Security: promo codes, blocked clients and blocked IPs
+- Existing database: paste `docs/upgrade-security.sql` into the SQL Editor and run it once (safe to run again). New, empty databases get it from `docs/setup.sql`.
+- Registration needs a promo code created under Admin, Promo codes. While no admin exists yet, the first account may register without a code, so create the admin first.
+- Adding a user from the database's Authentication screen is refused once an admin exists, because it carries no promo code. Create a code and register on the site instead.
+- IP bans read the visitor's address from the `X-Forwarded-For` line Nginx sets (see the example above). If the site sits behind another proxy such as Cloudflare, add `CLIENT_IP_HEADER=cf-connecting-ip` to `.env`.
+- Deleting or blocking a client needs `SUPABASE_SERVICE_ROLE_KEY` in `.env`, like the admin password reset.

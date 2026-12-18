@@ -2,6 +2,16 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { clientIp, isIpBlocked } from "./lib/ip-ban";
+
+// Addresses an admin has blocked get no page and no server function.
+const ipBanMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const ip = clientIp(request.headers);
+  if (ip && (await isIpBlocked(ip))) {
+    return new Response("Access denied", { status: 403, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+  }
+  return next();
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -27,5 +37,5 @@ const csrfMiddleware = createCsrfMiddleware({
 
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, ipBanMiddleware, csrfMiddleware],
 }));

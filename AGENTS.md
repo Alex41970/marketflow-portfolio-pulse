@@ -31,3 +31,6 @@
 - place_trade, orders and holdings are deprecated leftovers of the earlier trading portal; do not build on them.
 
 - Confidentiality topics use separate public routes linked directly from the footer; keep their related-page links together so readers can navigate between topics.
+- Registration is gated in handle_new_user (promo code row updated atomically), not only in the form, because browsers reach the auth API directly; the form's check_promo_code call is a courtesy.
+- Every client-callable SECURITY DEFINER function starts with assert_caller_allowed() (blocked profile or blocked IP); site-level IP bans run in the request middleware in src/start.ts via src/lib/ip-ban.ts and fail open.
+- Client deletion and blocking run in createServerFn (admin.functions.ts): database rules via admin_* RPCs as the caller, then the auth admin API, so admin checks hold even if the service key step fails.

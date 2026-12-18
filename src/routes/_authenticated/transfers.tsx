@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { fmt } from "@/lib/currency";
-import { canWithdraw, requestStatusLabel, WIRE_APPROVAL_THRESHOLD, type Det } from "@/lib/funding";
+import { canWithdraw, requestProblem, requestStatusLabel, WIRE_APPROVAL_THRESHOLD, type Det } from "@/lib/funding";
 import { pageMeta } from "@/lib/head";
 
 const TABS = { send: "Outgoing transfer", internal: "Between my accounts", add: "Add funds" } as const;
@@ -107,9 +107,11 @@ function SendForm({ currency, balance, pending, onDone }: { currency: string; ba
     const x = bens.find((y) => y.id === id);
     if (x) setD({ ...d, holder: x.name, iban: x.iban, bank: x.bank ?? "", swift: x.swift ?? "", country: x.country ?? "" });
   }
+  const openCount = (useRequests().data ?? []).filter((r) => r.status === "pending").length;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!(amt > 0)) return void toast.error("Enter a valid amount");
+    const problem = requestProblem(amt, openCount);
+    if (problem) return void toast.error(problem);
     if (!canWithdraw(balance, pending, amt)) return void toast.error("Amount exceeds available balance");
     if (method === "wire" && (!d.holder?.trim() || !d.iban?.trim())) return void toast.error("Enter the beneficiary name and IBAN");
     if (method === "crypto" && !d.address?.trim()) return void toast.error("Enter the destination wallet address");
@@ -210,10 +212,12 @@ function AddForm({ currency, reference, onDone }: { currency: string; reference:
     <div className="flex items-center justify-between gap-3 border-t py-2.5 text-sm first:border-t-0"><span className="text-muted-foreground">{k}</span><button type="button" onClick={() => copy(v)} className="num flex items-center gap-1.5 break-all text-right font-medium hover:text-primary">{v}<Copy className="h-3 w-3 shrink-0" /></button></div>
   ) : null;
 
+  const openCount = (useRequests().data ?? []).filter((r) => r.status === "pending").length;
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const amt = Number(amount);
-    if (!(amt > 0)) return void toast.error("Enter a valid amount");
+    const problem = requestProblem(amt, openCount);
+    if (problem) return void toast.error(problem);
     setBusy(true);
     const { error } = await supabase.rpc("create_funding_request", { _kind: "deposit", _method: method, _amount: amt, _network: pm ? `${pm.label}${pm.network ? " " + pm.network : ""}` : "", _details: {}, _reference: ref });
     setBusy(false);

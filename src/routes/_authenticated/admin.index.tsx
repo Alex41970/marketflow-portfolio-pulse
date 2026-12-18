@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { ArrowUpDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { setTemporaryPassword } from "@/lib/admin.functions";
+import { deleteClient, setClientBlocked, setTemporaryPassword } from "@/lib/admin.functions";
 import { applyAdjustment } from "@/lib/rules";
 import { fmt } from "@/lib/currency";
 import { Card, PageTitle, TIER_LABEL } from "@/components/portal/Portal";
@@ -92,7 +92,7 @@ function Admin() {
                   <td className="px-3 text-muted-foreground">{u.email}</td>
                   <td className="num px-3">{fmt(Number(u.virtual_balance), u.base_currency)}</td>
                   <td className="px-3">{TIER_LABEL[u.tier] ?? u.tier}</td>
-                  <td className="px-3"><Badge variant={active ? "default" : "secondary"}>{u.must_change_password ? "Temp password" : active ? "Active" : "Idle"}</Badge></td>
+                  <td className="px-3"><Badge variant={u.blocked ? "destructive" : active ? "default" : "secondary"}>{u.blocked ? "Blocked" : u.must_change_password ? "Temp password" : active ? "Active" : "Idle"}</Badge></td>
                   <td className="num px-3 text-muted-foreground">{new Date(u.created_at).toLocaleDateString("en-GB")}</td>
                   <td className="px-3 text-right"><Button size="sm" variant="outline" className="h-6 text-xs">Manage</Button></td>
                 </tr>
@@ -123,6 +123,9 @@ function UserDrawer({ user, onClose }: { user: Profile | null; onClose: () => vo
   const [reason, setReason] = useState("");
   const [temp, setTempPw] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState("");
+  const blockFn = useServerFn(setClientBlocked);
+  const deleteFn = useServerFn(deleteClient);
   const log = useQuery({
     queryKey: ["audit", user?.id],
     enabled: !!user,
@@ -157,6 +160,35 @@ function UserDrawer({ user, onClose }: { user: Profile | null; onClose: () => vo
     if (error) { toast.error(error.message); return; }
     toast.success(`Reset link sent to ${user!.email}`);
   }
+  async function block(blocked: boolean) {
+    setBusy(true);
+    try {
+      const r = await blockFn({ data: { userId: user!.id, blocked } });
+      if (blocked && !r.signInSuspended) toast.warning("Client blocked. Their current session ends within the hour; the database already refuses their requests.");
+      else toast.success(blocked ? "Client blocked" : "Client unblocked");
+      qc.invalidateQueries();
+      onClose();
+    } catch (e) { toast.error((e as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function banIp() {
+    if (!user!.last_ip) return;
+    const { error } = await supabase.rpc("admin_block_ip", { _ip: user!.last_ip, _reason: `Client ${user!.email}` });
+    if (error) { toast.error(error.message); return; }
+    toast.success(`Address ${user!.last_ip} banned`);
+    qc.invalidateQueries({ queryKey: ["blocked-ips"] });
+  }
+  async function remove() {
+    setBusy(true);
+    try {
+      await deleteFn({ data: { userId: user!.id } });
+      toast.success("Client deleted");
+      setConfirm("");
+      qc.invalidateQueries();
+      onClose();
+    } catch (e) { toast.error((e as Error).message); }
+    finally { setBusy(false); }
+  }
   async function issueTemp() {
     if (temp.length < 8) { toast.error("Temporary password needs 8+ characters"); return; }
     setBusy(true);
@@ -175,9 +207,9 @@ function UserDrawer({ user, onClose }: { user: Profile | null; onClose: () => vo
       <SheetContent className="w-full overflow-auto sm:max-w-md">
         <SheetHeader><SheetTitle className="break-words pr-6">{[user.first_name, user.last_name].filter(Boolean).join(" ") || user.username}</SheetTitle><p className="break-all text-xs text-muted-foreground">{user.email}</p></SheetHeader>
         <Tabs defaultValue="overview" className="mt-4">
-          <TabsList className="grid w-full grid-cols-4"><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="funds">Funds</TabsTrigger><TabsTrigger value="password">Password</TabsTrigger><TabsTrigger value="audit">Audit</TabsTrigger></TabsList>
+          <TabsList className="grid w-full grid-cols-5"><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="funds">Funds</TabsTrigger><TabsTrigger value="password">Password</TabsTrigger><TabsTrigger value="access">Access</TabsTrigger><TabsTrigger value="audit">Audit</TabsTrigger></TabsList>
           <TabsContent value="overview" className="space-y-2 pt-2 text-sm">
-            {[["Full name", [user.first_name, user.last_name].filter(Boolean).join(" ") || "—"], ["Account type", user.account_type === "business" ? "Business" : "Personal"], ["Phone", user.phone ?? "—"], ["Terms accepted", user.terms_accepted_at ? new Date(user.terms_accepted_at).toLocaleString("en-GB") : "Not recorded"], ["IBAN", user.iban ?? "—"], ["Country", user.country ?? "—"], ["Tax residence", user.tax_residence ?? "—"], ["Product", user.product === "numbered" ? "Numbered Account" : "Current Account"], ["Base currency", user.base_currency], ["Balance", fmt(Number(user.virtual_balance), user.base_currency)], ["Promotional credit", fmt(Number(user.bonus), user.base_currency)], ["Joined", new Date(user.created_at).toLocaleString("en-GB")], ["Last seen", user.last_seen_at ? new Date(user.last_seen_at).toLocaleString("en-GB") : "Never"]].map(([l, v]) => (
+            {[["Full name", [user.first_name, user.last_name].filter(Boolean).join(" ") || "—"], ["Account type", user.account_type === "business" ? "Business" : "Personal"], ["Phone", user.phone ?? "—"], ["Terms accepted", user.terms_accepted_at ? new Date(user.terms_accepted_at).toLocaleString("en-GB") : "Not recorded"], ["IBAN", user.iban ?? "—"], ["Country", user.country ?? "—"], ["Tax residence", user.tax_residence ?? "—"], ["Product", user.product === "numbered" ? "Numbered Account" : "Current Account"], ["Base currency", user.base_currency], ["Balance", fmt(Number(user.virtual_balance), user.base_currency)], ["Promotional credit", fmt(Number(user.bonus), user.base_currency)], ["Joined", new Date(user.created_at).toLocaleString("en-GB")], ["Last seen", user.last_seen_at ? new Date(user.last_seen_at).toLocaleString("en-GB") : "Never"], ["Last IP address", user.last_ip ?? "Not recorded"], ["Promo code used", user.promo_code ?? "—"]].map(([l, v]) => (
               <div key={l} className="flex justify-between gap-4 border-b py-2"><span className="text-muted-foreground">{l}</span><span className="num break-words text-right">{v}</span></div>
             ))}
           </TabsContent>
@@ -201,6 +233,25 @@ function UserDrawer({ user, onClose }: { user: Profile | null; onClose: () => vo
               <div className="flex gap-2"><Input id="admin-temporary-password" type="password" autoComplete="new-password" minLength={8} maxLength={72} value={temp} onChange={(e) => setTempPw(e.target.value)} /><Button disabled={busy || temp.length < 8} onClick={issueTemp}>{busy ? "Setting…" : "Set password"}</Button></div>
               <p className="text-xs text-muted-foreground">Use 8–72 characters. Share it privately; the client will be asked to choose a new password after signing in.</p>
             </div>
+          </TabsContent>
+          <TabsContent value="access" className="space-y-6 pt-2 text-sm">
+            <section className="space-y-2">
+              <h3 className="font-medium">{user.blocked ? "This client is blocked" : "Block this client"}</h3>
+              <p className="text-xs text-muted-foreground">A blocked client cannot sign in or send any request. Their records are kept and you can unblock them later.</p>
+              <Button variant="outline" disabled={busy} onClick={() => block(!user.blocked)}>{user.blocked ? "Unblock client" : "Block client"}</Button>
+            </section>
+            <section className="space-y-2 border-t pt-4">
+              <h3 className="font-medium">Ban this client's IP address</h3>
+              <p className="text-xs text-muted-foreground">Last known address: <span className="num text-foreground">{user.last_ip ?? "not recorded yet"}</span>. A banned address cannot open the site. It can be removed under Blocked IPs.</p>
+              <Button variant="outline" disabled={busy || !user.last_ip} onClick={banIp}>Ban this IP</Button>
+            </section>
+            <section className="space-y-2 border-t pt-4">
+              <h3 className="font-medium text-destructive">Delete this client</h3>
+              <p className="text-xs text-muted-foreground">Removes the sign-in, profile, requests, cards, deposits, beneficiaries, documents and history. This cannot be undone.</p>
+              <Label htmlFor="confirm-delete">Type the client's email to confirm</Label>
+              <Input id="confirm-delete" autoComplete="off" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={user.email} />
+              <Button variant="destructive" disabled={busy || confirm.trim().toLowerCase() !== user.email.toLowerCase()} onClick={remove}>{busy ? "Working…" : "Delete client permanently"}</Button>
+            </section>
           </TabsContent>
           <TabsContent value="audit" className="pt-2">
             {(log.data ?? []).map((a) => (

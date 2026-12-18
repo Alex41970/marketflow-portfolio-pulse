@@ -87,6 +87,28 @@ export type Database = {
           },
         ]
       }
+      blocked_ips: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          ip: string
+          reason: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          ip: string
+          reason?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          ip?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
       cards: {
         Row: {
           balance: number
@@ -382,6 +404,7 @@ export type Database = {
         Row: {
           account_type: string
           base_currency: string
+          blocked: boolean
           bonus: number
           country: string | null
           created_at: string
@@ -390,11 +413,13 @@ export type Database = {
           first_name: string | null
           iban: string | null
           id: string
+          last_ip: string | null
           last_name: string | null
           last_seen_at: string | null
           must_change_password: boolean
           phone: string | null
           product: string
+          promo_code: string | null
           tax_residence: string | null
           terms_accepted_at: string | null
           tier: string
@@ -405,6 +430,7 @@ export type Database = {
         Insert: {
           account_type?: string
           base_currency?: string
+          blocked?: boolean
           bonus?: number
           country?: string | null
           created_at?: string
@@ -413,11 +439,13 @@ export type Database = {
           first_name?: string | null
           iban?: string | null
           id: string
+          last_ip?: string | null
           last_name?: string | null
           last_seen_at?: string | null
           must_change_password?: boolean
           phone?: string | null
           product?: string
+          promo_code?: string | null
           tax_residence?: string | null
           terms_accepted_at?: string | null
           tier?: string
@@ -427,6 +455,7 @@ export type Database = {
         Update: {
           account_type?: string
           base_currency?: string
+          blocked?: boolean
           bonus?: number
           country?: string | null
           created_at?: string
@@ -435,16 +464,52 @@ export type Database = {
           first_name?: string | null
           iban?: string | null
           id?: string
+          last_ip?: string | null
           last_name?: string | null
           last_seen_at?: string | null
           must_change_password?: boolean
           phone?: string | null
           product?: string
+          promo_code?: string | null
           tax_residence?: string | null
           terms_accepted_at?: string | null
           tier?: string
           username?: string
           virtual_balance?: number
+        }
+        Relationships: []
+      }
+      promo_codes: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          max_uses: number
+          note: string | null
+          uses: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          max_uses?: number
+          note?: string | null
+          uses?: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          max_uses?: number
+          note?: string | null
+          uses?: number
         }
         Relationships: []
       }
@@ -613,8 +678,38 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_block_ip: {
+        Args: { _ip: string; _reason: string }
+        Returns: undefined
+      }
+      admin_create_promo_code: {
+        Args: {
+          _code: string
+          _expires_at: string
+          _max_uses: number
+          _note: string
+        }
+        Returns: string
+      }
+      admin_delete_client_data: {
+        Args: { _target: string }
+        Returns: undefined
+      }
+      admin_set_blocked: {
+        Args: { _blocked: boolean; _target: string }
+        Returns: undefined
+      }
+      admin_set_promo_active: {
+        Args: { _active: boolean; _code: string }
+        Returns: undefined
+      }
       admin_set_tier: {
         Args: { _target: string; _tier: string }
+        Returns: undefined
+      }
+      admin_unblock_ip: { Args: { _ip: string }; Returns: undefined }
+      assert_caller_allowed: {
+        Args: Record<PropertyKey, never>
         Returns: undefined
       }
       available_balance: { Args: { _uid: string }; Returns: number }
@@ -622,6 +717,7 @@ export type Database = {
         Args: { _amount: number; _card: string; _load: boolean }
         Returns: undefined
       }
+      check_promo_code: { Args: { _code: string }; Returns: boolean }
       clear_password_flag: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -650,6 +746,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_ip_blocked: { Args: { _ip: string }; Returns: boolean }
       open_term_deposit: {
         Args: { _amount: number; _tenor: number }
         Returns: string
@@ -659,6 +756,7 @@ export type Database = {
         Returns: undefined
       }
       redeem_term_deposit: { Args: { _id: string }; Returns: number }
+      request_ip: { Args: Record<PropertyKey, never>; Returns: string }
       review_kyc_document: {
         Args: { _approve: boolean; _id: string; _note: string }
         Returns: undefined
