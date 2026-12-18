@@ -34,3 +34,4 @@
 - Registration is gated in handle_new_user (promo code row updated atomically), not only in the form, because browsers reach the auth API directly; the form's check_promo_code call is a courtesy.
 - Every client-callable SECURITY DEFINER function starts with assert_caller_allowed() (blocked profile or blocked IP); site-level IP bans run in the request middleware in src/start.ts via src/lib/ip-ban.ts and fail open.
 - Client deletion and blocking run in createServerFn (admin.functions.ts): database rules via admin_* RPCs as the caller, then the auth admin API, so admin checks hold even if the service key step fails.
+- Admin SQL functions refuse the caller as target (no self-credit, self-approval, own tier or own documents), and has_role answers about other users only for admins; legacy place_trade has no client grant.

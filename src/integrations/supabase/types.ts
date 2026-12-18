@@ -713,6 +713,7 @@ export type Database = {
         Returns: undefined
       }
       available_balance: { Args: { _uid: string }; Returns: number }
+      caller_blocked: { Args: Record<PropertyKey, never>; Returns: boolean }
       card_transfer: {
         Args: { _amount: number; _card: string; _load: boolean }
         Returns: undefined
