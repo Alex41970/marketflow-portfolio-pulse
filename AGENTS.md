@@ -23,6 +23,7 @@
 - Client-area queries filter by the signed-in user id even where RLS would allow more, because admins can read every client's rows.
 - Shared values and components are exported from src/components/portal/Portal.tsx or src/lib, never from route files, because route modules are code-split.
 - Database changes are written idempotently in supabase/sql/ and mirrored into docs/upgrade-private-bank.sql (existing external databases) and docs/setup.sql (empty databases only), so self-hosted installs stay in step.
+- Upgrade scripts in docs/ must run cleanly, twice, on every earlier setup.sql version: create what is missing and guard optional old objects with to_regclass/to_regprocedure, because self-hosted databases are at unknown versions.
 - Public pages are composed from src/components/site (SitePage frame, ui.tsx primitives, blocks.tsx sections) on the paper, sand and navy tones, with photographs from IMG in src/lib/images.ts; no icon-card grids or one-off colours, so every page keeps the same private-bank editorial look.
 - Every public path is listed in SitePath (src/components/site/nav.ts) and must not reuse a client-area path such as /accounts, /cards, /transfers or /documents, because the pathless _authenticated routes share the same URL space.
 - Virtual cards never appear on the landing page; publicly they are described only on /online-banking, because the owner wants them presented as a feature inside the bank.
