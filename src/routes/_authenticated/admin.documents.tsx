@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, Empty, PageTitle, Pill, dateLong, displayName } from "@/components/portal/Portal";
+import { Card, Empty, PageTitle, Pill, dateLong, fullName } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DOC_STATUS_LABEL, KYC_DOCS } from "@/lib/kyc";
@@ -53,7 +53,7 @@ function DocReview() {
       }
       const ids = [...new Set(d.map((x) => x.user_id))];
       const { data: u, error } = ids.length
-        ? await supabase.from("profiles").select("id, username, first_name, last_name, email").in("id", ids)
+        ? await supabase.from("profiles").select("id, first_name, last_name, email").in("id", ids)
         : { data: [], error: null };
       if (error) throw error;
       const by = Object.fromEntries((u ?? []).map((x) => [x.id, x]));
@@ -87,7 +87,7 @@ function DocReview() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t align-top">
-                    <td className="py-3.5 pr-4"><div className="font-medium">{displayName(r.user) || "—"}</div><div className="text-xs text-muted-foreground">{r.user?.email}</div></td>
+                    <td className="py-3.5 pr-4"><div className="font-medium">{fullName(r.user) || "No name on file"}</div><div className="text-xs text-muted-foreground">{r.user?.email}</div></td>
                     <td className="py-3.5 pr-4"><div>{KYC_DOCS.find((d) => d.type === r.doc_type)?.label ?? r.doc_type}</div><button onClick={() => view(r.path)} className="text-xs text-primary hover:underline">Open file</button></td>
                     <td className="py-3.5 pr-4"><Pill tone={r.status === "approved" ? "good" : r.status === "rejected" ? "bad" : "wait"}>{DOC_STATUS_LABEL[r.status]}</Pill>{r.note && <div className="mt-1 max-w-56 text-xs text-muted-foreground">{r.note}</div>}</td>
                     <td className="px-5 py-3.5">

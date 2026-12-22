@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { PageTitle, Card } from "@/components/portal/Portal";
+import { PageTitle, Card, fullName } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fmt } from "@/lib/currency";
@@ -26,7 +26,7 @@ function Requests() {
     queryFn: async () => {
       const [{ data: r }, { data: u }] = await Promise.all([
         supabase.from("funding_requests").select("*").order("created_at", { ascending: false }).limit(1000),
-        supabase.from("profiles").select("id, username, first_name, last_name, email, virtual_balance, base_currency"),
+        supabase.from("profiles").select("id, first_name, last_name, email, virtual_balance, base_currency"),
       ]);
       const by = Object.fromEntries((u ?? []).map((x) => [x.id, x]));
       return (r ?? []).map((x) => ({ ...x, user: by[x.user_id] }));
@@ -69,7 +69,7 @@ function Requests() {
                 return (
                   <tr key={r.id} className="border-t align-top">
                     <td className="num px-5 py-3 text-muted-foreground">{new Date(r.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</td>
-                    <td className="py-3"><div className="font-medium">{[r.user?.first_name, r.user?.last_name].filter(Boolean).join(" ") || r.user?.username || "—"}</div><div className="text-xs text-muted-foreground">{r.user?.email}</div>{r.user && <div className="num text-xs text-muted-foreground">Bal {fmt(Number(r.user.virtual_balance), r.user.base_currency)}</div>}</td>
+                    <td className="py-3"><div className="font-medium">{fullName(r.user) || "No name on file"}</div><div className="text-xs text-muted-foreground">{r.user?.email}</div>{r.user && <div className="num text-xs text-muted-foreground">Bal {fmt(Number(r.user.virtual_balance), r.user.base_currency)}</div>}</td>
                     <td className="num py-3 font-semibold">{fmt(Number(r.amount), r.user?.base_currency)}</td>
                     <td className="py-3 text-xs">
                       <div className="font-medium">{r.method === "wire" ? "Bank wire" : "Digital asset"}{r.kind === "withdrawal" && r.method === "wire" && Number(r.amount) > WIRE_APPROVAL_THRESHOLD ? " · above approval threshold" : ""}{r.network ? ` · ${r.network}` : ""}</div>

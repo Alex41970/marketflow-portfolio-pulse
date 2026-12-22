@@ -64,8 +64,11 @@ export const TIER_LABEL: Record<string, string> = { silver: "Silver", gold: "Gol
 export const accountNo = (id?: string) => "IPB-" + (id ?? "").replace(/-/g, "").slice(0, 8).toUpperCase();
 export const maskIban = (iban?: string | null) => (iban ? iban.replace(/^(PA\d\d)-\d{4}-\d{4}-(\d{4})$/, "$1-••••-••••-$2") : "—");
 export const dateLong = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-export const displayName = (p?: { first_name?: string | null; last_name?: string | null; username?: string | null } | null) =>
-  [p?.first_name, p?.last_name].filter(Boolean).join(" ") || p?.username || "";
+/** A client's real name; falls back to their email, never the internal username. */
+export const fullName = (p?: { first_name?: string | null; last_name?: string | null } | null) =>
+  [p?.first_name, p?.last_name].map((v) => v?.trim()).filter(Boolean).join(" ");
+export const displayName = (p?: { first_name?: string | null; last_name?: string | null; email?: string | null } | null) =>
+  fullName(p) || p?.email || "";
 
 export type TxRow = { id: string; created_at: string; kind: string; note: string | null; amount: number | string };
 

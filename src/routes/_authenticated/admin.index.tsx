@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { deleteClient, setClientBlocked, setTemporaryPassword } from "@/lib/admin.functions";
 import { applyAdjustment } from "@/lib/rules";
 import { fmt } from "@/lib/currency";
-import { Card, PageTitle, TIER_LABEL } from "@/components/portal/Portal";
+import { Card, PageTitle, TIER_LABEL, displayName, fullName } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,7 +34,7 @@ function byCurrency(all: Profile[], field: "virtual_balance" | "bonus") {
   return lines.length ? lines.join("\n") : "—";
 }
 
-type SortKey = "username" | "virtual_balance" | "bonus" | "created_at";
+type SortKey = "name" | "virtual_balance" | "bonus" | "created_at";
 const PAGE = 15;
 
 function Admin() {
@@ -48,9 +48,9 @@ function Admin() {
   });
   const all = users.data ?? [];
   const rows = useMemo(() => {
-    const f = all.filter((u) => ([u.username, u.email, u.first_name, u.last_name, u.phone].join(" ")).toLowerCase().includes(q.toLowerCase()));
+    const f = all.filter((u) => ([u.email, u.first_name, u.last_name, u.phone].join(" ")).toLowerCase().includes(q.toLowerCase()));
     f.sort((a, b) => {
-      const x = a[sort.k], y = b[sort.k];
+      const x = sort.k === "name" ? fullName(a) : a[sort.k], y = sort.k === "name" ? fullName(b) : b[sort.k];
       const r = typeof x === "number" || sort.k === "virtual_balance" || sort.k === "bonus" ? Number(x) - Number(y) : String(x).localeCompare(String(y));
       return sort.asc ? r : -r;
     });
@@ -81,14 +81,14 @@ function Admin() {
         <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-xs text-muted-foreground">
-            <tr><H k="username">Client</H><th className="px-3 text-left font-medium">Email</th><H k="virtual_balance">Balance</H><th className="px-3 text-left font-medium">Tier</th><th className="px-3 text-left font-medium">Status</th><H k="created_at">Joined</H><th /></tr>
+            <tr><H k="name">Name</H><th className="px-3 text-left font-medium">Email</th><H k="virtual_balance">Balance</H><th className="px-3 text-left font-medium">Tier</th><th className="px-3 text-left font-medium">Status</th><H k="created_at">Joined</H><th /></tr>
           </thead>
           <tbody>
             {view.map((u) => {
               const active = u.last_seen_at && new Date(u.last_seen_at).getTime() > dayAgo;
               return (
                 <tr key={u.id} className="cursor-pointer border-t hover:bg-muted" onClick={() => setTarget(u)}>
-                  <td className="px-3 py-3 font-semibold">{[u.first_name, u.last_name].filter(Boolean).join(" ") || u.username}</td>
+                  <td className="px-3 py-3 font-semibold">{fullName(u) || <span className="font-normal text-muted-foreground">No name on file</span>}</td>
                   <td className="px-3 text-muted-foreground">{u.email}</td>
                   <td className="num px-3">{fmt(Number(u.virtual_balance), u.base_currency)}</td>
                   <td className="px-3">{TIER_LABEL[u.tier] ?? u.tier}</td>
@@ -205,7 +205,7 @@ function UserDrawer({ user, onClose }: { user: Profile | null; onClose: () => vo
   return (
     <Sheet open onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full overflow-auto sm:max-w-md">
-        <SheetHeader><SheetTitle className="break-words pr-6">{[user.first_name, user.last_name].filter(Boolean).join(" ") || user.username}</SheetTitle><p className="break-all text-xs text-muted-foreground">{user.email}</p></SheetHeader>
+        <SheetHeader><SheetTitle className="break-words pr-6">{displayName(user)}</SheetTitle><p className="break-all text-xs text-muted-foreground">{user.email}</p></SheetHeader>
         <Tabs defaultValue="overview" className="mt-4">
           <TabsList className="grid w-full grid-cols-5"><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="funds">Funds</TabsTrigger><TabsTrigger value="password">Password</TabsTrigger><TabsTrigger value="access">Access</TabsTrigger><TabsTrigger value="audit">Audit</TabsTrigger></TabsList>
           <TabsContent value="overview" className="space-y-2 pt-2 text-sm">
