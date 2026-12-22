@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { IMG, type Img } from "@/lib/images";
-import regulatorSeal from "@/assets/sbp-seal-original.png.asset.json";
+import regulatorSeal from "@/assets/site/sbp-seal.png";
 import type { Insight } from "@/lib/insights";
 import type { SitePath } from "@/components/site/nav";
 import { Container, Cta, Eyebrow, OpenAccountCta, Photo, Reveal, TextLink } from "@/components/site/ui";
@@ -427,7 +427,7 @@ export function SubNav({ items }: { items: { id: string; label: string }[] }) {
 export function RegulatorSeal({ className }: { className?: string }) {
   return (
     <img
-      src={regulatorSeal.url}
+      src={regulatorSeal}
       alt="Entidad regulada y supervisada por la Superintendencia de Bancos de Panamá"
       width={488}
       height={488}
