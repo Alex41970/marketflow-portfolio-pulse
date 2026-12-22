@@ -3,9 +3,19 @@
 -- =====================================================================
 
 -- 1. Leftover trading functions and tables can no longer be used by clients.
-REVOKE ALL ON FUNCTION public.place_trade(text,text,numeric,numeric) FROM public, anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.orders FROM anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.holdings FROM anon, authenticated;
+-- (Each step is skipped when that old object is not in this database.)
+DO $$
+BEGIN
+  IF to_regprocedure('public.place_trade(text,text,numeric,numeric)') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.place_trade(text,text,numeric,numeric) FROM public, anon, authenticated';
+  END IF;
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    EXECUTE 'REVOKE INSERT, UPDATE, DELETE ON public.orders FROM anon, authenticated';
+  END IF;
+  IF to_regclass('public.holdings') IS NOT NULL THEN
+    EXECUTE 'REVOKE INSERT, UPDATE, DELETE ON public.holdings FROM anon, authenticated';
+  END IF;
+END $$;
 
 -- 2. Roles: a signed-in person can ask only about their own role; admins can ask about anyone.
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
@@ -111,12 +121,17 @@ CREATE POLICY "own cards or admin" ON public.cards FOR SELECT TO authenticated
 DROP POLICY IF EXISTS "own deposits or admin" ON public.term_deposits;
 CREATE POLICY "own deposits or admin" ON public.term_deposits FOR SELECT TO authenticated
   USING ((user_id = (select auth.uid()) AND NOT (select public.caller_blocked())) OR (select public.has_role((select auth.uid()), 'admin')));
-DROP POLICY IF EXISTS "own orders read" ON public.orders;
-CREATE POLICY "own orders read" ON public.orders FOR SELECT TO authenticated
-  USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));
-DROP POLICY IF EXISTS "own holdings" ON public.holdings;
-CREATE POLICY "own holdings" ON public.holdings FOR SELECT TO authenticated
-  USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));
+DO $$
+BEGIN
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "own orders read" ON public.orders';
+    EXECUTE 'CREATE POLICY "own orders read" ON public.orders FOR SELECT TO authenticated USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()))';
+  END IF;
+  IF to_regclass('public.holdings') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "own holdings" ON public.holdings';
+    EXECUTE 'CREATE POLICY "own holdings" ON public.holdings FOR SELECT TO authenticated USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()))';
+  END IF;
+END $$;
 DROP POLICY IF EXISTS "read own beneficiaries" ON public.beneficiaries;
 CREATE POLICY "read own beneficiaries" ON public.beneficiaries FOR SELECT TO authenticated
   USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));

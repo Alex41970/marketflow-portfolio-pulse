@@ -1,3 +1,5 @@
+-- NOTE: this file needs the private-bank tables (cards, deposits, documents) to exist already.
+-- If you are not sure, run docs/upgrade-private-bank.sql instead: it contains this file and builds anything missing.
 -- =====================================================================
 -- Security upgrade: registration by promo code, blocked clients, blocked IPs.
 -- Paste everything into the SQL Editor and click Run once. Safe to run again.
@@ -158,8 +160,8 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'Client not found'; END IF;
   DELETE FROM public.funding_requests WHERE user_id = _target;
   DELETE FROM public.transactions WHERE user_id = _target;
-  DELETE FROM public.holdings WHERE user_id = _target;
-  DELETE FROM public.orders WHERE user_id = _target;
+  IF to_regclass('public.holdings') IS NOT NULL THEN EXECUTE 'DELETE FROM public.holdings WHERE user_id = $1' USING _target; END IF;
+  IF to_regclass('public.orders') IS NOT NULL THEN EXECUTE 'DELETE FROM public.orders WHERE user_id = $1' USING _target; END IF;
   DELETE FROM public.cards WHERE user_id = _target;
   DELETE FROM public.term_deposits WHERE user_id = _target;
   DELETE FROM public.beneficiaries WHERE user_id = _target;
@@ -377,9 +379,19 @@ GRANT EXECUTE ON FUNCTION public.is_ip_blocked(text) TO anon, authenticated, ser
 -- =====================================================================
 
 -- 1. Leftover trading functions and tables can no longer be used by clients.
-REVOKE ALL ON FUNCTION public.place_trade(text,text,numeric,numeric) FROM public, anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.orders FROM anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.holdings FROM anon, authenticated;
+-- (Each step is skipped when that old object is not in this database.)
+DO $$
+BEGIN
+  IF to_regprocedure('public.place_trade(text,text,numeric,numeric)') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.place_trade(text,text,numeric,numeric) FROM public, anon, authenticated';
+  END IF;
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    EXECUTE 'REVOKE INSERT, UPDATE, DELETE ON public.orders FROM anon, authenticated';
+  END IF;
+  IF to_regclass('public.holdings') IS NOT NULL THEN
+    EXECUTE 'REVOKE INSERT, UPDATE, DELETE ON public.holdings FROM anon, authenticated';
+  END IF;
+END $$;
 
 -- 2. Roles: a signed-in person can ask only about their own role; admins can ask about anyone.
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
@@ -485,12 +497,17 @@ CREATE POLICY "own cards or admin" ON public.cards FOR SELECT TO authenticated
 DROP POLICY IF EXISTS "own deposits or admin" ON public.term_deposits;
 CREATE POLICY "own deposits or admin" ON public.term_deposits FOR SELECT TO authenticated
   USING ((user_id = (select auth.uid()) AND NOT (select public.caller_blocked())) OR (select public.has_role((select auth.uid()), 'admin')));
-DROP POLICY IF EXISTS "own orders read" ON public.orders;
-CREATE POLICY "own orders read" ON public.orders FOR SELECT TO authenticated
-  USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));
-DROP POLICY IF EXISTS "own holdings" ON public.holdings;
-CREATE POLICY "own holdings" ON public.holdings FOR SELECT TO authenticated
-  USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));
+DO $$
+BEGIN
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "own orders read" ON public.orders';
+    EXECUTE 'CREATE POLICY "own orders read" ON public.orders FOR SELECT TO authenticated USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()))';
+  END IF;
+  IF to_regclass('public.holdings') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "own holdings" ON public.holdings';
+    EXECUTE 'CREATE POLICY "own holdings" ON public.holdings FOR SELECT TO authenticated USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()))';
+  END IF;
+END $$;
 DROP POLICY IF EXISTS "read own beneficiaries" ON public.beneficiaries;
 CREATE POLICY "read own beneficiaries" ON public.beneficiaries FOR SELECT TO authenticated
   USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));

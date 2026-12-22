@@ -158,8 +158,8 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'Client not found'; END IF;
   DELETE FROM public.funding_requests WHERE user_id = _target;
   DELETE FROM public.transactions WHERE user_id = _target;
-  DELETE FROM public.holdings WHERE user_id = _target;
-  DELETE FROM public.orders WHERE user_id = _target;
+  IF to_regclass('public.holdings') IS NOT NULL THEN EXECUTE 'DELETE FROM public.holdings WHERE user_id = $1' USING _target; END IF;
+  IF to_regclass('public.orders') IS NOT NULL THEN EXECUTE 'DELETE FROM public.orders WHERE user_id = $1' USING _target; END IF;
   DELETE FROM public.cards WHERE user_id = _target;
   DELETE FROM public.term_deposits WHERE user_id = _target;
   DELETE FROM public.beneficiaries WHERE user_id = _target;

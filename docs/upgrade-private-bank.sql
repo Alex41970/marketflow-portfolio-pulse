@@ -3,6 +3,47 @@
 -- Paste everything into the SQL Editor and click Run once. Safe to run again.
 -- =====================================================================
 
+-- 0. Pieces from earlier updates, added here when this database missed them
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS first_name text,
+  ADD COLUMN IF NOT EXISTS last_name text,
+  ADD COLUMN IF NOT EXISTS account_type text NOT NULL DEFAULT 'personal',
+  ADD COLUMN IF NOT EXISTS phone text,
+  ADD COLUMN IF NOT EXISTS terms_accepted_at timestamptz,
+  ADD COLUMN IF NOT EXISTS must_change_password boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS disclaimer_accepted_at timestamptz,
+  ADD COLUMN IF NOT EXISTS last_seen_at timestamptz;
+
+ALTER TABLE public.profiles ALTER COLUMN virtual_balance SET DEFAULT 0;
+
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  id integer PRIMARY KEY DEFAULT 1,
+  brand_name text NOT NULL DEFAULT 'Ledgerline',
+  brand_suffix text NOT NULL DEFAULT 'Markets',
+  brand_mark text NOT NULL DEFAULT 'LM',
+  tagline text NOT NULL DEFAULT 'Institutional-grade execution and multi-asset liquidity.',
+  footer_text text NOT NULL DEFAULT 'Ledgerline Markets operates as an independent liquidity and technology provider.',
+  copyright text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT single_row CHECK (id = 1)
+);
+ALTER TABLE public.site_settings
+  ADD COLUMN IF NOT EXISTS awards_enabled boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS awards_heading text NOT NULL DEFAULT 'Recognised for service',
+  ADD COLUMN IF NOT EXISTS awards jsonb NOT NULL DEFAULT '[]'::jsonb;
+INSERT INTO public.site_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+GRANT SELECT ON public.site_settings TO anon, authenticated;
+GRANT UPDATE ON public.site_settings TO authenticated;
+GRANT ALL ON public.site_settings TO service_role;
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'site_settings') THEN
+    EXECUTE 'CREATE POLICY "allow read branding" ON public.site_settings FOR SELECT TO anon, authenticated USING (true)';
+    EXECUTE 'CREATE POLICY "admin update branding" ON public.site_settings FOR UPDATE TO authenticated USING (public.has_role(auth.uid(), ''admin'')) WITH CHECK (public.has_role(auth.uid(), ''admin''))';
+  END IF;
+END $$;
+
 -- Private file store for verification documents
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('kyc-documents', 'kyc-documents', false, 10485760, ARRAY['image/jpeg','image/png','image/webp','application/pdf'])
@@ -370,7 +411,7 @@ END $$;
 UPDATE public.site_settings SET brand_name = 'Panama Holdings Ventura', brand_suffix = 'Istmo Private Bank', brand_mark = 'PHV',
   tagline = 'Swiss discretion. Panamanian agility.',
   footer_text = 'Panama Holdings Ventura (Istmo Private Bank), Panama City, Republic of Panama. Accounts, cards and deposits are opened subject to approval and client due-diligence requirements.',
-  copyright = '', updated_at = now() WHERE id = 1;
+  copyright = '', updated_at = now() WHERE id = 1 AND brand_name = 'Ledgerline';  -- only while the old default name is still there
 
 
 -- =====================================================================
@@ -533,8 +574,8 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'Client not found'; END IF;
   DELETE FROM public.funding_requests WHERE user_id = _target;
   DELETE FROM public.transactions WHERE user_id = _target;
-  DELETE FROM public.holdings WHERE user_id = _target;
-  DELETE FROM public.orders WHERE user_id = _target;
+  IF to_regclass('public.holdings') IS NOT NULL THEN EXECUTE 'DELETE FROM public.holdings WHERE user_id = $1' USING _target; END IF;
+  IF to_regclass('public.orders') IS NOT NULL THEN EXECUTE 'DELETE FROM public.orders WHERE user_id = $1' USING _target; END IF;
   DELETE FROM public.cards WHERE user_id = _target;
   DELETE FROM public.term_deposits WHERE user_id = _target;
   DELETE FROM public.beneficiaries WHERE user_id = _target;
@@ -752,9 +793,19 @@ GRANT EXECUTE ON FUNCTION public.is_ip_blocked(text) TO anon, authenticated, ser
 -- =====================================================================
 
 -- 1. Leftover trading functions and tables can no longer be used by clients.
-REVOKE ALL ON FUNCTION public.place_trade(text,text,numeric,numeric) FROM public, anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.orders FROM anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.holdings FROM anon, authenticated;
+-- (Each step is skipped when that old object is not in this database.)
+DO $$
+BEGIN
+  IF to_regprocedure('public.place_trade(text,text,numeric,numeric)') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.place_trade(text,text,numeric,numeric) FROM public, anon, authenticated';
+  END IF;
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    EXECUTE 'REVOKE INSERT, UPDATE, DELETE ON public.orders FROM anon, authenticated';
+  END IF;
+  IF to_regclass('public.holdings') IS NOT NULL THEN
+    EXECUTE 'REVOKE INSERT, UPDATE, DELETE ON public.holdings FROM anon, authenticated';
+  END IF;
+END $$;
 
 -- 2. Roles: a signed-in person can ask only about their own role; admins can ask about anyone.
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
@@ -860,12 +911,17 @@ CREATE POLICY "own cards or admin" ON public.cards FOR SELECT TO authenticated
 DROP POLICY IF EXISTS "own deposits or admin" ON public.term_deposits;
 CREATE POLICY "own deposits or admin" ON public.term_deposits FOR SELECT TO authenticated
   USING ((user_id = (select auth.uid()) AND NOT (select public.caller_blocked())) OR (select public.has_role((select auth.uid()), 'admin')));
-DROP POLICY IF EXISTS "own orders read" ON public.orders;
-CREATE POLICY "own orders read" ON public.orders FOR SELECT TO authenticated
-  USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));
-DROP POLICY IF EXISTS "own holdings" ON public.holdings;
-CREATE POLICY "own holdings" ON public.holdings FOR SELECT TO authenticated
-  USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));
+DO $$
+BEGIN
+  IF to_regclass('public.orders') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "own orders read" ON public.orders';
+    EXECUTE 'CREATE POLICY "own orders read" ON public.orders FOR SELECT TO authenticated USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()))';
+  END IF;
+  IF to_regclass('public.holdings') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "own holdings" ON public.holdings';
+    EXECUTE 'CREATE POLICY "own holdings" ON public.holdings FOR SELECT TO authenticated USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()))';
+  END IF;
+END $$;
 DROP POLICY IF EXISTS "read own beneficiaries" ON public.beneficiaries;
 CREATE POLICY "read own beneficiaries" ON public.beneficiaries FOR SELECT TO authenticated
   USING (user_id = (select auth.uid()) AND NOT (select public.caller_blocked()));

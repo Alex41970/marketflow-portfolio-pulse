@@ -80,7 +80,7 @@ on conflict do nothing;
 - Taking client deposits requires the appropriate banking licence in your jurisdiction.
 
 ## Security: promo codes, blocked clients and blocked IPs
-- Existing database: paste `docs/upgrade-security.sql` into the SQL Editor and run it once (safe to run again). New, empty databases get it from `docs/setup.sql`.
+- Existing database: paste `docs/upgrade-private-bank.sql` into the SQL Editor (it builds any missing tables first and includes the security rules) and run it once (safe to run again). New, empty databases get it from `docs/setup.sql`.
 - Registration needs a promo code created under Admin, Promo codes. While no admin exists yet, the first account may register without a code, so create the admin first.
 - Adding a user from the database's Authentication screen is refused once an admin exists, because it carries no promo code. Create a code and register on the site instead.
 - IP bans read the visitor's address from the `X-Forwarded-For` line Nginx sets (see the example above). If the site sits behind another proxy such as Cloudflare, add `CLIENT_IP_HEADER=cf-connecting-ip` to `.env`.
