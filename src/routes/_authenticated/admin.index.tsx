@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { deleteClient, setClientBlocked, setTemporaryPassword } from "@/lib/admin.functions";
 import { applyAdjustment } from "@/lib/rules";
 import { fmt } from "@/lib/currency";
-import { Card, PageTitle, TIER_LABEL, displayName, fullName } from "@/components/portal/Portal";
+import { Card, PageTitle, TIER_LABEL, displayName } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,7 +50,7 @@ function Admin() {
   const rows = useMemo(() => {
     const f = all.filter((u) => ([u.email, u.first_name, u.last_name, u.phone].join(" ")).toLowerCase().includes(q.toLowerCase()));
     f.sort((a, b) => {
-      const x = sort.k === "name" ? fullName(a) : a[sort.k], y = sort.k === "name" ? fullName(b) : b[sort.k];
+      const x = sort.k === "name" ? displayName(a) : a[sort.k], y = sort.k === "name" ? displayName(b) : b[sort.k];
       const r = typeof x === "number" || sort.k === "virtual_balance" || sort.k === "bonus" ? Number(x) - Number(y) : String(x).localeCompare(String(y));
       return sort.asc ? r : -r;
     });
@@ -81,15 +81,14 @@ function Admin() {
         <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-xs text-muted-foreground">
-            <tr><H k="name">Name</H><th className="px-3 text-left font-medium">Email</th><H k="virtual_balance">Balance</H><th className="px-3 text-left font-medium">Tier</th><th className="px-3 text-left font-medium">Status</th><H k="created_at">Joined</H><th /></tr>
+            <tr><H k="name">Name</H><H k="virtual_balance">Balance</H><th className="px-3 text-left font-medium">Tier</th><th className="px-3 text-left font-medium">Status</th><H k="created_at">Joined</H><th /></tr>
           </thead>
           <tbody>
             {view.map((u) => {
               const active = u.last_seen_at && new Date(u.last_seen_at).getTime() > dayAgo;
               return (
                 <tr key={u.id} className="cursor-pointer border-t hover:bg-muted" onClick={() => setTarget(u)}>
-                  <td className="px-3 py-3 font-semibold">{fullName(u) || <span className="font-normal text-muted-foreground">No name on file</span>}</td>
-                  <td className="px-3 text-muted-foreground">{u.email}</td>
+                  <td className="px-3 py-3 font-semibold">{displayName(u)}</td>
                   <td className="num px-3">{fmt(Number(u.virtual_balance), u.base_currency)}</td>
                   <td className="px-3">{TIER_LABEL[u.tier] ?? u.tier}</td>
                   <td className="px-3"><Badge variant={u.blocked ? "destructive" : active ? "default" : "secondary"}>{u.blocked ? "Blocked" : u.must_change_password ? "Temp password" : active ? "Active" : "Idle"}</Badge></td>
@@ -98,7 +97,7 @@ function Admin() {
                 </tr>
               );
             })}
-            {view.length === 0 && <tr><td colSpan={7} className="py-8 text-center text-muted-foreground">No clients found</td></tr>}
+            {view.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-muted-foreground">No clients found</td></tr>}
           </tbody>
         </table>
         </div>

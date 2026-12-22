@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, PageTitle, displayName, fullName } from "@/components/portal/Portal";
+import { Card, PageTitle, displayName } from "@/components/portal/Portal";
 import { fmt } from "@/lib/currency";
 import { pageMeta } from "@/lib/head";
 
@@ -20,7 +20,7 @@ function Audit() {
       ]);
       const who = Object.fromEntries((users ?? []).map((u) => [u.id, u]));
       const cur = Object.fromEntries((users ?? []).map((u) => [u.id, u.base_currency]));
-      return (log ?? []).map((l) => ({ ...l, admin: displayName(who[l.admin_id]) || "—", target: who[l.target_user_id] ? fullName(who[l.target_user_id]) || "No name on file" : "—", targetEmail: who[l.target_user_id]?.email ?? "", cur: cur[l.target_user_id] }));
+      return (log ?? []).map((l) => ({ ...l, admin: displayName(who[l.admin_id]) || "—", target: who[l.target_user_id] ? displayName(who[l.target_user_id]) : "—", cur: cur[l.target_user_id] }));
     },
   });
   return (
@@ -31,7 +31,7 @@ function Audit() {
           {(data ?? []).map((a) => (
             <tr key={a.id} className="border-t">
               <td className="num px-3 py-2 text-muted-foreground">{new Date(a.created_at).toLocaleString("en-GB")}</td>
-              <td>{a.admin}</td><td><div className="font-semibold">{a.target}</div>{a.targetEmail && <div className="text-muted-foreground">{a.targetEmail}</div>}</td><td className="capitalize">{a.action.replace(/_/g, " ")}</td>
+              <td>{a.admin}</td><td><div className="font-semibold">{a.target}</div></td><td className="capitalize">{a.action.replace(/_/g, " ")}</td>
               <td className={`num ${Number(a.amount) >= 0 ? "text-gain" : "text-loss"}`}>{a.amount != null ? fmt(Number(a.amount), a.cur) : ""}</td>
               <td className="pr-3 text-muted-foreground">{a.reason}</td>
             </tr>

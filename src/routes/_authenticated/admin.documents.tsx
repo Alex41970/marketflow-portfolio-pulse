@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, Empty, PageTitle, Pill, dateLong, fullName } from "@/components/portal/Portal";
+import { Card, Empty, PageTitle, Pill, dateLong, displayName } from "@/components/portal/Portal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DOC_STATUS_LABEL, KYC_DOCS, docFileKind, docProblem } from "@/lib/kyc";
@@ -69,7 +69,7 @@ function DocReview() {
   // The file is fetched with the admin's own session and shown on this page: no pop-up to be blocked, no link to expire.
   async function view(r: (typeof rows)[number]) {
     const title = KYC_DOCS.find((d) => d.type === r.doc_type)?.label ?? r.doc_type;
-    const who = fullName(r.user) || r.user?.email || "Client";
+    const who = displayName(r.user) || "Client";
     const name = `${who} - ${title}.${r.path.split(".").pop() ?? "bin"}`.replace(/[\\/:*?"<>|]/g, " ");
     setOpen({ title, who, name });
     const { data: file, error: e } = await supabase.storage.from("kyc-documents").download(r.path);
@@ -96,7 +96,7 @@ function DocReview() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t align-top">
-                    <td className="py-3.5 pr-4"><div className="font-medium">{fullName(r.user) || "No name on file"}</div><div className="text-xs text-muted-foreground">{r.user?.email}</div></td>
+                    <td className="py-3.5 pr-4"><div className="font-medium">{displayName(r.user) || "Client"}</div></td>
                     <td className="py-3.5 pr-4"><div>{KYC_DOCS.find((d) => d.type === r.doc_type)?.label ?? r.doc_type}</div><Button variant="outline" size="sm" className="mt-1.5 h-7 text-xs" onClick={() => void view(r)}>View file</Button></td>
                     <td className="py-3.5 pr-4"><Pill tone={r.status === "approved" ? "good" : r.status === "rejected" ? "bad" : "wait"}>{DOC_STATUS_LABEL[r.status]}</Pill>{r.note && <div className="mt-1 max-w-56 text-xs text-muted-foreground">{r.note}</div>}</td>
                     <td className="px-5 py-3.5">
